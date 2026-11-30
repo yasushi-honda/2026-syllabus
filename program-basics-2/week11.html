@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第11回 個人制作③ 仕上げ機能 | プログラム基礎 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=26">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- 公式情報確認: 2026-11-30（参考リンクのMDN 4ページ（String.prototype.includes()、Window: setInterval()、Element: input イベント、Math.floor()）の生存とタイトルを確認。外部サービスの操作手順は扱わない。①教材コード（ゲーム班の「15秒・レベルアップ」、EC班の「名前で絞り込む検索」と任意の拡張）は、第8回の骨組み・データ、第9回のコード、第10回の保存のコードに本文の変更を当てたページを作り、ブラウザで実行して確認済み（確認の内容は本文の「成功の目安」と同じ）。②「レベルは5点ごと」「15秒」「5件のデータ」は授業用の数字で、自分の企画で変えてよい。③「機能を足す3つの問い」は授業用の整理で公式の分類ではない。④第6〜10回の授業結果は未反映。第10回で保存が入らなかった人もいる前提で、保存の行は「ある人は残す・ない人は無くてよい」と書いた） -->
+  <header class="page-header page-header--blue">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../program-basics-2.html">プログラム基礎 II</a>
+        <span>/</span>
+        <span>第11回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">個人制作③ 仕上げ機能</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 11</span>
+            <span class="page-badge">火曜 1・2限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-blue">
+
+    <!-- 図解の矢印の部品（画面には表示されない） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week11-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week11-page.svg" alt="この第11回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">作品に<strong>仕上げの機能を1つ足す</strong>。ゲーム班は<strong>15秒のタイマーとレベルアップ</strong>、EC班は<strong>名前で絞り込む検索</strong>。<strong>データを変える → 画面を作り直す</strong>の形のまま、<strong>条件で変える</strong></div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value"><code>setInterval</code> / <code>clearInterval</code> / <code>Math.floor</code> / <code>includes</code> / <code>continue</code> / <code>input</code>イベント / 条件で変える / 機能を足す3つの問い</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">第10回までに作った<strong><code>game.html</code>（EC班は<code>shop.html</code>）</strong>と、<strong><code>plan.md</code></strong>の第11回の欄（「次に作る機能」）。動かない人は、<strong>1限前半の「追いつき」の時間</strong>で直す。第10回の保存が入っていない人も、そのまま始めてよい</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li>機能を足す前に、<strong>何を足す・どこに足す・どう確かめる</strong>の3つを、自分の言葉で言える</li>
+        <li>ゲーム班は<strong>15秒で終わるゲーム</strong>と<strong>レベルアップ</strong>、EC班は<strong>入力した文字で商品を絞り込む検索</strong>が動く</li>
+        <li>データを変えて<code>render</code>（<code>showCart</code>・<code>showProducts</code>）を呼ぶ、という<strong>今までの形のまま</strong>、機能を足せたと説明できる</li>
+        <li><code>plan.md</code>の記録まで済ませ、<code>push</code>して公開URLでも確かめられる</li>
+      </ul>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <figure class="vz-fig" aria-labelledby="cap-w11-map">
+        <p class="vz-fig-title" id="cap-w11-map">今日の地図</p>
+        <svg class="vz-svg" viewBox="0 0 360 306" role="img" aria-labelledby="w11-map-t w11-map-d">
+          <title id="w11-map-t">今日の地図</title>
+          <desc id="w11-map-d">1 第10回に追いつく（15分）、2 機能を足す3つの問いを知る（25分）、3 仕上げ機能のコードを足して試す（50分）、4 自分の企画に広げる（50分）、5 記録して、pushして、公開URLで確かめる（30分）、の順に進む。休憩は3と4のあいだ。最後にまとめが10分ある。</desc>
+          <rect class="box-blue" x="8" y="8" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="28">① 第10回に追いつく（15分）</text>
+          <text class="t-sm" x="22" y="46">動かない人は、ここで動かす</text>
+          <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="68" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="88">② 機能を足す3つの問い（25分）</text>
+          <text class="t-sm" x="22" y="106">何を？ どこに？ どう確かめる？</text>
+          <line class="line" x1="180" y1="118" x2="180" y2="126" marker-end="url(#mk-s)"/>
+          <rect class="box-white box-key" x="8" y="128" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="148">③ コードを足して、試す（50分）</text>
+          <text class="t-sm" x="22" y="166">タイマー＋レベル／検索</text>
+          <line class="line" x1="180" y1="178" x2="180" y2="186" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="188" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="208">④ 自分の企画に広げる（50分）</text>
+          <text class="t-sm" x="22" y="226">もう1つ足す。AIに相談してよい</text>
+          <line class="line" x1="180" y1="238" x2="180" y2="246" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="248" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="268">⑤ 記録・push・公開URL（30分）</text>
+          <text class="t-sm" x="22" y="286">plan.mdに、できたことを書く</text>
+        </svg>
+      </figure>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>第10回に追いつき、機能を足す3つの問いを知る</h3>
+          <div class="timeline-body">
+            <p><strong>環境を整えて、第10回に追いつく（15分）</strong></p>
+            <ul>
+              <li><code>python3 -m http.server 8000</code>を起動し、第1回（前期）と同じ手順で「ポート」タブ→「エディターでプレビュー」→ Simple Browserを開く。開くファイルは、アドレスバーの<strong>末尾だけ</strong>を<code>/game.html</code>（EC班は<code>/shop.html</code>）に書き換える</li>
+              <li><strong>第10回のコードが動いている人</strong>: マスを押すとスコアが増える（EC班は、ボタンでカートが増えて合計が変わる）ことを確かめ、<code>plan.md</code>の第11回の欄に「何を足すか」を1行書く（例:「15秒のタイマー」「名前で検索」）</li>
+              <li><strong>動かない人・途中の人</strong>: <a href="week09.html">第9回</a>・<a href="week10.html">第10回</a>のページのコードと「うまく動かないときの確認」を見て、動くところまで進める。<code>Console</code>の赤い文字の行番号から見る（第7回の道具1）。分からないときは、隣の人か講師に声をかける。<strong>今日の最初の15分は、そのための時間</strong>。第10回の<strong>保存は、入っていなくてもよい</strong>（今日のコードは、保存があってもなくても動く）</li>
+              <li>動いたら、一度<code>commit</code>しておく（このあと機能を足して、戻したくなったときのため）</li>
+            </ul>
+            <p><strong>機能を足す3つの問い（25分）</strong></p>
+            <ul>
+              <li>ここまでで作ってきたのは、<strong>データを変えて、画面を作り直す</strong>形（第9回）。今日の機能も、<strong>同じ形のまま</strong>足す。コードを書き始める前に、次の3つに答える（授業用の整理で、公式の分類ではない）</li>
+            </ul>
+            <figure class="vz-fig" aria-labelledby="cap-w11-three">
+              <p class="vz-fig-title" id="cap-w11-three">機能を足す3つの問い</p>
+              <svg class="vz-svg" viewBox="0 0 360 316" role="img" aria-labelledby="w11-three-t w11-three-d">
+                <title id="w11-three-t">機能を足す3つの問い</title>
+                <desc id="w11-three-d">1 何を足すか。変わるデータは何か（ゲーム班はレベルと残り時間、EC班は検索の言葉）。2 どこに足すか。データを変える所と、画面を作り直す所（hitとrender、またはshowProducts）。3 どう確かめるか。動いたときに、画面がどうなっていれば成功か。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="92" rx="10"/>
+                <text class="t-b" x="22" y="30">① 何を足す？</text>
+                <text class="t-sm" x="22" y="52">変わる「データ」は何か</text>
+                <text class="t-sm" x="22" y="72">ゲーム: レベル・残り時間</text>
+                <text class="t-sm" x="22" y="90">EC: 検索の言葉</text>
+                <line class="line" x1="180" y1="102" x2="180" y2="110" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="112" width="344" height="92" rx="10"/>
+                <text class="t-b" x="22" y="134">② どこに足す？</text>
+                <text class="t-sm" x="22" y="156">データを変える所（hit・input）</text>
+                <text class="t-sm" x="22" y="176">画面を作り直す所（render・</text>
+                <text class="t-sm" x="22" y="194">showProducts）</text>
+                <line class="line" x1="180" y1="206" x2="180" y2="214" marker-end="url(#mk-s)"/>
+                <rect class="box-blue" x="8" y="216" width="344" height="92" rx="10"/>
+                <text class="t-b" x="22" y="238">③ どう確かめる？</text>
+                <text class="t-sm" x="22" y="260">成功したとき、画面はどうなる？</text>
+                <text class="t-sm" x="22" y="280">先に1行で決めておく</text>
+                <text class="t-sm" x="22" y="298">（plan.mdの第11回の欄）</text>
+              </svg>
+              <figcaption>3つとも答えられたら、コードを足す準備ができています。答えられないときは、機能が大きすぎます。<strong>半分の大きさ</strong>にしてから始めます。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>ゲーム班の答えの例</strong>: ①レベルと残り時間（どちらも<strong>新しい変数</strong>）／②レベルは<code>hit</code>で点が入ったあとに計算し、画面は<code>render</code>の最後で出す／③「はじめる」を押すと、「のこり 15秒」から減っていき、5点ごとにレベルが上がって、マスに出る動物が増える</li>
+              <li><strong>EC班の答えの例</strong>: ①検索欄に入れた文字（<code>input</code>の<code>value</code>）／②文字が変わるたびに、商品の並びを<strong>作り直す関数</strong>（<code>showProducts</code>）を呼ぶ／③「ペ」と打つと「ペン」だけが残り、消すと5つに戻る。何も見つからないときは、その旨が出る</li>
+              <li>自分の企画で別の機能を足したい人は、<strong>自分の企画が優先</strong>。3つの問いを<code>plan.md</code>の第11回の欄に書いてから、足す</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>作品に、仕上げの機能を足す</h3>
+          <div class="timeline-body">
+            <p><strong>コードを足す（30分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-where">
+              <p class="vz-fig-title" id="cap-w11-where">コードを足す場所</p>
+              <svg class="vz-svg" viewBox="0 0 360 380" role="img" aria-labelledby="w11-where-t w11-where-d">
+                <title id="w11-where-t">ゲーム班とEC班の、コードを足す場所</title>
+                <desc id="w11-where-d">ゲーム班は4か所。1 HTMLにstatusの行を足す、2 hitの中にcheckLevelを足す、3 renderの最後にshowStatusを足す、4 第9回のタイマーのコードを、新しいコードに置き換える。EC班は3か所。1 HTMLの検索欄を置き換える、2 商品を並べるfor文を、showProductsの関数に置き換える、3 変えない。cartとshowCartは第9・10回のまま。</desc>
+                <rect class="box-blue" x="8" y="8" width="168" height="34" rx="10"/>
+                <text class="t-b t-c" x="92" y="30">ゲーム班</text>
+                <rect class="box-blue" x="184" y="8" width="168" height="34" rx="10"/>
+                <text class="t-b t-c" x="268" y="30">EC班</text>
+                <rect class="box-white" x="8" y="52" width="168" height="72" rx="10"/>
+                <text class="t-b t-c" x="92" y="74">① 足す</text>
+                <text class="t-sm t-c" x="92" y="94">HTMLに</text>
+                <text class="t-sm t-c" x="92" y="112">statusの行</text>
+                <rect class="box-white" x="184" y="52" width="168" height="72" rx="10"/>
+                <text class="t-b t-c" x="268" y="74">① 置き換える</text>
+                <text class="t-sm t-c" x="268" y="94">HTMLの</text>
+                <text class="t-sm t-c" x="268" y="112">検索欄</text>
+                <rect class="box-white box-key" x="8" y="132" width="168" height="72" rx="10"/>
+                <text class="t-b t-c" x="92" y="154">② 足す</text>
+                <text class="t-sm t-c" x="92" y="174">hitの中に</text>
+                <text class="t-sm t-c" x="92" y="192">checkLevel();</text>
+                <rect class="box-white box-key" x="184" y="132" width="168" height="72" rx="10"/>
+                <text class="t-b t-c" x="268" y="154">② 置き換える</text>
+                <text class="t-sm t-c" x="268" y="174">商品を並べる</text>
+                <text class="t-sm t-c" x="268" y="192">for文を関数に</text>
+                <rect class="box-white" x="8" y="212" width="168" height="72" rx="10"/>
+                <text class="t-b t-c" x="92" y="234">③ 足す</text>
+                <text class="t-sm t-c" x="92" y="254">renderの最後に</text>
+                <text class="t-sm t-c" x="92" y="272">showStatus();</text>
+                <rect class="box-white" x="184" y="212" width="168" height="72" rx="10"/>
+                <text class="t-b t-c" x="268" y="234">③ 変えない</text>
+                <text class="t-sm t-c" x="268" y="254">cart・showCart・</text>
+                <text class="t-sm t-c" x="268" y="272">saveCart</text>
+                <rect class="box-white box-key" x="8" y="292" width="168" height="72" rx="10"/>
+                <text class="t-b t-c" x="92" y="314">④ 置き換える</text>
+                <text class="t-sm t-c" x="92" y="334">第9回のタイマー</text>
+                <text class="t-sm t-c" x="92" y="352">のコードを</text>
+                <rect class="band" x="184" y="292" width="168" height="72" rx="8"/>
+                <text class="t-c t-sm" x="268" y="324">足す・置き換える・</text>
+                <text class="t-c t-sm" x="268" y="344">変えない、を見分ける</text>
+              </svg>
+              <figcaption>ゲーム班の④は、第9回で「はじめる」のタイマーを足した人は<strong>そのコードをまるごと置き換え</strong>、足していない人は<code>render();</code>の<strong>すぐ上</strong>に足します。</figcaption>
+            </figure>
+            <ul>
+              <li>第10回までのコードに、<strong>数か所だけ足す</strong>（全部を書き直さない）。自分のジャンルのぶんだけ行う。<strong>1か所足すたびに</strong>、保存・再読み込みで、<code>Console</code>に赤い文字が出ていないか確かめる。ただし<strong>ゲーム班は、①〜④をすべて足してから</strong>保存・再読み込みする（③だけ足した状態では<code>showStatus</code>がまだ無く、「showStatus is not defined」と赤い文字が出る）。第10回の「ハイスコアを消すボタン」を足した人は、<strong>ゲーム中には押さない</strong>（押すとスコアだけ0に戻り、レベルの数え方がずれる）</li>
+              <li>
+                <details class="vz-more" open>
+                  <summary>ゲーム班：15秒のタイマーと、レベルアップ（4か所）</summary>
+                  <p><strong>① HTML</strong>——<code>game.html</code>の<code>&lt;button class="start"&gt;はじめる&lt;/button&gt;</code>の<strong>すぐ上</strong>に、1行足す（残り時間とレベルを出す場所）</p>
+                  <button class="copy-md-btn" data-md-source="g11-html">
+                    <span class="btn-icon"></span> ①HTMLの1行をコピー
+                  </button>
+<pre id="g11-html" class="md-preview">  &lt;p id="status"&gt;「はじめる」を押してね&lt;/p&gt;</pre>
+                  <p><strong>② 当たったあとにレベルを見る</strong>——<code>hit</code>関数の中の、<code>moveCharacter(characters[j]);</code>の<strong>すぐ上</strong>に、1行足す</p>
+                  <button class="copy-md-btn" data-md-source="g11-hit">
+                    <span class="btn-icon"></span> ②checkLevelの呼び出しをコピー
+                  </button>
+<pre id="g11-hit" class="md-preview">      checkLevel();</pre>
+                  <p><strong>③ 画面に出す</strong>——<code>render</code>関数の<strong>一番最後</strong>（<code>scoreText.textContent = ...;</code>の次の行）に、1行足す</p>
+                  <button class="copy-md-btn" data-md-source="g11-render">
+                    <span class="btn-icon"></span> ③showStatusの呼び出しをコピー
+                  </button>
+<pre id="g11-render" class="md-preview">  showStatus();</pre>
+                  <p><strong>④ タイマーとレベルのコード</strong>——コードの一番下の、<code>render();</code>の<strong>すぐ上</strong>に足す。第9回で「はじめる」のタイマーのコード（<code>const startButton = ...</code>から<code>});</code>まで）を足した人は、それを消して、これに置き換える</p>
+                  <button class="copy-md-btn" data-md-source="g11-timer">
+                    <span class="btn-icon"></span> ④タイマーとレベルのコードをコピー
+                  </button>
+<pre id="g11-timer" class="md-preview">const startButton = document.querySelector(".start");
+const statusText = document.getElementById("status");
+const baseCount = characters.length;
+let timer = null;
+let left = 15;
+let level = 1;
+let finished = false;
+playing = false;
+
+function checkLevel() {
+  const newLevel = Math.floor(score / 5) + 1;
+  if (newLevel > level) {
+    level = newLevel;
+    if (characters.length &lt; cellCount) {
+      const extra = { name: "ねこ", icon: "🐱", position: 0, point: 1 };
+      do {
+        moveCharacter(extra);
+      } while (characters.some(function (c) { return c.position === extra.position; }));
+      characters.push(extra);
+    }
+  }
+}
+
+function showStatus() {
+  if (playing) {
+    statusText.textContent = `レベル ${level}　のこり ${left}秒`;
+  } else if (finished) {
+    statusText.textContent = `おわり！　レベル ${level}　スコア ${score}`;
+  } else {
+    statusText.textContent = "「はじめる」を押してね";
+  }
+}
+
+startButton.addEventListener("click", function () {
+  if (timer !== null) {
+    return;
+  }
+  characters.splice(baseCount);
+  score = 0;
+  level = 1;
+  left = 15;
+  finished = false;
+  playing = true;
+
+  timer = setInterval(function () {
+    for (let j = 0; j &lt; characters.length; j++) {
+      moveCharacter(characters[j]);
+    }
+    left = left - 1;
+    if (left &lt;= 0) {
+      clearInterval(timer);
+      timer = null;
+      playing = false;
+      finished = true;
+    }
+    render();
+  }, 1000);
+
+  render();
+});</pre>
+                  <ul>
+                    <li><code>Math.floor(score / 5) + 1</code>は、「スコアを5で割って、小数点以下を切り捨て、1を足す」。0〜4点はレベル1、5〜9点はレベル2、10〜14点はレベル3になる。<code>5</code>を変えると、上がりやすさが変わる</li>
+                    <li>レベルが上がると、<code>ねこ</code>が1体<strong>増える</strong>（<code>characters.push(extra)</code>）。ただし、マスの数（<code>cellCount</code>）より多くは増やさない。<code>point: 1</code>は、第9回で<code>score + characters[j].point</code>にした人のため</li>
+                    <li><code>characters.splice(baseCount)</code>は、「はじめる」を押したときに、<strong>増えたぶんを取り除いて</strong>最初の数に戻す（<code>baseCount</code>は、最初の動物の数）。<code>left</code>は残り秒数で、1秒ごとに1減る</li>
+                    <li><code>showStatus</code>は、いまの状態（ゲーム中／おわり／まだ始めていない）に合わせて、<code>#status</code>の文を変える。<strong>データ（<code>level</code>・<code>left</code>）を変えて、<code>render</code>で画面に出す</strong>という、今までの形のまま</li>
+                  </ul>
+                </details>
+              </li>
+              <li>
+                <details class="vz-more" open>
+                  <summary>EC班：名前で絞り込む検索（2か所）</summary>
+                  <p><strong>① HTML</strong>——<code>shop.html</code>の<code>&lt;div class="search"&gt;</code>から、その<code>&lt;/div&gt;</code>までの3行を、次に置き換える（入力欄に<code>id="search"</code>を付け、結果の文を出す場所を足す）</p>
+                  <button class="copy-md-btn" data-md-source="e11-html">
+                    <span class="btn-icon"></span> ①検索欄のHTMLをコピー
+                  </button>
+<pre id="e11-html" class="md-preview">  &lt;div class="search"&gt;
+    &lt;input type="text" id="search" placeholder="商品を探す"&gt;
+    &lt;p id="result"&gt;&lt;/p&gt;
+  &lt;/div&gt;</pre>
+                  <p><strong>② 商品を並べるコード</strong>——第9回で、商品カードを作っていた<code>for (let i = 0; i &lt; products.length; i++) {</code>から、その閉じ<code>}</code>までを<strong>まるごと消して</strong>、次に置き換える。<code>showCart();</code>の呼び出しは、<strong>変えずにその下に残す</strong>。第10回の<code>saveCart();</code>が入っている人は、そのまま入っている（ない人は、その行は無くてよい）</p>
+                  <button class="copy-md-btn" data-md-source="e11-show">
+                    <span class="btn-icon"></span> ②商品を並べるコードをコピー
+                  </button>
+<pre id="e11-show" class="md-preview">const searchBox = document.getElementById("search");
+const resultText = document.getElementById("result");
+
+function showProducts() {
+  shop.innerHTML = "";
+  const word = searchBox.value.trim();
+  let found = 0;
+
+  for (let i = 0; i &lt; products.length; i++) {
+    if (!products[i].name.includes(word)) {
+      continue;
+    }
+    found = found + 1;
+
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const name = document.createElement("span");
+    name.textContent = products[i].name;
+
+    const price = document.createElement("span");
+    price.textContent = `${products[i].price}円`;
+
+    const button = document.createElement("button");
+    button.textContent = "カートに入れる";
+    button.addEventListener("click", function () {
+      cart.push(products[i]);
+      saveCart();
+      showCart();
+    });
+
+    row.appendChild(name);
+    row.appendChild(price);
+    item.appendChild(row);
+    item.appendChild(button);
+    shop.appendChild(item);
+  }
+
+  if (found === 0) {
+    resultText.textContent = `「${word}」は見つかりませんでした`;
+  } else {
+    resultText.textContent = `${found}件`;
+  }
+}
+
+searchBox.addEventListener("input", showProducts);
+showProducts();</pre>
+                  <ul>
+                    <li><code>showProducts</code>は、第9回の「商品を並べるfor文」を<strong>関数に入れた</strong>もの。最初に<code>shop.innerHTML = "";</code>で空にするのは、<code>render</code>と同じ理由（空にしないと、呼ぶたびに商品が増え続ける）</li>
+                    <li><code>products[i].name.includes(word)</code>は、「商品名の中に、入力した文字が含まれるか」。<code>true</code>か<code>false</code>が返る。<strong>何も入力していないとき</strong>（<code>word</code>が空）は、全部の商品で<code>true</code>になるので、5つとも出る</li>
+                    <li><code>if (!...) { continue; }</code>は、「含まれないなら、この商品は飛ばして、for文の次の回へ進む」。<code>!</code>は「ではない」。<code>continue</code>で飛ばした商品は、カードが作られない</li>
+                    <li><code>searchBox.addEventListener("input", showProducts);</code>は、<strong>1文字打つたびに</strong>、<code>showProducts</code>を呼ぶ。これも「<strong>データ（入力した文字）が変わる → 画面を作り直す</strong>」の形</li>
+                    <li>第8回で<code>image</code>の画像表示を足した人は、<code>item.className = "item";</code>の次の行に、第8回と同じ<code>if (products[i].image) { ... }</code>の塊を、もう一度足す（置き換えで消えるため）</li>
+                  </ul>
+                </details>
+              </li>
+              <li>保存して、再読み込みする。<strong>ゲーム班</strong>は、「はじめる」を押して、<strong>のこり秒数が1秒ごとに減る</strong>こと、<strong>5点でレベル2になり、ねこが増える</strong>こと、<strong>0秒でおわり</strong>になり、押しても点が増えないことを見る。<strong>EC班</strong>は、検索欄に「ペ」と打って<strong>「ペン」だけが残る</strong>こと、全部消すと<strong>5つに戻る</strong>こと、「zzz」で<strong>見つかりませんでした</strong>と出ることを見る</li>
+            </ul>
+            <figure class="vz-fig" aria-labelledby="cap-w11-flow">
+              <p class="vz-fig-title" id="cap-w11-flow">今日の機能の流れ（ゲーム班／EC班）</p>
+              <svg class="vz-svg" viewBox="0 0 360 340" role="img" aria-labelledby="w11-flow-t w11-flow-d">
+                <title id="w11-flow-t">レベルアップの流れと、絞り込みの流れ</title>
+                <desc id="w11-flow-d">ゲーム班: 1 マスを押す、2 スコアが増える、3 checkLevelが、スコアを5で割ってレベルを決める、4 レベルが上がったら動物が1体増える、5 renderで画面に出す。EC班: 1 検索欄に文字を打つ、2 showProductsが呼ばれる、3 商品を1つずつ見て、名前に文字が含まれないものは飛ばす、4 残った商品だけ並べる、5 件数を出す。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="28" rx="8"/>
+                <text class="t-b" x="22" y="27">ゲーム班</text>
+                <rect class="box-white" x="8" y="42" width="344" height="30" rx="8"/>
+                <text class="t-sm" x="22" y="62">マスを押す → スコアが増える</text>
+                <line class="line" x1="180" y1="74" x2="180" y2="80" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="82" width="344" height="30" rx="8"/>
+                <text class="t-sm" x="22" y="102">checkLevel: スコア÷5 → レベル</text>
+                <line class="line" x1="180" y1="114" x2="180" y2="120" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="122" width="344" height="30" rx="8"/>
+                <text class="t-sm" x="22" y="142">レベルが上がったら、動物が1体増える</text>
+                <line class="line" x1="180" y1="154" x2="180" y2="160" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="162" width="344" height="30" rx="8"/>
+                <text class="t-sm" x="22" y="182">render → 画面を作り直す</text>
+                <rect class="box-blue" x="8" y="204" width="344" height="28" rx="8"/>
+                <text class="t-b" x="22" y="223">EC班</text>
+                <rect class="box-white" x="8" y="238" width="344" height="30" rx="8"/>
+                <text class="t-sm" x="22" y="258">検索欄に文字を打つ（input）</text>
+                <line class="line" x1="180" y1="270" x2="180" y2="276" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="278" width="344" height="30" rx="8"/>
+                <text class="t-sm" x="22" y="298">1つずつ見て、含まない商品は飛ばす</text>
+                <line class="line" x1="180" y1="310" x2="180" y2="314" marker-end="url(#mk-s)"/>
+                <rect class="band" x="8" y="314" width="344" height="22" rx="8"/>
+                <text class="t-c t-sm" x="180" y="330">残った商品だけ並べる → 件数を出す</text>
+              </svg>
+              <figcaption>どちらも、<strong>データが変わる → 条件で選ぶ・計算する → 画面を作り直す</strong>、の同じ形です。</figcaption>
+            </figure>
+            <p><strong>試して、壊してみる（10分）</strong></p>
+            <ul>
+              <li><strong>数を変える（ゲーム班）</strong>: <code>Math.floor(score / 5)</code>の<code>5</code>を<code>2</code>に変えて、レベルが上がる速さが変わることを見る。<code>let left = 15;</code>と、<code>left = 15;</code>（「はじめる」の中）の<code>15</code>を<code>30</code>に変えると、30秒のゲームになる。<strong>2か所とも</strong>変えること</li>
+              <li><strong>わざと壊す（ゲーム班）</strong>: <code>characters.splice(baseCount);</code>の行を消して、何度か「はじめる」を押す。<strong>動物が増えたまま</strong>始まる。この1行の役目を確かめて、元に戻す</li>
+              <li><strong>わざと壊す（EC班）</strong>: <code>shop.innerHTML = "";</code>の行を消して、検索欄に文字を打つ。<strong>商品が増え続ける</strong>。元に戻す</li>
+              <li><strong>考えてみる</strong>: EC班の検索は、「ペン」と「ぺん」（ひらがな）は<strong>別のものとして扱われる</strong>。本物のお店は、どうしていると思うか、隣の人と1分だけ話す（アルファベットなら、小文字にそろえる方法がある。今日は扱わない）</li>
+              <li>
+                <details class="vz-more">
+                  <summary>うまく動かないときの確認</summary>
+                  <ul>
+                    <li><code>F12</code>で<code>Console</code>タブを開き、<strong>赤い文字の行番号</strong>から見る（第7回の道具1）</li>
+                    <li>ゲーム班で、「はじめる」を押しても何も起きないときは、④のコードが<code>render();</code>の<strong>すぐ上</strong>にあるか、<code>&lt;button class="start"&gt;</code>がHTMLにあるか見る。<code>console.log("開始");</code>を、「はじめる」の<code>function</code>の最初に書いて、<code>Console</code>に出るか見る（第7回の道具2）</li>
+                    <li>ゲーム班で、<code>Cannot set properties of null</code>が出るときは、①のHTML<code>&lt;p id="status"&gt;</code>が入っているか、<code>id</code>のつづりが<code>status</code>と同じか見る</li>
+                    <li>ゲーム班で、<code>showStatus is not defined</code>や<code>Cannot access 'statusText' before initialization</code>が出るときは、④のコードが<code>render();</code>の<strong>下</strong>に書かれていないか見る</li>
+                    <li>ゲーム班で、<code>startButton</code>が<strong>2回書かれている</strong>（<code>Identifier 'startButton' has already been declared</code>）ときは、第9回のタイマーのコードが残っている。<strong>消して</strong>、④だけにする</li>
+                    <li>EC班で、検索しても絞り込まれないときは、HTMLの入力欄に<code>id="search"</code>が付いているか、<code>addEventListener("input", showProducts)</code>が書けているか見る。<code>showProducts</code>の後ろに<code>()</code>を付けない（付けると、その場で1回動くだけになる）</li>
+                    <li>EC班で、商品が2回出る（10個になる）ときは、第9回の<code>for</code>文が<strong>消えずに残って</strong>いる。<code>showProducts</code>の外にある、商品カードを作る<code>for</code>文を消す</li>
+                    <li>EC班で、<code>cart is not defined</code>や<code>saveCart is not defined</code>が出るときは、<code>const cart = ...</code>や<code>function saveCart</code>が、<code>showProducts();</code>を呼ぶ行より<strong>上</strong>にあるか見る。第10回の保存が入っていない人は、<code>saveCart();</code>の行だけ消す</li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>自分の企画に、もう1つ機能を広げる</h3>
+          <div class="timeline-body">
+            <p><strong>機能を選んで、3つの問いに答える（10分）</strong></p>
+            <ul>
+              <li><code>plan.md</code>の<strong>「4. 持つデータ」と第11回の欄</strong>を見て、<strong>自分の企画に合う機能を1つ</strong>選ぶ。下の例から選んでも、自分で考えてもよい。<strong>1つでよい</strong>（たくさん足すより、<strong>動くところまで作る</strong>ほうが大切）</li>
+              <li>1限前半の<strong>3つの問い</strong>（何を足す・どこに足す・どう確かめる）に答えて、<code>plan.md</code>の第11回の欄に<strong>1〜3行</strong>書いてから、コードを足す</li>
+            </ul>
+            <p><strong>機能を足す（30分）</strong></p>
+            <ul>
+              <li>
+                <details class="vz-more" open>
+                  <summary>ゲーム班の例（どちらも1行の変更）</summary>
+                  <p><strong>例1：レベルが上がると、残り時間が3秒増える</strong>——<code>checkLevel</code>の中の<code>level = newLevel;</code>の<strong>すぐ下</strong>に足す</p>
+                  <button class="copy-md-btn" data-md-source="g11-ex1">
+                    <span class="btn-icon"></span> 例1の1行をコピー
+                  </button>
+<pre id="g11-ex1" class="md-preview">    left = left + 3;</pre>
+                  <p><strong>例2：レベルが高いほど、1回の点が増える</strong>——<code>hit</code>の<code>score = score + 1;</code>（第9回で<code>score = score + characters[j].point;</code>にした人は、その行）を、次に置き換える。レベル2なら1回で2点になる</p>
+                  <button class="copy-md-btn" data-md-source="g11-ex2">
+                    <span class="btn-icon"></span> 例2の1行をコピー
+                  </button>
+<pre id="g11-ex2" class="md-preview">      score = score + level;</pre>
+                </details>
+              </li>
+              <li>
+                <details class="vz-more" open>
+                  <summary>EC班の例（「500円以下だけ」のチェックと、検索の言葉の保存）</summary>
+                  <p><strong>例1：「500円以下だけ」のチェックボックス</strong>——①HTMLの<code>&lt;p id="result"&gt;&lt;/p&gt;</code>の<strong>すぐ上</strong>に、1行足す</p>
+                  <button class="copy-md-btn" data-md-source="e11-ex1-html">
+                    <span class="btn-icon"></span> 例1のHTMLをコピー
+                  </button>
+<pre id="e11-ex1-html" class="md-preview">    &lt;label&gt;&lt;input type="checkbox" id="cheap"&gt; 500円以下だけ&lt;/label&gt;</pre>
+                  <p>②JavaScriptの<code>const resultText = ...;</code>の<strong>すぐ下</strong>に、次を足す</p>
+                  <button class="copy-md-btn" data-md-source="e11-ex1-js1">
+                    <span class="btn-icon"></span> 例1の準備のコードをコピー
+                  </button>
+<pre id="e11-ex1-js1" class="md-preview">const cheapBox = document.getElementById("cheap");
+cheapBox.addEventListener("change", showProducts);</pre>
+                  <p>③<code>showProducts</code>の中の、<code>found = found + 1;</code>の<strong>すぐ上</strong>（<code>if (!products[i].name.includes(word)) { continue; }</code>の閉じの<code>}</code>の下）に、次を足す。<strong>チェックが入っていて、500円を超える商品は、飛ばす</strong></p>
+                  <button class="copy-md-btn" data-md-source="e11-ex1-js2">
+                    <span class="btn-icon"></span> 例1の絞り込みのコードをコピー
+                  </button>
+<pre id="e11-ex1-js2" class="md-preview">    if (cheapBox.checked &amp;&amp; products[i].price &gt; 500) {
+      continue;
+    }</pre>
+                  <p><code>cheapBox.addEventListener("change", showProducts);</code>は、チェックを入れ外ししたときに、商品を作り直す。<code>&amp;&amp;</code>は「かつ」。<strong>チェックが入っている かつ 500円を超える</strong>ときだけ、飛ばす</p>
+                  <p><strong>例2：検索の言葉を保存する（第10回の保存が入っている人向け）</strong>——<code>showProducts</code>の中の、<code>const word = ...;</code>の<strong>すぐ下</strong>に、1行足す</p>
+                  <button class="copy-md-btn" data-md-source="e11-ex2-a">
+                    <span class="btn-icon"></span> 例2の保存の1行をコピー
+                  </button>
+<pre id="e11-ex2-a" class="md-preview">  localStorage.setItem("shop-search", searchBox.value);</pre>
+                  <p>さらに、一番下の<code>searchBox.addEventListener("input", showProducts);</code>の<strong>すぐ上</strong>に、<strong>読み込み</strong>の1行を足す（開いた直後に、前の言葉を入れる）。保存を消したいときは、<code>localStorage.removeItem("shop-search")</code></p>
+                  <button class="copy-md-btn" data-md-source="e11-ex2-b">
+                    <span class="btn-icon"></span> 例2の読み込みの1行をコピー
+                  </button>
+<pre id="e11-ex2-b" class="md-preview">searchBox.value = localStorage.getItem("shop-search") || "";</pre>
+                </details>
+              </li>
+              <li>色や余白など、見た目の細かい調整は後回しでよい。<strong>動くこと</strong>が先。足したら、毎回、保存・再読み込みして、<code>plan.md</code>に書いた「どう確かめる」と<strong>見比べる</strong></li>
+            </ul>
+            <p><strong>AIに相談するときのルール（10分）</strong></p>
+            <ul>
+              <li>CodespacesのCopilot Chat（使える人）か、ブラウザの別タブで開いたGemini（gemini.google.com）に、今のコードを貼って、<strong>1回に頼むのは1つの変更だけ</strong>にする。コード全体の書き直しを頼むと、どこが変わったか分からなくなる</li>
+              <li>返ってきたコードは、<strong>読んでから貼る</strong>。分からない行は、そのまま聞き返してよい。貼ったあとは必ず、保存・再読み込みで動かして、<code>plan.md</code>の「どう確かめる」と見比べる。AIの答えも、第7回で見たとおり、間違っていることがある</li>
+              <li>AIが使えない人は、隣の人にコードを見てもらうか、下の参考リンク（MDN）を見る</li>
+              <li>
+                <details class="vz-more">
+                  <summary>依頼文の例（（　）の中を、自分の内容に書き換える）</summary>
+                  <button class="copy-md-btn" data-md-source="prompt-w11">
+                    <span class="btn-icon"></span> 依頼文の例をコピー
+                  </button>
+<pre id="prompt-w11" class="md-preview">次のHTMLとJavaScriptは、データを変えて画面を作り直す作品です。
+（ゲーム班:15秒のタイマーとレベルアップがある／EC班:名前で商品を絞り込む検索がある）。
+足したい機能は、次の1つだけです。
+（例:レベルが上がると背景の色が変わる／商品を安い順に並べ替えるボタン）
+変更したい部分だけを教えてください。理由も1行で説明してください。
+今の動きを壊さないように、足す場所を「○○の関数の中の、△△の行の下」のように書いてください。
+
+（ここに、game.html または shop.html の中身を貼り付ける）</pre>
+                </details>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3><code>plan.md</code>に記録し、<code>push</code>して、公開URLでも確かめる</h3>
+          <div class="timeline-body">
+            <p><strong><code>plan.md</code>に記録する（10分）</strong></p>
+            <ul>
+              <li><code>plan.md</code>の<strong>「5. 制作の予定」</strong>の第11回の欄を、<strong>実際にできたこと</strong>に書き換える（例:「15秒とレベルアップまで。残り時間の増加は途中」）。できなかったことも1行書く</li>
+              <li>第12回（作品の公開＆スマホ確認）の欄に、<strong>公開前に直したいこと</strong>を1つ書く（例:「ボタンが小さいので大きくする」）</li>
+            </ul>
+            <p><strong><code>commit</code>・<code>push</code>する（10分）</strong></p>
+            <ul>
+              <li>前期第4回と同じ手順で、<code>game.html</code>（EC班は<code>shop.html</code>）と<code>plan.md</code>を<code>commit</code>・<code>push</code>する（コミットメッセージ例: <code>個人制作: 15秒のタイマーとレベルアップを足す</code>／<code>個人制作: 名前で絞り込む検索を足す</code>）</li>
+              <li><code>push</code>後に、GitHub上でファイルが見えることを確認する</li>
+            </ul>
+            <p><strong>公開URLで確かめる（10分。<code>push</code>のあと、反映を待ってから）</strong></p>
+            <ul>
+              <li>GitHub Pagesに公開しているリポジトリなら、公開URLの末尾に<code>/game.html</code>（EC班は<code>/shop.html</code>）を付けて開く（<code>push</code>してから、反映に1〜数分かかることがある。<strong>反映前は、前の回の古いページが出る</strong>ので、動かなくても慌てない）。<strong>公開URLでも、同じ動き</strong>になるか確かめる（15秒が減る、検索で絞り込める、など）</li>
+              <li>第10回の保存が入っている人は、公開URLの保存は、<strong>Codespacesのプレビューとは別</strong>のもの（アドレスが違うため。第10回）。最初は空から始まるのが、正しい</li>
+              <li>公開URLで見つけた「直したいこと」は、第12回の欄に1行メモする（スマホでの確認は第12回）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>次回予告と今日の振り返り</h3>
+          <div class="timeline-body">
+            <ul>
+              <!-- 親ページ program-basics-2.html Week 12 「🎯ミニ完成② 公開＆スマホ確認」と同期 -->
+              <li>次回（第12回）: <strong>🎯ミニ完成② 公開＆スマホ確認</strong>——作品を一旦公開し、スマホ実機で表示確認する。今日までに作った機能が、<strong>小さな画面でも使えるか</strong>を見る</li>
+              <li>今日のキーワード「<strong>何を・どこに・どう確かめる</strong>」「<strong><code>setInterval</code>と<code>clearInterval</code></strong>」「<strong><code>includes</code>と<code>continue</code>で絞り込む</strong>」を口に出して言えるか確認して退出</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong><code>game.html</code>（EC班は<code>shop.html</code>）と<code>plan.md</code>を<code>push</code>する</strong>
+            <p>授業内で終わらなかった人は、家で<code>push</code>まで済ませる。<code>push</code>後に、GitHub上でファイルが見えることを確認する。機能まで届かなかった場合は、できたところまででよいので、<code>plan.md</code>の第11回の欄に「どこまでできたか」を書いておく。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>公開URLで、動きを確かめる</strong>
+            <p>公開URLで、足した機能が動くか確かめる。画面が崩れる所があれば、直しておく。第12回の欄に、公開前に直したいことを1つ書いておく。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/API/Window/setInterval" target="_blank" rel="noopener">MDN — Window: setInterval() メソッド</a> — 一定の時間ごとに、関数を動かす（ゲーム班のタイマー）</li>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/floor" target="_blank" rel="noopener">MDN — Math.floor()</a> — 小数点以下を切り捨てる（レベルの計算）</li>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/includes" target="_blank" rel="noopener">MDN — String.prototype.includes()</a> — 文字列に、ある文字が含まれるか調べる（EC班の検索）</li>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/API/Element/input_event" target="_blank" rel="noopener">MDN — Element: input イベント</a> — 入力欄の文字が変わるたびに動く</li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week10.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第10回 個人制作 保存機能（localStorage）</span>
+      </a>
+      <a href="../program-basics-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">プログラム基礎 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第12回（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
