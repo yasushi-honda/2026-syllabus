@@ -217,7 +217,7 @@
               <figcaption>ゲーム班の④は、第9回で「はじめる」のタイマーを足した人は<strong>そのコードをまるごと置き換え</strong>、足していない人は<code>render();</code>の<strong>すぐ上</strong>に足します。</figcaption>
             </figure>
             <ul>
-              <li>第10回までのコードに、<strong>数か所だけ足す</strong>（全部を書き直さない）。自分のジャンルのぶんだけ行う。<strong>1か所足すたびに</strong>、保存・再読み込みで、<code>Console</code>に赤い文字が出ていないか確かめる</li>
+              <li>第10回までのコードに、<strong>数か所だけ足す</strong>（全部を書き直さない）。自分のジャンルのぶんだけ行う。<strong>1か所足すたびに</strong>、保存・再読み込みで、<code>Console</code>に赤い文字が出ていないか確かめる。ただし<strong>ゲーム班は、①〜④をすべて足してから</strong>保存・再読み込みする（③だけ足した状態では<code>showStatus</code>がまだ無く、「showStatus is not defined」と赤い文字が出る）。第10回の「ハイスコアを消すボタン」を足した人は、<strong>ゲーム中には押さない</strong>（押すとスコアだけ0に戻り、レベルの数え方がずれる）</li>
               <li>
                 <details class="vz-more" open>
                   <summary>ゲーム班：15秒のタイマーと、レベルアップ（4か所）</summary>
@@ -255,7 +255,9 @@ function checkLevel() {
     level = newLevel;
     if (characters.length &lt; cellCount) {
       const extra = { name: "ねこ", icon: "🐱", position: 0, point: 1 };
-      moveCharacter(extra);
+      do {
+        moveCharacter(extra);
+      } while (characters.some(function (c) { return c.position === extra.position; }));
       characters.push(extra);
     }
   }
