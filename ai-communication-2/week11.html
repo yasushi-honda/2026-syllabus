@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第11回 自分のプロジェクトを育てる② | AIコミュニケーション基礎 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=26">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- 公式情報確認: 2026-11-30（この回で新しく確認した公式の事実はない。①ループの流れ「gather context -> take action -> verify work -> repeat」（Anthropic公式ブログ）と、回数・費用の上限の既定が無制限であること（Claude Agent SDK公式ドキュメント）は、第10回で2026-11-24に原文照合した内容の再掲。②「足したあとに、前からある機能も確かめる（前からある機能の確認）」「周回ログ」「3つの決めごと」「原因の切り分け（計画・送り方・AIのぶれ）」は授業用の整理で、公式の分類ではない。③授業では、AIに自動でまわさせず、人が1周ずつ見て次を決める（手動のループ）。④未確認: BuildのVersionsタブで足す前の版へ戻せるか（第7回から教員が確認中）、学校アカウントでのGemini Notebookの実画面。⑤第8〜10回の授業結果（所要時間、◎△✕の伝わり方、周回ログの書きやすさ、任意の見せ合いの様子）は未反映。この回は、第10回の「第11回の短い計画」（目標・足さないもの・確かめ方・回数の上限）を各自が書いている前提で書いた。書けていない人の入り口も用意した） -->
+  <header class="page-header page-header--purple">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../ai-communication-2.html">AIコミュニケーション基礎 II</a>
+        <span>/</span>
+        <span>第11回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">自分のプロジェクトを育てる②</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 11</span>
+            <span class="page-badge">火曜 3・4限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-purple">
+
+    <!-- 図解の矢印の部品（画面には表示されない） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week11-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week11-page.svg" alt="この第11回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">第10回で書いた<strong>短い計画</strong>（目標・足さないもの・確かめ方・回数の上限）から始め、自分の作品に<strong>機能を足す</strong>。<strong>ループの3つの決めごと（1周の大きさ・止める条件・人が見る場所）</strong>と回数の上限で、1機能ずつ（最大2周まで）まわす。足したあとは、<strong>前からある機能が今も動くか</strong>も、自分の目で確かめる。ずれたときは、<strong>計画・送り方・AIのぶれ</strong>のどれかを切り分けてから直す。AIに自動でまわさせず、<strong>人が1周ずつ見て、次を決める</strong></div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">機能追加 / 1周の大きさ / 止める条件 / 回数の上限 / 人が見る場所 / 前からある機能の確認 / 原因の切り分け / 周回ログ / 頼み先のメモ / 短い計画</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">第10回の最後に書いた<strong>第11回の短い計画</strong>と、「agyへの指示メモ」（企画メモ・計画・周回ログ・頼み先のメモ）。作品（<code>sakuhin-N.html</code>、またはBuildの作品）もすぐ開ける状態にする。第10回を欠席した人、計画を書けていない人は、1限前半で一緒に書く</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li>第10回の短い計画から、<strong>今日足す機能を1つ</strong>決め、<strong>前からある機能の確認</strong>を含む「確かめ方」で、足す前に書ける</li>
+        <li>決めごと3つと<strong>回数の上限</strong>を守り、機能を足すループを<strong>1機能につき最大2周</strong>まわせる（止める条件に合ったら、そこで止める）</li>
+        <li>ずれたときに、原因が<strong>計画の書き方・送り方・AIのぶれ</strong>のどれかを切り分けてから、直す・止めるを自分で決められる</li>
+        <li>今日の周回ログから、<strong>3つの決めごとのどれが効いたか</strong>を言い、頼み先のメモを書き直し、第12回の短い計画に書ける</li>
+      </ul>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <figure class="vz-fig" aria-labelledby="cap-a11-map">
+        <p class="vz-fig-title" id="cap-a11-map">今日の地図</p>
+        <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="a11-map-t a11-map-d">
+          <title id="a11-map-t">今日の地図</title>
+          <desc id="a11-map-d">1 記録を開き、機能を足すとき気をつけることを知り、今日の計画を書く。2 1つ目の機能を、最大2周のループで足す。3 結果を切り分け、2つ目の機能を最大2周で足す。4 周回ログを見比べ、頼み先のメモを書き直し、第12回の短い計画を書く。5 次回予告と振り返り、の順に進む。</desc>
+          <rect class="box-purple" x="8" y="8" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="28">① 今日の計画を書く</text>
+          <text class="t-sm" x="22" y="46">1限前半。足す機能は1つだけ</text>
+          <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+          <rect class="box-purple" x="8" y="68" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="88">② 1つ目の機能を足す</text>
+          <text class="t-sm" x="22" y="106">1限後半。最大2周のループ</text>
+          <line class="line" x1="180" y1="118" x2="180" y2="126" marker-end="url(#mk-s)"/>
+          <rect class="box-purple" x="8" y="128" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="148">③ 切り分けて、2つ目へ</text>
+          <text class="t-sm" x="22" y="166">2限前半。計画・送り方・AIのぶれ</text>
+          <line class="line" x1="180" y1="178" x2="180" y2="186" marker-end="url(#mk-s)"/>
+          <rect class="box-purple" x="8" y="188" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="208">④ 記録を見比べて、次の計画</text>
+          <text class="t-sm" x="22" y="226">2限後半。頼み先のメモ・第12回</text>
+          <line class="line" x1="180" y1="238" x2="180" y2="246" marker-end="url(#mk-s)"/>
+          <rect class="box-white box-key" x="8" y="248" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="268">⑤ 次回予告と振り返り</text>
+          <text class="t-sm" x="22" y="286">まとめ。今日の気づきを一言で</text>
+          <rect class="band" x="8" y="302" width="344" height="24" rx="8"/>
+          <text class="t-c" x="180" y="319">足す、確かめる、止める</text>
+        </svg>
+        <figcaption>今日の主役は、機能を<strong>たくさん足すこと</strong>ではなく、<strong>1つずつ足して、確かめて、止める</strong>ことです。</figcaption>
+      </figure>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>記録を開き、機能を足すときの注意を知り、今日の計画を書く</h3>
+          <div class="timeline-body">
+            <p><strong>道具と記録を開く（8分）</strong></p>
+            <ul>
+              <li>「agyへの指示メモ」と<strong>対話ログ</strong>を開く。第10回の最後に書いた<strong>第11回の短い計画</strong>（目標・足さないもの・確かめ方・回数の上限）と、<strong>周回ログ</strong>を読み返す。<strong>人に見せるかもしれない記録に、実名・他人の個人情報・APIキーが入っていないか</strong>も、ここで探す（見つけたら、<code>＊＊＊</code>に書き換える）</li>
+              <li><strong>agyを選んでいる人</strong>: 停止していたCodespaceを<strong>再開（resume）</strong>する——「Create codespace」で新規作成しない（resumeで動かないときは、講師に声をかける）。<code>python3 -m http.server 8000</code>を実行し、「ポート」タブ→<strong>「エディターでプレビュー」</strong>でSimple Browserを開く。agyで再ログインを求められたら、第2回と同じ手順で再認証する</li>
+              <li><strong>Buildを選んでいる人</strong>は、<a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>（学校のアカウント）で作品を開く（見つからないときは、講師に声をかける）</li>
+              <li>第10回を欠席した人・計画を書けていない人は、この下の「今日の計画」を、最初から書く</li>
+            </ul>
+            <p><strong>機能を足すと、何が起きやすいか（12分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-a11-add">
+              <p class="vz-fig-title" id="cap-a11-add">足したあとに、見るものは2つ</p>
+              <svg class="vz-svg" viewBox="0 0 360 320" role="img" aria-labelledby="a11-add-t a11-add-d">
+                <title id="a11-add-t">機能を足したあとに確かめる2つ</title>
+                <desc id="a11-add-d">足す前の作品には、前からある機能がある。機能を1つ足すと、確かめるものは2つになる。1 足した機能が、確かめ方どおりに動くか。2 前からある機能が、今も動くか。足すほど、2が増えていく。</desc>
+                <rect class="box-white" x="8" y="8" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="30">足す前の作品</text>
+                <text class="t-sm" x="22" y="52">前からある機能が、動いている</text>
+                <line class="line" x1="180" y1="72" x2="180" y2="82" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="8" y="84" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="106">機能を1つ足す（AIに頼む）</text>
+                <text class="t-sm" x="22" y="124">1周の大きさ ＝ 1機能</text>
+                <line class="line" x1="180" y1="138" x2="180" y2="148" marker-end="url(#mk-s)"/>
+                <rect class="box-purple box-key" x="8" y="150" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="172">① 足した機能が、動くか</text>
+                <text class="t-sm" x="22" y="192">計画の「確かめ方」で見る</text>
+                <rect class="box-white box-key" x="8" y="222" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="244">② 前からある機能が、今も動くか</text>
+                <text class="t-sm" x="22" y="264">足す前に動いていたものを、1つ見る</text>
+                <rect class="band" x="8" y="292" width="344" height="22" rx="8"/>
+                <text class="t-c t-sm" x="180" y="308">AIの「できました」は、②までは言わない</text>
+              </svg>
+              <figcaption>この「前からある機能の確認」は、授業用の整理で、公式の言葉ではありません。</figcaption>
+            </figure>
+            <ul>
+              <li>機能を足すと、<strong>足した所は動くのに、前から動いていた所が動かなくなる</strong>ことがある。AIは、頼まれた所を直す途中で、別の所を変えることがある（授業での経験則で、公式の記述ではない）</li>
+              <li>だから、足す<strong>前に</strong>、前からある機能を<strong>1つ</strong>選んで、「<strong>ここは今、こう動く</strong>」と画面で言える形にしておく（例: 「商品をクリックすると、カートの数が1増える」「スタートを押すと、キャラが動く」）。足した<strong>あと</strong>に、同じ操作を自分でやって、見比べる</li>
+              <li>第10回の<strong>止める条件</strong>は、ここで<strong>2本立て</strong>になる——<strong>①足した機能が確かめ方どおり、かつ ②前からある機能が動く</strong>。どちらかが✕なら、止める条件には合っていない</li>
+            </ul>
+            <p><strong>今日の計画を書く（20分）</strong></p>
+            <ul>
+              <li>第10回で書いた短い計画を、<strong>今日の計画の型</strong>に書き移す。足す機能は<strong>1つだけ</strong>。作品が動かない人、最小版まで届いていない人は、今日の目標を「<strong>最小版を動かすこと</strong>」にしてよい</li>
+              <li>
+                <button class="copy-md-btn" data-md-source="plan-w11">
+                  <span class="btn-icon"></span> 今日の計画の型をコピー
+                </button>
+<pre id="plan-w11" class="md-preview">【今日の目標】（足す機能を1つだけ。例: ゲーム班「残り時間を表示する」、EC班「商品を名前で探せる」）
+【1周の大きさ】（今回、触る所は1つだけ）
+【足さないもの】（今回は触らないこと）
+【止める条件①＝足した機能の確かめ方】（画面を見て「できた／できない」と言える形）
+【止める条件②＝前からある機能の確認】（足す前に動いていること1つ。「＿＿すると、＿＿になる」）
+【回数の上限】（例: 1機能につき2周まで。越えたら止めて、原因を見る）
+【人が見る場所】（例: 毎周、プレビューと差分を、自分の目で見る）</pre>
+              </li>
+              <li>書けたら、<strong>確かめ方①②が、画面で言えるか</strong>を見る。「いい感じになったら」のような言い方は、止まらないことがあるので、画面で言える言葉に直す（講師・隣の人に、1回読んでもらってよい）</li>
+              <li>足す前に、<strong>前からある機能の確認②を、今の作品で1回やって</strong>、本当に動いているかも見ておく（動いていなければ、まず、それを今日の目標にする）</li>
+            </ul>
+            <figure class="vz-fig" aria-labelledby="cap-a11-plan">
+              <p class="vz-fig-title" id="cap-a11-plan">今日の計画の型：決めごと3つ＋上限</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="a11-plan-t a11-plan-d">
+                <title id="a11-plan-t">今日の計画の型と、3つの決めごと</title>
+                <desc id="a11-plan-d">1周の大きさは、今日の目標と、1周の大きさ、足さないもの。止める条件は、足した機能の確かめ方と、前からある機能の確認と、回数の上限。人が見る場所は、プレビューや差分を自分の目で見ること。</desc>
+                <rect class="box-purple" x="8" y="8" width="344" height="92" rx="10"/>
+                <text class="t-b" x="22" y="30">1周の大きさ</text>
+                <text class="t-sm" x="22" y="52">今日の目標（足す機能は1つ）</text>
+                <text class="t-sm" x="22" y="72">1周の大きさ ／ 足さないもの</text>
+                <text class="t-sm" x="22" y="90">大きくしすぎない</text>
+                <rect class="box-purple box-key" x="8" y="110" width="344" height="110" rx="10"/>
+                <text class="t-b" x="22" y="132">止める条件</text>
+                <text class="t-sm" x="22" y="154">①足した機能の確かめ方（画面で言える）</text>
+                <text class="t-sm" x="22" y="174">②前からある機能の確認（1つ）</text>
+                <text class="t-sm" x="22" y="194">＋ 回数の上限（1機能につき2周まで）</text>
+                <text class="t-sm" x="22" y="212">上限に来たら、止めて原因を見る</text>
+                <rect class="box-white box-key" x="8" y="230" width="344" height="68" rx="10"/>
+                <text class="t-b" x="22" y="252">人が見る場所</text>
+                <text class="t-sm" x="22" y="272">プレビュー・差分を、自分の目で見る</text>
+                <text class="t-sm" x="22" y="290">AIの「できました」を、そのまま信じない</text>
+                <rect class="band" x="8" y="306" width="344" height="16" rx="6"/>
+              </svg>
+              <figcaption>第10回の3つの決めごとに、「②前からある機能の確認」を足した形です。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>1つ目の機能を、最大2周のループで足す</h3>
+          <div class="timeline-body">
+            <p><strong>足す前の版を残す（5分）</strong></p>
+            <ul>
+              <li><strong>agyの人</strong>: サーバーを動かしているターミナルとは<strong>別のターミナル</strong>で、今のいちばん新しい版を、まだ使っていない番号にコピーしてから始める（第8〜10回と同じ。<code>default</code>モードのまま、<strong>差分を読んでから</strong>承認する）</li>
+              <li><strong>Buildの人</strong>: 設定の<code>Versions</code>タブで、足す前の版があることを見ておく。<strong>戻せるかは、第7回から続けて教員が確認中</strong>（未確認）。戻れない場合に備えて、足す前のコードを、メモに貼っておくとよい</li>
+              <li>前からある機能の確認②を、<strong>足す前に</strong>もう一度やって、動くことを見る</li>
+            </ul>
+            <p><strong>1周目（15分）</strong></p>
+            <ul>
+              <li>
+                <p>作る頼み先に送る文（今日の計画を、最後に貼る）</p>
+                <button class="copy-md-btn" data-md-source="plan-send-w11">
+                  <span class="btn-icon"></span> 計画を渡す文をコピー
+                </button>
+<pre id="plan-send-w11" class="md-preview">次の計画のとおりに、作品に機能を1つだけ足してください。
+計画にないことは、しないでください。
+前からある機能は、変えないでください。
+（agyの人だけ）新しく作ったファイルだけを変えてください。元のファイルは変えないでください。
+終わったら、変えた所を、短く教えてください。
+
+（ここに、今日の計画を貼る）</pre>
+              </li>
+              <li>送ったら、AIの動きを見る（agyの人は、ファイルを変える前の確認の画面で、<strong>変更の範囲が計画より広がっていないか</strong>を読んでから承認する）。広がっていたら、承認せずに、「計画にあることだけにして」と伝える</li>
+            </ul>
+            <p><strong>確かめて、◎△✕を決める（10分）</strong></p>
+            <ul>
+              <li>プレビューで、<strong>①足した機能を、確かめ方どおりに操作</strong>する。次に、<strong>②前からある機能を、足す前と同じ操作で</strong>確かめる。AIが「できました」と言っても、<strong>自分の目で、①②の両方</strong>を見る</li>
+              <li>◎（①②とも合った）／△（①か②がずれた）／✕（動かない・壊れた）を決める。そして<strong>続ける（次の機能へ）／直して頼む（2周目）／止める</strong>のどれにするかを、自分で決める</li>
+            </ul>
+            <p><strong>2周目（15分。◎なら、しなくてよい）</strong></p>
+            <ul>
+              <li>1周目が◎なら、<strong>そこで止めてよい</strong>（動いているものを、変え続けない）。△✕なら、<strong>ずれた所を1つだけ</strong>、直す頼みにする。直す文は、「何がどうなってほしいか」を画面の言葉で書く（「前は＿＿だったのに、今は＿＿になる」）</li>
+              <li><strong>回数の上限（2周）に来たら、止めて</strong>、止める条件に届かなかった理由を見る（次の2限前半で、切り分ける）。止まるのも、ループの設計のうちです</li>
+              <li>どうしても動かなくなったら、足す前の版へ戻ることも、最後の手段としてある（agyはコピーした版を使う。Buildは、戻せるか未確認のため、講師に声をかける）</li>
+            </ul>
+            <p><strong>周回ログに書く（5分）</strong></p>
+            <ul>
+              <li>
+                <p>型をコピーして、指示メモの下に貼り、実際にまわした周だけを書く（周ごとに1行）</p>
+                <button class="copy-md-btn" data-md-source="loglap-w11">
+                  <span class="btn-icon"></span> 周回ログの型をコピー
+                </button>
+<pre id="loglap-w11" class="md-preview">【周回ログ（第11回）】1つ目の機能:（何を足そうとしたか）
+1周目 ①頼んだこと:　②結果（①足した機能 ◎△✕／②前からある機能 ◎△✕）:　③次にしたこと（続ける／直して頼む／止める。理由）:　④人が見た所:
+2周目 ①頼んだこと:　②結果（①◎△✕／②◎△✕）:　③次にしたこと:　④人が見た所:
+⑤学び（次から、こうする）:</pre>
+              </li>
+              <li>書いた行に、<strong>実名・他人の個人情報・APIキー</strong>が入っていないかも、その場で見る</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分（授業時間に含めない）</span>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>結果を切り分けて、2つ目の機能を足す</h3>
+          <div class="timeline-body">
+            <p><strong>1つ目の結果から、原因を切り分ける（10分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-a11-split">
+              <p class="vz-fig-title" id="cap-a11-split">ずれたとき：直す前に、原因を3つに分ける</p>
+              <svg class="vz-svg" viewBox="0 0 360 320" role="img" aria-labelledby="a11-split-t a11-split-d">
+                <title id="a11-split-t">原因の切り分け</title>
+                <desc id="a11-split-d">結果がずれたとき、原因を3つに分ける。1 計画の書き方。確かめ方や足さないものが、あいまいだった。2 送り方。計画の一部しか貼っていなかった、など。3 AIのぶれ。同じ頼みでも、結果が毎回少し違う。原因に合わせて、直す所を決める。</desc>
+                <rect class="box-white box-key" x="8" y="8" width="344" height="44" rx="10"/>
+                <text class="t-b" x="22" y="28">結果が△✕だった</text>
+                <text class="t-sm" x="22" y="44">いきなり頼み直さない</text>
+                <line class="line" x1="180" y1="54" x2="180" y2="62" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="8" y="64" width="344" height="68" rx="10"/>
+                <text class="t-b" x="22" y="86">① 計画の書き方</text>
+                <text class="t-sm" x="22" y="106">確かめ方・足さないものが、あいまい</text>
+                <text class="t-sm" x="22" y="124">→ 計画を、画面の言葉に直す</text>
+                <rect class="box-purple" x="8" y="140" width="344" height="68" rx="10"/>
+                <text class="t-b" x="22" y="162">② 送り方</text>
+                <text class="t-sm" x="22" y="182">計画の一部だけ送った、版を間違えた</text>
+                <text class="t-sm" x="22" y="200">→ 送る文と、ファイルを見直す</text>
+                <rect class="box-purple" x="8" y="216" width="344" height="68" rx="10"/>
+                <text class="t-b" x="22" y="238">③ AIのぶれ</text>
+                <text class="t-sm" x="22" y="258">同じ頼みでも、結果が少し違う</text>
+                <text class="t-sm" x="22" y="276">→ 同じ計画で、もう1周（上限内で）</text>
+                <rect class="band" x="8" y="292" width="344" height="22" rx="8"/>
+                <text class="t-c t-sm" x="180" y="308">授業用の整理。公式の分類ではない</text>
+              </svg>
+              <figcaption>第8〜10回と同じ切り分けです。原因が①②なら、AIに頼み直す前に、自分の側を直します。</figcaption>
+            </figure>
+            <ul>
+              <li>周回ログの1つ目の機能を読み、△✕だった周は、原因を<strong>①計画 ②送り方 ③AIのぶれ</strong>のどれと考えるか、ログの「学び」に1行書く。◎で止められた人は、<strong>なぜ止めてよいと判断したか</strong>を1行書く</li>
+              <li>上限（2周）に来ても止める条件に届かなかった人は、<strong>2つ目の機能には進まず</strong>、計画を直して、もう1機能分のループをやり直してよい（上限は、もう一度、決め直す）</li>
+            </ul>
+            <p><strong>2つ目の機能を、最大2周で足す（30分）</strong></p>
+            <ul>
+              <li>1限後半と同じ手順で、<strong>2つ目の機能</strong>を足す。手順は、<strong>計画を1つ書く（5分）→版を残して、1周目（10分）→①②で確かめて決める（5分）→2周目（5分。◎なら不要）→周回ログ（5分）</strong>。目標は、1つ目の次に作りたいもの1つだけ（親ページの例: ゲーム班は難しさの切り替え・レベルアップなど、EC班は並べ替え・絞り込みなど。自由テーマは、自分の企画に合わせる）</li>
+              <li>前からある機能の確認②は、<strong>1つ目で足した機能も含めて</strong>、選び直してよい（足すほど、見る所が増える）</li>
+              <li>計画は、<strong>今日の計画の型</strong>を、もう一度コピーして書く。1周の大きさ（触る所）は、1つ目と<strong>別の所</strong>に分けると、ずれたときに原因を見つけやすい</li>
+              <li>うまくいかなかった人、2つ目まで進めなかった人は、<strong>無理に進まなくてよい</strong>。1つ目を、確かめ方どおりに仕上げることを、今日の成果にしてよい</li>
+            </ul>
+            <p><strong>周回ログに足す（10分）</strong></p>
+            <ul>
+              <li>2つ目の機能の周回ログを、1限後半と同じ型で足す。「①足した機能」「②前からある機能」の両方の◎△✕を書く。<strong>実名・他人の個人情報・APIキー</strong>が入っていないかも見る</li>
+              <li>作品の画面の言葉（ボタンの文字や説明文）を整えたいときは、<strong>Gemini Notebook</strong>（第9回で使ったもの）に、自分で書いた資料だけを入れて相談してよい（使わない選択もできる）。返ってきた案は、<strong>そのまま使わず</strong>、自分の資料に合っているかを確かめる</li>
+              <li>チャットやNotebookに作品のコードを貼るときは、<strong>APIキーや個人情報が入っていないか</strong>を先に見る</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>記録を見比べ、頼み先のメモを書き直し、第12回の目標を決める</h3>
+          <div class="timeline-body">
+            <p><strong>今日の周回ログを見比べる（10分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-a11-review">
+              <p class="vz-fig-title" id="cap-a11-review">どの決めごとが、効いたか</p>
+              <svg class="vz-svg" viewBox="0 0 360 300" role="img" aria-labelledby="a11-review-t a11-review-d">
+                <title id="a11-review-t">3つの決めごとの見比べ</title>
+                <desc id="a11-review-d">今日の周回ログを読み、3つの決めごとについて自分に問う。1 1周の大きさ。大きすぎて、別の所を壊さなかったか。2 止める条件。画面で言えたか。上限で止められたか。3 人が見る場所。AIの報告と、自分の目の結果は、同じだったか。</desc>
+                <rect class="box-purple" x="8" y="8" width="344" height="76" rx="10"/>
+                <text class="t-b" x="22" y="30">1周の大きさ</text>
+                <text class="t-sm" x="22" y="52">大きすぎて、別の所を壊さなかった？</text>
+                <text class="t-sm" x="22" y="72">小さすぎて、進まなかった？</text>
+                <rect class="box-purple" x="8" y="94" width="344" height="76" rx="10"/>
+                <text class="t-b" x="22" y="116">止める条件</text>
+                <text class="t-sm" x="22" y="138">画面で「できた／できない」と言えた？</text>
+                <text class="t-sm" x="22" y="158">上限で止められた？②も見た？</text>
+                <rect class="box-white box-key" x="8" y="180" width="344" height="76" rx="10"/>
+                <text class="t-b" x="22" y="202">人が見る場所</text>
+                <text class="t-sm" x="22" y="224">AIの「できました」と、自分の目の</text>
+                <text class="t-sm" x="22" y="244">結果は、同じだった？</text>
+                <rect class="band" x="8" y="266" width="344" height="26" rx="8"/>
+                <text class="t-c t-sm" x="180" y="284">一番効いたもの1つと、足りなかったもの1つ</text>
+              </svg>
+              <figcaption>3つの決めごとは、授業用の整理です。自分の記録で、自分の言葉にします。</figcaption>
+            </figure>
+            <ul>
+              <li>今日の周回ログ（と、必要なら第10回のログ）を読み、上の3つの問いで、<strong>一番効いた決めごと1つ</strong>と、<strong>足りなかった決めごと1つ</strong>を選んで、1行ずつ書く（例:「効いた: 前からある機能の確認。足りなかった: 1周の大きさが大きすぎた」）</li>
+              <li>隣の人と、書いた2行を<strong>1分ずつ</strong>伝え合ってもよい（任意。相手のログは見せなくてよい）</li>
+            </ul>
+            <p><strong>頼み先のメモを書き直す（8分）</strong></p>
+            <ul>
+              <li>第9〜10回に書いた<strong>頼み先のメモ</strong>（相談・資料の整理・作る、の頼み先の分け方と、3つの決めごと）を開く。今日の気づきを<strong>1つ以上</strong>取り入れて書き直す。「<strong>機能を足すときは、足す前に＿＿しておく</strong>」の1行も、メモに足す</li>
+              <li>書き直した所には、<strong>「どんな工夫を、なぜ入れたか」</strong>を1行添える。取り入れない工夫は、「なぜ今回は入れないか」を1行書く</li>
+            </ul>
+            <p><strong>第12回の目標を、短い計画に書く（12分）</strong></p>
+            <ul>
+              <li>第12回の親ページの題は「自分のプロジェクトを育てる③」（仕上げ）。仕上げに向けて、<strong>今の作品で、何を直す・何を足さないか</strong>を決める。目標は<strong>1つだけ</strong>。確かめ方（①足した機能・②前からある機能）と、回数の上限も、ここで決めておく</li>
+              <li>
+                <p>短い計画に書く（型は今日と同じ）</p>
+                <button class="copy-md-btn" data-md-source="plan-short-w11">
+                  <span class="btn-icon"></span> 短い計画の型をコピー
+                </button>
+<pre id="plan-short-w11" class="md-preview">【第12回の目標】（直す／足す／言葉を整える、のどれか。1つだけ）
+【足さないもの】（仕上げに向けて、今回は触らないこと）
+【確かめ方＝止める条件】（①目標の確かめ方 ②前からある機能の確認。画面で言える形）
+【回数の上限】（例: 2周まで。越えたら止めて、原因を見る）</pre>
+              </li>
+              <li>書けたら、<strong>確かめ方が画面で言えるか</strong>を見る。言えなければ、直す。第12回の最初に、この計画から始める</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>次回予告と今日の振り返り</h3>
+          <div class="timeline-body">
+            <ul>
+              <!-- 親ページ ai-communication-2.html Week 12 「自分のプロジェクトを育てる③」と同期 -->
+              <li>次回（第12回）: <strong>自分のプロジェクトを育てる③</strong>——仕上げ。今日書いた<strong>第12回の短い計画</strong>（確かめ方と回数の上限つき）が、そのまま出発点になる</li>
+              <li>今日のキーワード「<strong>足す前に、前からある機能を確かめる</strong>」「<strong>1機能ずつ、上限つきで</strong>」「<strong>原因の切り分け</strong>」を口に出して言えるか確認して退出</li>
+              <li>作品は、<strong>動く状態で</strong>終える（途中で壊れたままにしない。戻せる版を残しておく）</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>指示メモを完成させる</strong>
+            <p>授業内で書ききれなかった人は家で仕上げる。指示メモには、今日の計画（足す機能・前からある機能の確認・回数の上限）・周回ログ（1つ目・2つ目）・一番効いた決めごと／足りなかった決めごと・書き直した頼み先のメモ・第12回の短い計画が入っている状態にする。人に見せる記録に、実名やAPIキーが残っていないかも、もう一度見る。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>前からある機能の確認を、1回やっておく</strong>
+            <p>家で作品を開き（Codespacesが使える人だけでよい）、前からある機能の確認の操作を、もう一度やってみる。壊れていないことを見ておくと、第12回の最初が楽になる。結果を、周回ログに1行書いておく（動かなくなっていたら、そのことも書く）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <ul>
+        <li><a href="https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk" target="_blank" rel="noopener">Building agents with the Claude Agent SDK（Anthropic公式ブログ）</a> — 「文脈を集める→行動する→確かめる→くり返す」の流れの原文（第10回で確認、確認日 2026-11-24）</li>
+        <li><a href="https://code.claude.com/docs/ja/agent-sdk/agent-loop" target="_blank" rel="noopener">エージェントループの仕組み（Claude Agent SDK 公式ドキュメント）</a> — 回数・費用の上限の設定（既定は無制限。第10回で確認、確認日 2026-11-24）</li>
+        <li><a href="https://antigravity.google/docs/cli/modes/" target="_blank" rel="noopener">Antigravity CLI — Choose an execution mode（公式）</a> — <code>default</code>と<code>plan</code>を含む実行モードの公式解説（変更を承認するときの復習用）</li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week10.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第10回 プロンプトからループへ（任意の見せ合いつき）</span>
+      </a>
+      <a href="../ai-communication-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">AIコミュニケーション基礎 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第12回（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
