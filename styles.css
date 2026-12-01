@@ -421,6 +421,14 @@ img { max-width: 100%; display: block; }
 .demo-cta--purple .demo-cta__heading { color: #46307a; }
 .demo-cta--purple .demo-cta__link { background: #5b3d9a; }
 .demo-cta--purple .demo-cta__link:hover { background: #46307a; }
+/* 青科目（プログラム基礎系）用 */
+.demo-cta--blue {
+  background: var(--c-blue-soft);
+  border-color: var(--c-blue-border);
+}
+.demo-cta--blue .demo-cta__heading { color: #173f80; }
+.demo-cta--blue .demo-cta__link { background: #1e4fa8; }
+.demo-cta--blue .demo-cta__link:hover { background: #173f80; }
 /* 琥珀科目（ITパスポート テクノロジー系）用 */
 .demo-cta--amber {
   background: var(--c-amber-soft);

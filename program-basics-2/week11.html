@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../styles.css?v=26">
+  <link rel="stylesheet" href="../styles.css?v=27">
 </head>
 <body>
   <div class="grain-overlay"></div>
 
-  <!-- 公式情報確認: 2026-11-30（参考リンクのMDN 4ページ（String.prototype.includes()、Window: setInterval()、Element: input イベント、Math.floor()）の生存とタイトルを確認。外部サービスの操作手順は扱わない。①教材コード（ゲーム班の「15秒・レベルアップ」、EC班の「名前で絞り込む検索」と任意の拡張）は、第8回の骨組み・データ、第9回のコード、第10回の保存のコードに本文の変更を当てたページを作り、ブラウザで実行して確認済み（確認の内容は本文の「成功の目安」と同じ）。②「レベルは5点ごと」「15秒」「5件のデータ」は授業用の数字で、自分の企画で変えてよい。③「機能を足す3つの問い」は授業用の整理で公式の分類ではない。④第6〜10回の授業結果は未反映。第10回で保存が入らなかった人もいる前提で、保存の行は「ある人は残す・ない人は無くてよい」と書いた） -->
+  <!-- 公式情報確認: 2026-11-30（参考リンクのMDN 4ページ（String.prototype.includes()、Window: setInterval()、Element: input イベント、Math.floor()）の生存とタイトルを確認。外部サービスの操作手順は扱わない。①教材コード（ゲーム班の「15秒・レベルアップ」、EC班の「名前で絞り込む検索」と任意の拡張）は、第8回の骨組み・データ、第9回のコード、第10回の保存のコードに本文の変更を当てたページを作り、ブラウザで実行して確認済み（確認の内容は本文の「成功の目安」と同じ）。②「レベルは5点ごと」「15秒」「5件のデータ」は授業用の数字で、自分の企画で変えてよい。③「機能を足す3つの問い」は授業用の整理で公式の分類ではない。④第6〜10回の授業結果は未反映。第10回で保存が入らなかった人もいる前提で、保存の行は「ある人は残す・ない人は無くてよい」と書いた）。2026-12-01、先生の提案で、1限後半に約10分のゲーム「バグハンター」（bug-game.html。1ファイルHTML、JSのみ・記録なし・外部送信なし。第11回で足すコードに起きやすい間違いを1つ入れた短いコード12問を、①原因の行・②直し方の2段階で選ぶ。エラー文はChromeで再現して文言を確認済み。「①②の2段階」「3つのステージ」は授業用の整理）を追加。時間は「コードを足す30分→25分」「試して壊す10分→5分」で吸収し、1限後半の合計は変えていない -->
   <header class="page-header page-header--blue">
     <div class="container">
       <nav class="breadcrumb">
@@ -77,6 +77,7 @@
         <li>機能を足す前に、<strong>何を足す・どこに足す・どう確かめる</strong>の3つを、自分の言葉で言える</li>
         <li>ゲーム班は<strong>15秒で終わるゲーム</strong>と<strong>レベルアップ</strong>、EC班は<strong>入力した文字で商品を絞り込む検索</strong>が動く</li>
         <li>データを変えて<code>render</code>（<code>showCart</code>・<code>showProducts</code>）を呼ぶ、という<strong>今までの形のまま</strong>、機能を足せたと説明できる</li>
+        <li>赤い文字が出たとき、<strong>エラー文 → 原因の行 → 直し方</strong>の順に見られる（ゲーム「バグハンター」で練習）</li>
         <li><code>plan.md</code>の記録まで済ませ、<code>push</code>して公開URLでも確かめられる</li>
       </ul>
     </div>
@@ -89,7 +90,7 @@
         <p class="vz-fig-title" id="cap-w11-map">今日の地図</p>
         <svg class="vz-svg" viewBox="0 0 360 306" role="img" aria-labelledby="w11-map-t w11-map-d">
           <title id="w11-map-t">今日の地図</title>
-          <desc id="w11-map-d">1 第10回に追いつく（15分）、2 機能を足す3つの問いを知る（25分）、3 仕上げ機能のコードを足して試す（50分）、4 自分の企画に広げる（50分）、5 記録して、pushして、公開URLで確かめる（30分）、の順に進む。休憩は3と4のあいだ。最後にまとめが10分ある。</desc>
+          <desc id="w11-map-d">1 第10回に追いつく（15分）、2 機能を足す3つの問いを知る（25分）、3 仕上げ機能のコードを足して試し、ゲーム「バグハンター」でエラーの見つけ方を練習する（50分）、4 自分の企画に広げる（50分）、5 記録して、pushして、公開URLで確かめる（30分）、の順に進む。休憩は3と4のあいだ。最後にまとめが10分ある。</desc>
           <rect class="box-blue" x="8" y="8" width="344" height="48" rx="10"/>
           <text class="t-b" x="22" y="28">① 第10回に追いつく（15分）</text>
           <text class="t-sm" x="22" y="46">動かない人は、ここで動かす</text>
@@ -172,7 +173,7 @@
           </div>
           <h3>作品に、仕上げの機能を足す</h3>
           <div class="timeline-body">
-            <p><strong>コードを足す（30分）</strong></p>
+            <p><strong>コードを足す（25分）</strong></p>
             <figure class="vz-fig" aria-labelledby="cap-w11-where">
               <p class="vz-fig-title" id="cap-w11-where">コードを足す場所</p>
               <svg class="vz-svg" viewBox="0 0 360 380" role="img" aria-labelledby="w11-where-t w11-where-d">
@@ -415,12 +416,12 @@ showProducts();</pre>
               </svg>
               <figcaption>どちらも、<strong>データが変わる → 条件で選ぶ・計算する → 画面を作り直す</strong>、の同じ形です。</figcaption>
             </figure>
-            <p><strong>試して、壊してみる（10分）</strong></p>
+            <p><strong>試して、壊してみる（5分）</strong></p>
             <ul>
               <li><strong>数を変える（ゲーム班）</strong>: <code>Math.floor(score / 5)</code>の<code>5</code>を<code>2</code>に変えて、レベルが上がる速さが変わることを見る。<code>let left = 15;</code>と、<code>left = 15;</code>（「はじめる」の中）の<code>15</code>を<code>30</code>に変えると、30秒のゲームになる。<strong>2か所とも</strong>変えること</li>
               <li><strong>わざと壊す（ゲーム班）</strong>: <code>characters.splice(baseCount);</code>の行を消して、何度か「はじめる」を押す。<strong>動物が増えたまま</strong>始まる。この1行の役目を確かめて、元に戻す</li>
               <li><strong>わざと壊す（EC班）</strong>: <code>shop.innerHTML = "";</code>の行を消して、検索欄に文字を打つ。<strong>商品が増え続ける</strong>。元に戻す</li>
-              <li><strong>考えてみる</strong>: EC班の検索は、「ペン」と「ぺん」（ひらがな）は<strong>別のものとして扱われる</strong>。本物のお店は、どうしていると思うか、隣の人と1分だけ話す（アルファベットなら、小文字にそろえる方法がある。今日は扱わない）</li>
+              <li><strong>時間が余った人は、考えてみる</strong>: EC班の検索は、「ペン」と「ぺん」（ひらがな）は<strong>別のものとして扱われる</strong>。本物のお店は、どうしていると思うか、隣の人と1分だけ話す（アルファベットなら、小文字にそろえる方法がある。今日は扱わない）</li>
               <li>
                 <details class="vz-more">
                   <summary>うまく動かないときの確認</summary>
@@ -436,6 +437,16 @@ showProducts();</pre>
                   </ul>
                 </details>
               </li>
+            </ul>
+            <p><strong>エラーを見つけて直すゲーム「バグハンター」（10分）</strong></p>
+            <div class="demo-cta demo-cta--blue">
+              <p class="demo-cta__heading">🎮 バグハンター（1人用の練習ゲーム）</p>
+              <p class="demo-cta__body">今日足すコード（ゲーム班のタイマー・レベルアップ、EC班の検索）で<strong>起きやすい間違い</strong>を1つ入れた短いコードを見て、<strong>① 原因の行</strong>と<strong>② 直し方</strong>を選びます。<strong>ステージ1（エラーが出る）→ ステージ2（エラーが出ない）</strong>の順に、1人で遊びます。<strong>ステージ3（AIが「できました」と言うコードの見落とし）</strong>は、早く終わった人、欠席した人、復習向けです。どちらの班のコードも出ます。入力した内容はどこにも送信・保存されません。</p>
+              <a href="bug-game.html" class="demo-cta__link">→ ゲームを開く</a>
+            </div>
+            <ul>
+              <li>ゲームの目的は、<strong>今日のコードで赤い文字が出たとき</strong>に、<strong>エラー文を読んで、原因の行を探す</strong>ことに慣れること。<a href="week07.html">第7回</a>の「バグ修正ワーク④」（練習問題<code>cart-bug.html</code>）の続きで、今回は<strong>今日足すコード</strong>が題材</li>
+              <li>遊んだあと、自分の作品で<strong>赤い文字が出ていたら</strong>、ゲームと同じ順（<strong>エラー文 → 原因の行 → 直し方</strong>）で見る。<strong>直したら、前からあった機能</strong>（保存・クリックで点が入る、など）も、もう一度動かす</li>
             </ul>
           </div>
         </div>
