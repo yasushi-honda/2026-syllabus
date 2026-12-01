@@ -74,6 +74,7 @@
     <div class="syllabus-section">
       <h2>この回のゴール</h2>
       <ul>
+        <li>第10回の<strong>ループの3つの決めごと＋回数の上限</strong>が、今日の計画の<strong>どの欄にあたるか</strong>を、例を使って説明できる</li>
         <li>第10回の短い計画から、<strong>今日足す機能を1つ</strong>決め、<strong>前からある機能の確認</strong>を含む「確かめ方」で、足す前に書ける</li>
         <li>決めごと3つと<strong>回数の上限</strong>を守り、機能を足すループを<strong>1機能につき最大2周</strong>まわせる（止める条件に合ったら、そこで止める）</li>
         <li>ずれたときに、原因が<strong>計画の書き方・送り方・AIのぶれ</strong>のどれかを切り分けてから、直す・止めるを自分で決められる</li>
@@ -124,14 +125,69 @@
           </div>
           <h3>記録を開き、機能を足すときの注意を知り、今日の計画を書く</h3>
           <div class="timeline-body">
-            <p><strong>道具と記録を開く（8分）</strong></p>
+            <p><strong>道具と記録を開く（5分）</strong></p>
             <ul>
               <li>「agyへの指示メモ」と<strong>対話ログ</strong>を開く。第10回の最後に書いた<strong>第11回の短い計画</strong>（目標・足さないもの・確かめ方・回数の上限）と、<strong>周回ログ</strong>を読み返す。<strong>人に見せるかもしれない記録に、実名・他人の個人情報・APIキーが入っていないか</strong>も、ここで探す（見つけたら、<code>＊＊＊</code>に書き換える）</li>
               <li><strong>agyを選んでいる人</strong>: 停止していたCodespaceを<strong>再開（resume）</strong>する——「Create codespace」で新規作成しない（resumeで動かないときは、講師に声をかける）。<code>python3 -m http.server 8000</code>を実行し、「ポート」タブ→<strong>「エディターでプレビュー」</strong>でSimple Browserを開く。agyで再ログインを求められたら、第2回と同じ手順で再認証する</li>
               <li><strong>Buildを選んでいる人</strong>は、<a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>（学校のアカウント）で作品を開く（見つからないときは、講師に声をかける）</li>
               <li>第10回を欠席した人・計画を書けていない人は、この下の「今日の計画」を、最初から書く</li>
             </ul>
-            <p><strong>機能を足すと、何が起きやすいか（12分）</strong></p>
+            <p><strong>第10回のループを、今日どう使うか（8分）</strong></p>
+            <ul>
+              <li>第10回は、<strong>プロンプトを1回書いて終わり</strong>ではなく、<strong>見て、直して、また頼む</strong>（＝ループ）を学んだ。ただし、ループは<strong>止める条件がないと、止まらない</strong>（ゲーム『<a href="loop-game.html" target="_blank" rel="noopener">ループハンター</a>』の1ステージ目）</li>
+              <li>今日は、そのループを<strong>自分の作品で、本当にまわす回</strong>。第10回の決めごとは、<strong>今日の計画の欄</strong>になる（下の図）。AIに自動でまわさせず、<strong>人が1周ずつ見て</strong>、次を決める</li>
+            </ul>
+            <figure class="vz-fig" aria-labelledby="cap-a11-link">
+              <p class="vz-fig-title" id="cap-a11-link">第10回のことば → 今日の計画の欄</p>
+              <svg class="vz-svg" viewBox="0 0 360 366" role="img" aria-labelledby="a11-link-t a11-link-d">
+                <title id="a11-link-t">第10回のことばと、今日の計画の欄の対応</title>
+                <desc id="a11-link-d">1周の大きさは、計画の1周の大きさの欄（触る所）と、今日の目標、足さないもの。止める条件は、足した機能の確かめ方と、前からある機能の確認。人が見る場所は、プレビューと差分を自分の目で見ること。回数の上限は、1機能につき2周まで。周回ログは、今日の周回ログに、足した機能と前からある機能の丸三角バツを書くこと。ループハンターで学んだ、止める条件がないループは止まらない、を思い出す。</desc>
+                <rect class="box-white" x="8" y="8" width="140" height="52" rx="10"/>
+                <text class="t-b" x="20" y="30">1周の大きさ</text>
+                <text class="t-sm" x="20" y="50">決めごと①</text>
+                <line class="line" x1="150" y1="34" x2="168" y2="34" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="172" y="8" width="180" height="52" rx="10"/>
+                <text class="t-sm" x="182" y="29">【1周の大きさ】（触る所）</text>
+                <text class="t-sm" x="182" y="49">＋目標・足さないもの</text>
+                <rect class="box-white" x="8" y="68" width="140" height="52" rx="10"/>
+                <text class="t-b" x="20" y="90">止める条件</text>
+                <text class="t-sm" x="20" y="110">決めごと②</text>
+                <line class="line" x1="150" y1="94" x2="168" y2="94" marker-end="url(#mk-s)"/>
+                <rect class="box-purple box-key" x="172" y="68" width="180" height="52" rx="10"/>
+                <text class="t-sm" x="182" y="89">①足した機能の確かめ方</text>
+                <text class="t-sm" x="182" y="109">②前からある機能の確認</text>
+                <rect class="box-white" x="8" y="128" width="140" height="52" rx="10"/>
+                <text class="t-b" x="20" y="150">人が見る場所</text>
+                <text class="t-sm" x="20" y="170">決めごと③</text>
+                <line class="line" x1="150" y1="154" x2="168" y2="154" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="172" y="128" width="180" height="52" rx="10"/>
+                <text class="t-sm" x="182" y="149">プレビューと差分を</text>
+                <text class="t-sm" x="182" y="169">自分の目で見る</text>
+                <rect class="box-white" x="8" y="188" width="140" height="52" rx="10"/>
+                <text class="t-b" x="20" y="210">回数の上限</text>
+                <text class="t-sm" x="20" y="230">決めごと＋上限</text>
+                <line class="line" x1="150" y1="214" x2="168" y2="214" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="172" y="188" width="180" height="52" rx="10"/>
+                <text class="t-sm" x="182" y="209">1機能につき2周まで</text>
+                <text class="t-sm" x="182" y="229">越えたら止めて原因を見る</text>
+                <rect class="box-white" x="8" y="248" width="140" height="52" rx="10"/>
+                <text class="t-b" x="20" y="270">周回ログ</text>
+                <text class="t-sm" x="20" y="290">第10回の記録</text>
+                <line class="line" x1="150" y1="274" x2="168" y2="274" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="172" y="248" width="180" height="52" rx="10"/>
+                <text class="t-sm" x="182" y="269">今日の周回ログ</text>
+                <text class="t-sm" x="182" y="289">①②の◎△✕を書く</text>
+                <rect class="box-white" x="8" y="308" width="140" height="52" rx="10"/>
+                <text class="t-b" x="20" y="330">ループハンター</text>
+                <text class="t-sm" x="20" y="350">第10回のゲーム</text>
+                <line class="line" x1="150" y1="334" x2="168" y2="334" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="172" y="308" width="180" height="52" rx="10"/>
+                <text class="t-sm" x="182" y="329">止める条件なしは</text>
+                <text class="t-sm" x="182" y="349">止まらない、を思い出す</text>
+              </svg>
+              <figcaption>第10回の3つの決めごとは、授業用の整理です。今日は、<strong>止める条件が2本立て</strong>（①②）になる所だけが、新しい点です。</figcaption>
+            </figure>
+            <p><strong>機能を足すと、何が起きやすいか（10分）</strong></p>
             <figure class="vz-fig" aria-labelledby="cap-a11-add">
               <p class="vz-fig-title" id="cap-a11-add">足したあとに、見るものは2つ</p>
               <svg class="vz-svg" viewBox="0 0 360 320" role="img" aria-labelledby="a11-add-t a11-add-d">
@@ -161,7 +217,7 @@
               <li>だから、足す<strong>前に</strong>、前からある機能を<strong>1つ</strong>選んで、「<strong>ここは今、こう動く</strong>」と画面で言える形にしておく（例: 「商品をクリックすると、カートの数が1増える」「スタートを押すと、キャラが動く」）。足した<strong>あと</strong>に、同じ操作を自分でやって、見比べる</li>
               <li>第10回の<strong>止める条件</strong>は、ここで<strong>2本立て</strong>になる——<strong>①足した機能が確かめ方どおり、かつ ②前からある機能が動く</strong>。どちらかが✕なら、止める条件には合っていない</li>
             </ul>
-            <p><strong>今日の計画を書く（20分）</strong></p>
+            <p><strong>今日の計画を書く（17分）</strong></p>
             <ul>
               <li>第10回で書いた短い計画を、<strong>今日の計画の型</strong>に書き移す。足す機能は<strong>1つだけ</strong>。作品が動かない人、最小版まで届いていない人は、今日の目標を「<strong>最小版を動かすこと</strong>」にしてよい</li>
               <li>
@@ -175,6 +231,16 @@
 【止める条件②＝前からある機能の確認】（足す前に動いていること1つ。「＿＿すると、＿＿になる」。動くものがまだない人は「なし」でよい）
 【回数の上限】（例: 1機能につき2周まで。越えたら止めて、原因を見る）
 【人が見る場所】（例: 毎周、プレビューと差分を、自分の目で見る）</pre>
+              </li>
+              <li>
+                <p><strong>記入例</strong>（agyで作った「やることリスト」に、機能を1つ足す場合。<strong>自分の作品に合わせて書き換える</strong>）</p>
+<pre class="md-preview">【今日の目標】完了にチェックを入れた項目に、取り消し線を付ける
+【1周の大きさ】項目を画面に出す部分（render関数）だけ
+【足さないもの】削除ボタン・色の変更・保存。「追加」の処理は変えない
+【止める条件①＝足した機能の確かめ方】項目の□を押すと、その項目の文字に線が引かれる。もう一度押すと、線が消える
+【止める条件②＝前からある機能の確認】入力欄に文字を書いて「追加」を押すと、一覧の下に項目が1つ増える
+【回数の上限】2周まで。越えたら止めて、原因を見る
+【人が見る場所】プレビューで①②を自分で操作する。差分を読んで、変更が render関数の外に出ていないか見る</pre>
               </li>
               <li>書けたら、<strong>確かめ方①②が、画面で言えるか</strong>を見る。「いい感じになったら」のような言い方は、止まらないことがあるので、画面で言える言葉に直す（講師・隣の人に、1回読んでもらってよい）</li>
               <li>足す前に、<strong>前からある機能の確認②を、今の作品で1回やって</strong>、本当に動いているかも見ておく（動いていなければ、まず、それを今日の目標にする）</li>
@@ -219,6 +285,35 @@
               <li><strong>Buildの人</strong>: 設定の<code>Versions</code>タブで、足す前の版があることを見ておく。<strong>戻せるかは、第7回から続けて教員が確認中</strong>（未確認）。戻れない場合に備えて、足す前のコードを、メモに貼っておくとよい</li>
               <li>前からある機能の確認②を、<strong>足す前に</strong>もう一度やって、動くことを見る</li>
             </ul>
+            <figure class="vz-fig" aria-labelledby="cap-a11-ex">
+              <p class="vz-fig-title" id="cap-a11-ex">例：取り消し線を足す、2周の流れ</p>
+              <svg class="vz-svg" viewBox="0 0 360 336" role="img" aria-labelledby="a11-ex-t a11-ex-d">
+                <title id="a11-ex-t">やることリストに取り消し線を足す2周の例</title>
+                <desc id="a11-ex-d">計画は、完了した項目に取り消し線を付ける。確かめ方の1は、押すと線が引かれてもう一度押すと消えること。2は、追加ボタンで項目が増えること。1周目は、1が三角で線は引けたが消えない。2は丸。直して頼む。2周目は、1が丸になったが、2がバツで追加できなくなった。上限の2周に来たので止める。原因は送り方で、2周目の頼みに、計画の足さないもの（追加の処理は変えない）を付け直さなかった。</desc>
+                <rect class="box-white" x="8" y="8" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="30">計画：完了した項目に取り消し線</text>
+                <text class="t-sm" x="22" y="50">①押すと線が出て、もう一度で消える ②追加できる</text>
+                <line class="line" x1="180" y1="62" x2="180" y2="72" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="8" y="74" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="96">1周目　①△　②◎</text>
+                <text class="t-sm" x="22" y="116">線は引けたが、消えない</text>
+                <text class="t-sm" x="22" y="130">→ 直して頼む（消える点だけ）</text>
+                <line class="line" x1="180" y1="138" x2="180" y2="148" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="8" y="150" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="172">2周目　①◎　②✕</text>
+                <text class="t-sm" x="22" y="192">消えるようになったが</text>
+                <text class="t-sm" x="22" y="206">「追加」で項目が増えなくなった</text>
+                <line class="line" x1="180" y1="214" x2="180" y2="224" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="226" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="248">2周の上限。②に届かず、止める</text>
+                <text class="t-sm" x="22" y="266">動いていた版は、残してある</text>
+                <line class="line" x1="180" y1="278" x2="180" y2="288" marker-end="url(#mk-s)"/>
+                <rect class="band" x="8" y="290" width="344" height="40" rx="8"/>
+                <text class="t-c t-sm" x="180" y="308">原因は②送り方</text>
+                <text class="t-c t-sm" x="180" y="324">2周目に「足さないもの」を付けなかった</text>
+              </svg>
+              <figcaption>②（前からある機能の確認）を見ていなければ、<strong>2周目は◎と思って終わっていた</strong>かもしれません。止まるのも、ループの設計のうちです。</figcaption>
+            </figure>
             <p><strong>1周目（15分）</strong></p>
             <ul>
               <li>
@@ -240,7 +335,8 @@
             <ul>
               <li>agyの人は、プレビューを開く前に、Simple Browserのアドレスバーの<strong>末尾だけ</strong>を、今編集したファイル名（例: <code>/sakuhin-2.html</code>）に書き換えて更新する（前のファイル名のままだと、足す前の画面が出る）</li>
               <li>プレビューで、<strong>①足した機能を、確かめ方どおりに操作</strong>する。次に、<strong>②前からある機能を、足す前と同じ操作で</strong>確かめる。AIが「できました」と言っても、<strong>自分の目で、①②の両方</strong>を見る</li>
-              <li>◎（①②とも合った）／△（①か②がずれた）／✕（動かない・壊れた）を決める（②が「なし」の人は、①だけで決める）。そして<strong>続ける（次の機能へ）／直して頼む（2周目）／止める</strong>のどれにするかを、自分で決める</li>
+              <li>◎（①②とも合った）／△（①か②がずれた）／✕（動かない・壊れた）を決める（②が「なし」の人は、①だけで決める）。<strong>やることリストの例</strong>: ◎＝線が引かれて消え、追加もできる／△＝線は引かれるが消えない（①がずれた）、または線は出るが追加が1回おきにしかできない（②がずれた）／✕＝画面が真っ白で何も出ない</li>
+              <li>◎△✕を決めたら、<strong>続ける（次の機能へ）／直して頼む（2周目）／止める</strong>のどれにするかを、自分で決める</li>
             </ul>
             <p><strong>2周目（15分。◎なら、しなくてよい）</strong></p>
             <ul>
@@ -259,6 +355,13 @@
 1周目 ①頼んだこと:　②結果（①足した機能 ◎△✕／②前からある機能 ◎△✕）:　③次にしたこと（続ける／直して頼む／止める。理由）:　④人が見た所:
 2周目 ①頼んだこと:　②結果（①◎△✕／②◎△✕）:　③次にしたこと:　④人が見た所:
 ⑤学び（次から、こうする）:</pre>
+              </li>
+              <li>
+                <p><strong>書き方の例</strong>（上の「取り消し線」の例。自分の作品のことを、自分の言葉で書く）</p>
+<pre class="md-preview">【周回ログ（第11回）】1つ目の機能: 完了した項目に取り消し線
+1周目 ①頼んだこと: 計画をそのまま送った　②結果（①△／②◎）: 線は引けたが、もう一度押しても消えない。追加は動く　③次にしたこと: 直して頼む（「もう一度押すと線が消えるように」の1点だけ）　④人が見た所: 追加ボタンを押して増えるか。差分は render関数だけだった
+2周目 ①頼んだこと: 消えない点だけ頼んだ（計画の「足さないもの」は付けなかった）　②結果（①◎／②✕）: 線は消えるようになったが、追加で項目が増えない　③次にしたこと: 上限なので止める（足す前の版は残してある）　④人が見た所: 差分で、追加の処理も書き換わっていた
+⑤学び: AIは直すとき、近くの別の所も触ることがある（原因は②送り方）。次は、直す頼みにも「追加の処理は変えない」（足さないもの）をもう一度付ける</pre>
               </li>
               <li>書いた行に、<strong>実名・他人の個人情報・APIキー</strong>が入っていないかも、その場で見る</li>
             </ul>

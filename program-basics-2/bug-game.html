@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>バグハンター（1人用の練習ゲーム） | プログラム基礎 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=27">
+  <!-- 第11回「個人制作③ 仕上げ機能」の、エラーを見つけて直す練習ゲーム。第11回で足すコード（ゲーム班のタイマー・レベルアップ、EC班の検索）で、授業中に起きやすい間違いを1つ入れた短いコードを見て、「①どの行が原因か」「②どう直すか」を選ぶ。入力・結果はどこにも送信・保存しない（再読み込みで最初から）。コードの断片は、このゲームのために単純にしたもので、授業のコードそのままではない。エラー文の言い方はブラウザ（Chrome）で出る形に近づけてあるが、細部は環境で違うことがある。「①②の2段階」「3つのステージ」は授業用の整理で、公式の分類ではない -->
+  <style>
+    .bh-note { background: #fff8e6; border: 1px solid #e8c766; border-radius: 6px; padding: .7rem 1rem; margin: 0 0 1.2rem; font-size: .9rem; line-height: 1.7; }
+    .bh-bar { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; justify-content: space-between; background: #1f3a52; color: #fff; border-radius: 8px; padding: .6rem .9rem; margin-bottom: 1rem; position: sticky; top: 0; z-index: 5; }
+    .bh-bar strong { font-size: 1.05rem; }
+    .bh-btn { display: inline-block; padding: .5rem .95rem; border: 0; border-radius: 6px; background: #2f5d8a; color: #fff; font-weight: 600; font-size: .92rem; cursor: pointer; font-family: inherit; line-height: 1.4; }
+    .bh-btn:hover:not(:disabled) { background: #234a70; }
+    .bh-btn:disabled { background: #b3bfcb; cursor: not-allowed; }
+    .bh-btn--sub { background: #4a5560; }
+    .bh-btn--sub:hover:not(:disabled) { background: #343c44; }
+    .bh-btn:focus-visible, .bh-line:focus-visible, .bh-opt:focus-visible, .bh-stage:focus-visible { outline: 3px solid #ffb000; outline-offset: 2px; }
+    .bh-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0; }
+    .bh-card { background: #fff; border: 1px solid #d3d9df; border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+    .bh-card h2 { font-size: 1.1rem; margin: 0 0 .5rem; border: 0; padding: 0; }
+    .bh-stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; margin: .8rem 0 1rem; }
+    .bh-stage { text-align: left; background: #fff; border: 2px solid #c3d3e3; border-radius: 10px; padding: .9rem 1rem; cursor: pointer; font-family: inherit; font-size: .9rem; line-height: 1.6; color: inherit; }
+    .bh-stage:hover { border-color: #2f5d8a; background: #f4f8fc; }
+    .bh-stage-title { display: block; font-size: 1.05rem; font-weight: 700; margin: .3rem 0 .2rem; }
+    .bh-stage-num { display: inline-block; background: #2f5d8a; color: #fff; border-radius: 999px; padding: 0 .6rem; font-size: .8rem; font-weight: 700; }
+    .bh-tag { display: inline-block; border-radius: 999px; padding: 0 .6rem; font-size: .78rem; font-weight: 700; margin-right: .3rem; }
+    .bh-tag--game { background: #e6f0fa; color: #1f4a73; border: 1px solid #9fbfdd; }
+    .bh-tag--ec { background: #eaf7ee; color: #14582b; border: 1px solid #8fc9a2; }
+    .bh-label { font-size: .82rem; font-weight: 700; color: #4a5a6a; margin: .8rem 0 .25rem; }
+    .bh-sym { background: #fff3f1; border: 1px solid #e3a59e; border-radius: 8px; padding: .55rem .8rem; line-height: 1.7; font-size: .93rem; margin: .4rem 0; }
+    .bh-sym code { background: #fde0dc; padding: 0 .25rem; border-radius: 3px; word-break: break-all; }
+    .bh-ai { background: #eef6ff; border: 1px solid #b9d3f0; border-radius: 8px; padding: .55rem .8rem; line-height: 1.7; font-size: .93rem; margin: .4rem 0; }
+    .bh-code { list-style: none; margin: .3rem 0; padding: 0; background: #1e2a36; color: #e8eef4; border-radius: 8px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: .8rem; }
+    .bh-code li { margin: 0; }
+    .bh-line { display: flex; gap: .6rem; width: 100%; text-align: left; background: transparent; border: 0; border-left: 4px solid transparent; color: inherit; font: inherit; padding: .3rem .6rem; cursor: pointer; line-height: 1.6; }
+    .bh-line:hover:not(:disabled) { background: #2b3b4b; }
+    .bh-line:disabled { cursor: default; }
+    .bh-ln { flex: 0 0 1.6em; color: #8aa0b5; text-align: right; user-select: none; }
+    .bh-src { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bh-line--picked { background: #3a4a5b; border-left-color: #ffb000; }
+    .bh-line--right { background: #1d4d2b; border-left-color: #4cc26e; }
+    .bh-line--wrong { background: #5a2420; border-left-color: #ff7b6e; }
+    .bh-opts { display: grid; gap: .6rem; margin: .5rem 0; }
+    .bh-opt { text-align: left; background: #fff; border: 2px solid #d3d9df; border-radius: 10px; padding: .6rem .8rem; cursor: pointer; font-family: inherit; font-size: .9rem; color: inherit; line-height: 1.6; }
+    .bh-opt:hover:not(:disabled) { border-color: #2f5d8a; }
+    .bh-opt:disabled { cursor: default; }
+    .bh-opt--right { border-color: #1a7f37; background: #eaf7ee; }
+    .bh-opt--wrong { border-color: #c4382c; background: #ffefed; }
+    .bh-opt code { background: #eef1f4; padding: 0 .25rem; border-radius: 3px; overflow-wrap: anywhere; }
+    .bh-feedback { border-radius: 8px; padding: .7rem .9rem; margin: .6rem 0; font-size: .92rem; line-height: 1.75; }
+    .bh-feedback--good { background: #eaf7ee; border: 1.5px solid #1a7f37; }
+    .bh-feedback--bad { background: #ffefed; border: 1.5px solid #c4382c; }
+    .bh-feedback strong.bh-verdict { display: block; font-size: 1rem; margin-bottom: .2rem; }
+    .bh-stars { color: #b07800; font-weight: 700; letter-spacing: .1em; }
+    .bh-hidden { display: none !important; }
+    .bh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .bh-result { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .5rem 0; }
+    .bh-result th, .bh-result td { border: 1px solid #c3d3e3; padding: .4rem .55rem; text-align: left; vertical-align: top; }
+    .bh-result th { background: #eaf1f8; }
+    .bh-pop { animation: bhPop .35s ease-out; }
+    @keyframes bhPop { from { transform: scale(.97); opacity: .3; } to { transform: scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .bh-pop { animation: none; } }
+    @media (max-width: 480px) { .bh-card { padding: .85rem .8rem; } .bh-code { font-size: .75rem; } }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--blue">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../program-basics-2.html">プログラム基礎 II</a>
+        <span>/</span>
+        <a href="week11.html">第11回</a>
+        <span>/</span>
+        <span>バグハンター</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">バグハンター</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">1人用の練習ゲーム</span>
+            <span class="page-badge">第11回 エラーを見つけて直す</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-blue">
+
+    <div class="bh-note">
+      これは<strong>練習用のゲーム</strong>です。第11回で足すコード（<strong>ゲーム班</strong>のタイマー・レベルアップ、<strong>EC班</strong>の検索）で、<strong>授業中に起きやすい間違い</strong>を1つ入れた短いコードを見て、<strong>① どの行が原因か</strong>、<strong>② どう直すか</strong>を選びます。コードの断片は、このゲームのために<strong>単純にした</strong>ものです。エラー文はChromeで出る形に近づけてありますが、細かい言い方は環境で違うことがあります。入力した内容は<strong>どこにも送信・保存されません</strong>（ページを再読み込みすると最初からになります）。「①②の2段階」は授業用の整理で、公式の分類ではありません。<br>
+      どちらの班のコードも出ます。<strong>自分の班でない問題</strong>も、「エラー文を読む → 原因の行を探す」の練習になります。
+    </div>
+
+    <div class="bh-bar">
+      <span>得点 <strong id="bhScore">0</strong> 点</span>
+      <span>ステージ <strong id="bhStage">―</strong></span>
+      <span><button class="bh-btn bh-btn--sub" type="button" id="bhHomeBtn">ステージを選ぶ</button></span>
+    </div>
+    <div class="bh-sr" aria-live="polite" id="bhLive"></div>
+
+    <section id="bhView"></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============================================================
+  // 判定ロジック（画面から分けてある。検査用に window.__bughunter で公開）
+  // ============================================================
+  // ==LOGIC-START==
+  var LOGIC = (function () {
+    // 1問 = ①原因の行を選ぶ（1点）＋②直し方を選ぶ（1点）＝最大2点。1ステージ4問＝最大8点
+    var STAGES = [
+      { id: 1, title: 'エラーが出るバグ', sub: 'Consoleに赤い文字が出る。エラー文から、原因の行を探す', lead: 'Console（F12）に赤い文字が出ています。エラー文を読んで、原因の行を探します。' },
+      { id: 2, title: 'エラーが出ないバグ', sub: '赤い文字は出ない。画面の様子がおかしい', lead: '赤い文字は<strong>出ません</strong>。でも、画面の動きがおかしい。症状から、原因の行を探します。' },
+      { id: 3, title: 'AIが作ったコードの見落とし', sub: 'AIは「できました」と言う。自分の目で見ると…', lead: 'AIは「できました」と報告しています。でも、<strong>自分で試す</strong>と、ずれています。AIの報告をうのみにせず、原因の行を探します。' }
+    ];
+
+    var QUESTIONS = [
+      // ---------- ステージ1：エラーが出るバグ ----------
+      { id: 'q1', stage: 1, group: 'game', title: '画面に出す関数が、動かない',
+        symptom: 'ページを開くと、<code>Cannot access \'statusText\' before initialization</code>（statusTextを、作る前に使おうとした）と赤い文字が出ます。エラーが指す行は、3行目です。<code>render()</code>は、画面を作り直す関数で、中で<code>showStatus()</code>を呼びます（ここでは省略）。',
+        code: [
+          'let level = 1;',
+          'function showStatus() {',
+          '  statusText.textContent = "レベル " + level;',
+          '}',
+          'render();',
+          'const statusText = document.getElementById("status");'
+        ],
+        causes: [5, 6],
+        why: 'エラーが指す3行目は、<strong>結果が出た場所</strong>です。原因は、<strong>5行目で<code>render();</code>が先に動く</strong>のに、<code>statusText</code>を作るのが6行目（あと）なこと。<code>const</code>は、作る行より前では使えません。',
+        fixes: [
+          { t: '<code>render();</code>を、<code>const statusText = ...</code>の<strong>下</strong>に移す', ok: true, why: '<code>statusText</code>を作ってから<code>render();</code>が動くので、使えます。「呼ぶのは、材料をそろえたあと」と覚えます。' },
+          { t: '3行目の<code>statusText</code>を、<code>"statusText"</code>（引用符つき）に変える', ok: false, why: '引用符をつけると、ただの文字になって、<code>.textContent</code>が使えなくなります。順番の問題は直りません。' },
+          { t: '<code>const</code>を<code>let</code>に変える', ok: false, why: '<code>let</code>でも、作る行より前では使えません（同じエラーになります）。' }
+        ] },
+      { id: 'q2', stage: 1, group: 'game', title: 'のこり秒数の場所が、見つからない',
+        symptom: 'ページを開くと、<code>Cannot set properties of null (setting \'textContent\')</code>（nullに、textContentは入れられない）と赤い文字が出ます。HTMLには<code>&lt;p id="status"&gt;「はじめる」を押してね&lt;/p&gt;</code>があります。',
+        code: [
+          'const startButton = document.querySelector(".start");',
+          'const statusText = document.getElementById("stauts");',
+          'function showStatus() {',
+          '  statusText.textContent = "のこり 15秒";',
+          '}',
+          'showStatus();'
+        ],
+        causes: [2],
+        why: 'HTMLの<code>id</code>は<code>status</code>なのに、2行目は<code>"stauts"</code>（<code>u</code>と<code>t</code>が逆）。見つからないと<code>null</code>（何もない）が返り、あとで<code>.textContent</code>を入れようとして、エラーになります。<strong>見つからないときは、<code>null</code>が返る</strong>。',
+        fixes: [
+          { t: '2行目の<code>"stauts"</code>を、HTMLと同じ<code>"status"</code>に直す', ok: true, why: '<code>getElementById</code>の文字は、HTMLの<code>id</code>と<strong>1文字も違わず</strong>そろえます。' },
+          { t: '4行目の<code>.textContent</code>を<code>.innerHTML</code>に変える', ok: false, why: '<code>null</code>には<code>.innerHTML</code>も入れられません。見つからないことが原因です。' },
+          { t: 'HTMLの<code>&lt;p&gt;</code>を、<code>&lt;div&gt;</code>に変える', ok: false, why: 'タグの種類は関係ありません。<code>id</code>の文字が合っているかが大事です。' }
+        ] },
+      { id: 'q3', stage: 1, group: 'ec', title: '検索のコードが、ページを開いただけで止まる',
+        symptom: 'ページを開くと、<strong>商品が1つも出ません</strong>。<code>Console</code>には、<code>Uncaught SyntaxError: Unexpected token \'{\'</code>（文法のまちがい。ここに{は来ないはず）と赤い文字が出ています。',
+        code: [
+          'function showProducts() {',
+          '  const word = search.value;',
+          '  for (const p of products {',
+          '    if (!p.name.includes(word)) { continue; }',
+          '    shop.appendChild(card(p));',
+          '  }',
+          '}'
+        ],
+        causes: [3],
+        why: '<code>SyntaxError</code>は、「<strong>文の書き方そのもの</strong>が違う」エラーで、実行する前に見つかります。3行目の<code>for (...</code>の<code>(</code>に、対応する<code>)</code>がありません。このエラーが出ると、<strong>ファイル全体が動きません</strong>。',
+        fixes: [
+          { t: '3行目の<code>products</code>のあとに、<code>)</code>を足す（<code>for (const p of products) {</code>）', ok: true, why: '<code>(</code>と<code>)</code>は、<strong>必ずペア</strong>。足りない側を足します。' },
+          { t: '3行目の<code>{</code>を消す', ok: false, why: '<code>for</code>のあとの<code>{ }</code>は、くり返す中身を囲むために必要です。消すと、6行目の<code>}</code>が余ります。' },
+          { t: '4行目の<code>continue</code>を<code>break</code>に変える', ok: false, why: '4行目は、文法として正しいです。エラーが指す場所は3行目なので、そこを見ます。' }
+        ] },
+      { id: 'q4', stage: 1, group: 'ec', title: 'カートに入れようとすると、赤い文字',
+        symptom: '「カートに入れる」を押すと、<code>Uncaught ReferenceError: crat is not defined</code>（cratなんて、知らない）と赤い文字が出ます。',
+        code: [
+          'const cart = [];',
+          'function addToCart(p) {',
+          '  crat.push(p);',
+          '  saveCart();',
+          '  showCart();',
+          '}'
+        ],
+        causes: [3],
+        why: '<code>is not defined</code>は、「<strong>その名前を、作った覚えがない</strong>」というエラーです。1行目で作ったのは<code>cart</code>なのに、3行目は<code>crat</code>（<code>r</code>と<code>a</code>が逆）。<strong>打ち間違い</strong>です。エラー文の名前（<code>crat</code>）を、そのまま検索すると見つかります。',
+        fixes: [
+          { t: '3行目の<code>crat</code>を、<code>cart</code>に直す', ok: true, why: '作った名前と、使う名前を<strong>そろえる</strong>。エラー文に出た名前が、打ち間違いの場所のヒントです。' },
+          { t: '1行目の<code>const</code>を<code>var</code>に変える', ok: false, why: '宣言の種類は関係ありません。名前そのものが違っています。' },
+          { t: '4行目の<code>saveCart();</code>を消す', ok: false, why: '4行目は関係ありません。エラー文の<code>crat</code>が出てくる行を探します。' }
+        ] },
+
+      // ---------- ステージ2：エラーが出ないバグ ----------
+      { id: 'q5', stage: 2, group: 'game', title: 'のこり秒数が、増えていく',
+        symptom: 'Consoleに赤い文字は<strong>出ません</strong>。でも「はじめる」を押すと、のこり秒数が<strong>15、16、17…と増えていき</strong>、ゲームが終わりません。',
+        code: [
+          'timer = setInterval(function () {',
+          '  left = left + 1;',
+          '  if (left <= 0) {',
+          '    clearInterval(timer);',
+          '    playing = false;',
+          '  }',
+          '  showStatus();',
+          '}, 1000);'
+        ],
+        causes: [2],
+        why: 'エラーが出ないバグは、「<strong>書いたとおりに、動いている</strong>」からこそ見つけにくいです。2行目は、<code>left</code>を<strong>1ずつ増やす</strong>書き方。のこり秒数は、<strong>減らす</strong>べきなのに、増やしています。',
+        fixes: [
+          { t: '2行目を<code>left = left - 1;</code>（または<code>left--;</code>）に直す', ok: true, why: '毎秒1ずつ減らせば、0になったとき3行目の条件が当たり、終わります。' },
+          { t: '3行目の<code>left &lt;= 0</code>を、<code>left &gt;= 0</code>に変える', ok: false, why: '増え続けるのが原因なので、条件の向きだけ変えても、直りません（はじめから終わってしまいます）。' },
+          { t: '8行目の<code>1000</code>を<code>10</code>に変える', ok: false, why: '動く間隔が短くなるだけで、増えることは変わりません。' }
+        ] },
+      { id: 'q6', stage: 2, group: 'game', title: '「はじめる」を押す前に、点が入る',
+        symptom: 'Consoleに赤い文字は<strong>出ません</strong>。でも、「はじめる」を<strong>押す前に</strong>動物をクリックしても、点が入ってしまいます。',
+        code: [
+          'let playing = false;',
+          'function hit(cellNumber) {',
+          '  if (playing = false) {',
+          '    return;',
+          '  }',
+          '  score = score + 1;',
+          '  render();',
+          '}'
+        ],
+        causes: [3],
+        why: '3行目の<code>=</code>は、<strong>比べる</strong>記号ではなく、<strong>入れる</strong>記号です。<code>playing = false</code>は「<code>playing</code>に<code>false</code>を入れる」で、結果は<code>false</code>。だから条件に当たらず、<code>return</code>に行きません。比べるときは、<code>===</code>（または<code>!playing</code>）を使います。',
+        fixes: [
+          { t: '3行目を<code>if (!playing) {</code>（または<code>playing === false</code>）に直す', ok: true, why: '<code>!playing</code>は「<code>playing</code>が<code>false</code>のとき」。比べる記号は、<code>=</code>を<strong>3つ</strong>（<code>===</code>）。' },
+          { t: '4行目の<code>return;</code>を消す', ok: false, why: '<code>return</code>は「ここで終わる」ために必要です。消すと、ますます点が入ります。' },
+          { t: '1行目を<code>let playing = true;</code>に変える', ok: false, why: 'はじめから「ゲーム中」になってしまいます。3行目の<code>=</code>の問題は残ります。' }
+        ] },
+      { id: 'q7', stage: 2, group: 'ec', title: '検索すると、合わない商品が出る',
+        symptom: 'Consoleに赤い文字は<strong>出ません</strong>。でも、検索欄に「ペ」と打つと、「ペン」が<strong>消えて</strong>、<strong>ペンではない商品</strong>が並びます。',
+        code: [
+          'shop.innerHTML = "";',
+          'for (const p of products) {',
+          '  if (p.name.includes(word)) {',
+          '    continue;',
+          '  }',
+          '  shop.appendChild(card(p));',
+          '}'
+        ],
+        causes: [3],
+        why: '<code>continue</code>は「<strong>これは飛ばして、次へ</strong>」。3行目は「名前に<code>word</code>が<strong>含まれる</strong>とき」に飛ばすので、合う商品を、飛ばしています。「含まれ<strong>ない</strong>とき」に飛ばすのが正しいので、<code>!</code>（ではない）が要ります。',
+        fixes: [
+          { t: '3行目を<code>if (!p.name.includes(word)) {</code>に直す（<code>!</code>を足す）', ok: true, why: '<code>!</code>は「ではない」。「含まれないときは飛ばす」＝「含まれるものだけ並べる」になります。' },
+          { t: '4行目の<code>continue;</code>を<code>return;</code>に変える', ok: false, why: '<code>return</code>は、くり返し全体を終わらせてしまいます。飛ばすだけなら<code>continue</code>です（次の問題で出ます）。' },
+          { t: '1行目の<code>shop.innerHTML = "";</code>を消す', ok: false, why: '1行目は、並べる前に、前の結果を消すために必要です。消すと、商品が増え続けます。' }
+        ] },
+      { id: 'q8', stage: 2, group: 'ec', title: '最初の商品が合わないと、全部消える',
+        symptom: 'Consoleに赤い文字は<strong>出ません</strong>。でも、検索欄に「ノ」と打つと、最初の商品が合わないだけで、<strong>あとの商品も1つも出ません</strong>（「ノート」は2番目にあるのに）。',
+        code: [
+          'shop.innerHTML = "";',
+          'for (const p of products) {',
+          '  if (!p.name.includes(word)) {',
+          '    return;',
+          '  }',
+          '  shop.appendChild(card(p));',
+          '}'
+        ],
+        causes: [4],
+        why: '<code>return</code>は、<strong>関数そのものを、そこで終わらせます</strong>。最初の商品が合わないと、そこで全部が終わり、あとの商品は見られません。「この商品だけ飛ばして、次を見る」ときは、<code>continue</code>です。',
+        fixes: [
+          { t: '4行目の<code>return;</code>を、<code>continue;</code>に直す', ok: true, why: '<code>continue</code>なら、<strong>次の商品</strong>へ進みます。<code>return</code>と<code>continue</code>は、「全部終わる」と「1つ飛ばす」の違いです。' },
+          { t: '3行目の<code>!</code>を消す', ok: false, why: '前の問題と同じ、反対の間違いになります（合わないものが並びます）。' },
+          { t: '6行目の<code>shop.appendChild(card(p));</code>を、<code>for</code>の外に出す', ok: false, why: '<code>p</code>がわからなくなり、エラーになります。' }
+        ] },
+
+      // ---------- ステージ3：AIが作ったコードの見落とし ----------
+      { id: 'q9', stage: 3, group: 'game', title: 'AIの「5点でレベル2」が、10点になっている',
+        ai: 'AIの報告: 「5点ごとにレベルが上がるようにしました。<code>let level = 1;</code>から始まります。できました！」',
+        symptom: '試すと、赤い文字は出ませんが、<strong>5点になってもレベル1のまま</strong>。10点で、やっとレベル2になります。',
+        code: [
+          'let level = 1;',
+          'function checkLevel() {',
+          '  const newLevel = Math.floor(score / 5);',
+          '  if (newLevel > level) {',
+          '    level = newLevel;',
+          '  }',
+          '}'
+        ],
+        causes: [3],
+        why: '<code>Math.floor(score / 5)</code>は、5点で<code>1</code>、10点で<code>2</code>。レベルは<code>1</code>から始まるので、<code>newLevel &gt; level</code>（1 &gt; 1）は、5点では<strong>当たりません</strong>。「0から数えた数」に<strong><code>+ 1</code></strong>して、レベルとそろえる必要があります。AIの報告の「できました」は、<strong>試して確かめる</strong>までは、わかりません。',
+        fixes: [
+          { t: '3行目を<code>Math.floor(score / 5) + 1</code>に直す', ok: true, why: '0〜4点は1、5〜9点は2…と、<strong>レベルの数え方（1から）にそろいます</strong>。' },
+          { t: '4行目の<code>&gt;</code>を<code>&gt;=</code>に変える', ok: false, why: '5点で<code>1 &gt;= 1</code>は当たりますが、<code>level = 1</code>と、同じ数を入れるだけで、<strong>レベルは1のまま</strong>です（レベル2は、やはり10点）。数え方をそろえるのが先です。' },
+          { t: '1行目を<code>let level = 0;</code>に変える', ok: false, why: '表示が「レベル0」から始まり、授業の「レベル1から」とずれます。' }
+        ] },
+      { id: 'q10', stage: 3, group: 'game', title: '「はじめる」を2回押すと、時間が速くなる',
+        ai: 'AIの報告: 「「はじめる」を押すと、15秒のタイマーが動くようにしました。できました！」',
+        symptom: '1回押すだけなら、普通に動きます。でも、「はじめる」を<strong>2回押す</strong>と、のこり秒数が<strong>倍の速さ</strong>で減ります。',
+        code: [
+          'startButton.addEventListener("click", function () {',
+          '  left = 15;',
+          '  playing = true;',
+          '  timer = setInterval(tick, 1000);',
+          '});'
+        ],
+        causes: [4],
+        why: '<code>setInterval</code>は、押すたびに<strong>新しいタイマーを1つ増やします</strong>。前のタイマーを止めないと、2つのタイマーが同時に動き、時間が倍の速さで減ります。<strong>AIは、1回だけ試した前提で作りがち</strong>です。自分で、<strong>2回押す・途中で押す</strong>など、いじわるな試し方をします。',
+        fixes: [
+          { t: '4行目の前に、前のタイマーを止める（<code>clearInterval(timer);</code>）を足す', ok: true, why: '押すたびに、前のタイマーを止めてから、新しく作ります。授業のコードにある<code>if (timer !== null)</code>は、これのためです。' },
+          { t: '2行目の<code>left = 15;</code>を消す', ok: false, why: '2回目に、秒数が戻らなくなります。タイマーが重なる問題は、残ります。' },
+          { t: '4行目の<code>1000</code>を<code>2000</code>に変える', ok: false, why: '間隔が長くなるだけで、2つ動く問題は、残ります。' }
+        ] },
+      { id: 'q11', stage: 3, group: 'ec', title: '何を打っても、全部の商品が出たまま',
+        ai: 'AIの報告: 「検索欄に文字を打つと、名前に合う商品だけが並ぶようにしました。できました！」',
+        symptom: '試すと、赤い文字は出ません。でも、検索欄に<strong>何を打っても</strong>、<strong>全部の商品が出たまま</strong>です。',
+        code: [
+          'const word = search.value;',
+          'function showProducts() {',
+          '  shop.innerHTML = "";',
+          '  for (const p of products) {',
+          '    if (!p.name.includes(word)) { continue; }',
+          '    shop.appendChild(card(p));',
+          '  }',
+          '}',
+          'search.addEventListener("input", showProducts);'
+        ],
+        causes: [1],
+        why: '1行目は、<strong>ページを開いたとき1回だけ</strong>、検索欄の中身（まだ空）を読みます。<code>word</code>は、ずっと<code>""</code>（空）のまま。空の文字は、どの名前にも含まれるので、全部が並びます。<strong>打つたびに読む</strong>には、<code>showProducts</code>の<strong>中</strong>で読みます。',
+        fixes: [
+          { t: '1行目を、<code>showProducts</code>の<strong>中</strong>（3行目の前）に移す', ok: true, why: '関数が動くたび（打つたび）に、<strong>そのときの入力</strong>を読めます。' },
+          { t: '9行目の<code>"input"</code>を<code>"click"</code>に変える', ok: false, why: 'クリックでは動くようになりますが、<code>word</code>は空のままで、絞り込まれません。' },
+          { t: '5行目の<code>continue</code>を<code>break</code>に変える', ok: false, why: '<code>break</code>は、くり返しを終わらせます。<code>word</code>が空のままという原因は、残ります。' }
+        ] },
+      { id: 'q12', stage: 3, group: 'ec', title: '絞り込んでも、件数が「5件」のまま',
+        ai: 'AIの報告: 「絞り込んだあとの件数を、「◯件」と出すようにしました。できました！」',
+        symptom: '試すと、赤い文字は出ません。絞り込みは動きますが、「ペ」で1件に絞っても、件数は<strong>「5件」のまま</strong>です（全部で5つの商品があります）。',
+        code: [
+          'let count = 0;',
+          'for (const p of products) {',
+          '  count++;',
+          '  if (!p.name.includes(word)) { continue; }',
+          '  shop.appendChild(card(p));',
+          '}',
+          'countText.textContent = count + "件";'
+        ],
+        causes: [3],
+        why: '3行目の<code>count++</code>は、<code>continue</code>の<strong>前</strong>にあります。合わない商品でも、先に数えてしまうので、いつも全部の数になります。<strong>並べたものだけ</strong>数えるには、<code>continue</code>を<strong>通りぬけたあと</strong>（並べる行のそば）で数えます。',
+        fixes: [
+          { t: '3行目の<code>count++;</code>を、<code>shop.appendChild(card(p));</code>の<strong>あと</strong>に移す', ok: true, why: '<code>continue</code>で飛ばされた商品は、そこまで届かないので、数えません。<strong>数える場所</strong>が大事です。' },
+          { t: '7行目の<code>count</code>を、<code>products.length</code>に変える', ok: false, why: '<code>products.length</code>は、全部の数（5）です。絞り込んだ数ではありません。' },
+          { t: '1行目の<code>let count = 0;</code>を、<code>for</code>の中に入れる', ok: false, why: '商品ごとに0に戻ってしまううえ、7行目で<code>count</code>が見えなくなり、<code>count is not defined</code>のエラーになります。' }
+        ] }
+    ];
+
+    function stageOf(id) { return STAGES.filter(function (s) { return s.id === id; })[0]; }
+    function questionsOf(stageId) { return QUESTIONS.filter(function (q) { return q.stage === stageId; }); }
+    function questionById(id) { return QUESTIONS.filter(function (q) { return q.id === id; })[0]; }
+    // ①原因の行（line＝1から数えた行番号）
+    function judgeCause(q, line) { return { ok: q.causes.indexOf(line) >= 0 }; }
+    // ②直し方（index＝選択肢の番号）
+    function judgeFix(q, index) { var f = q.fixes[index]; return { ok: !!(f && f.ok) }; }
+    function starsOf(points) { return points >= 8 ? 3 : (points >= 6 ? 2 : (points >= 4 ? 1 : 0)); }
+    function starsText(n) { return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
+    // 選択肢の順番は、毎回同じだと「いちばん上が正解」と覚えるので、ずらす（問題の番号で決める）
+    function fixOrder(q, seed) {
+      var idx = q.fixes.map(function (_, i) { return i; });
+      var shift = (seed + q.id.length + parseInt(q.id.slice(1), 10)) % idx.length;
+      return idx.slice(shift).concat(idx.slice(0, shift));
+    }
+    return { STAGES: STAGES, QUESTIONS: QUESTIONS, stageOf: stageOf, questionsOf: questionsOf, questionById: questionById, judgeCause: judgeCause, judgeFix: judgeFix, starsOf: starsOf, starsText: starsText, fixOrder: fixOrder };
+  })();
+  // ==LOGIC-END==
+
+  window.__bughunter = LOGIC;
+
+  // ============================================================
+  // 画面
+  // ============================================================
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function say(msg) { var l = $('bhLive'); l.textContent = ''; setTimeout(function () { l.textContent = msg; }, 30); }
+  function scrollTopOfView() { var v = $('bhView'); if (v.getBoundingClientRect().top < 0) v.scrollIntoView({ block: 'start' }); }
+
+  var S = { stage: 0, qi: 0, step: 1, results: {}, points: {}, seed: 0 };
+
+  function totalPoints() { var t = 0; Object.keys(S.points).forEach(function (k) { t += S.points[k]; }); return t; }
+  function stagePoints(stageId) { var t = 0; LOGIC.questionsOf(stageId).forEach(function (q) { t += (S.points[q.id] || 0); }); return t; }
+  function updateBar() { $('bhScore').textContent = totalPoints(); $('bhStage').textContent = S.stage ? S.stage + ' / 3' : '―'; }
+  function view(html) { var v = $('bhView'); v.innerHTML = html; v.classList.remove('bh-pop'); void v.offsetWidth; v.classList.add('bh-pop'); updateBar(); var hd = v.querySelector('h2'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); } }
+  function tagOf(q) { return q.group === 'game' ? '<span class="bh-tag bh-tag--game">ゲーム班のコード</span>' : '<span class="bh-tag bh-tag--ec">EC班のコード</span>'; }
+
+  function home() {
+    S.stage = 0;
+    var h = '<div class="bh-card"><h2>ステージを選ぶ</h2>' +
+      '<p>1ステージは4問です。1問ごとに、<strong>① 原因の行</strong>（1点）と、<strong>② 直し方</strong>（1点）を選びます。1ステージ8点満点。ステージ1から順に、が、おすすめです。</p>' +
+      '<div class="bh-stages">';
+    LOGIC.STAGES.forEach(function (st) {
+      var p = stagePoints(st.id);
+      var done = LOGIC.questionsOf(st.id).every(function (q) { return S.results[q.id] && S.results[q.id].fix; });
+      h += '<button type="button" class="bh-stage" data-st="' + st.id + '"><span class="bh-stage-num">ステージ' + st.id + '</span><span class="bh-stage-title">' + esc(st.title) + '</span>' + esc(st.sub) +
+        (done ? '<br><span class="bh-stars">' + LOGIC.starsText(LOGIC.starsOf(p)) + '</span>（' + p + ' / 8点）' : '') + '</button>';
+    });
+    h += '</div><p class="bh-label">ステージ3は、早く終わった人向けでもあります。</p></div>';
+    view(h);
+    document.querySelectorAll('[data-st]').forEach(function (b) { b.onclick = function () { startStage(+b.dataset.st); scrollTopOfView(); }; });
+  }
+
+  function startStage(id) {
+    S.stage = id; S.qi = 0; S.step = 1; S.seed++;
+    LOGIC.questionsOf(id).forEach(function (q) { delete S.results[q.id]; delete S.points[q.id]; });
+    question();
+  }
+
+  function codeHtml(q, picked, mode) {
+    // mode: 'pick'（行を選べる）／'done'（結果を色で出す）
+    var h = '<ol class="bh-code" aria-label="コード">';
+    q.code.forEach(function (src, i) {
+      var n = i + 1;
+      var cls = 'bh-line';
+      if (mode === 'done') {
+        var isCause = q.causes.indexOf(n) >= 0;
+        if (isCause) cls += ' bh-line--right';
+        else if (picked === n) cls += ' bh-line--wrong';
+      }
+      h += '<li><button type="button" class="' + cls + '" data-line="' + n + '"' + (mode === 'done' ? ' disabled' : '') + ' aria-label="' + n + '行目 ' + esc(src) + '"><span class="bh-ln" aria-hidden="true">' + n + '</span><span class="bh-src">' + esc(src) + '</span></button></li>';
+    });
+    return h + '</ol>';
+  }
+
+  function question() {
+    var st = LOGIC.stageOf(S.stage);
+    var qs = LOGIC.questionsOf(S.stage);
+    var q = qs[S.qi];
+    var r = S.results[q.id] || {};
+    var h = '<div class="bh-card"><h2>ステージ' + st.id + '：' + esc(st.title) + '　<span style="font-weight:400;font-size:.9rem">問題 ' + (S.qi + 1) + ' / ' + qs.length + '</span></h2>';
+    if (S.qi === 0 && !r.cause) h += '<p>' + st.lead + '</p>';
+    h += '<p>' + tagOf(q) + '<strong>' + esc(q.title) + '</strong></p>';
+    if (q.ai) h += '<div class="bh-ai">' + q.ai + '</div>';
+    h += '<div class="bh-sym">' + q.symptom + '</div>';
+
+    if (!r.cause) {
+      h += '<p class="bh-label">① 原因の行を選ぶ（その行を押す）</p>' + codeHtml(q, null, 'pick');
+      view(h + '</div>');
+      document.querySelectorAll('[data-line]').forEach(function (b) {
+        b.onclick = function () {
+          var line = +b.dataset.line;
+          var j = LOGIC.judgeCause(q, line);
+          S.results[q.id] = { cause: { line: line, ok: j.ok } };
+          S.points[q.id] = (S.points[q.id] || 0) + (j.ok ? 1 : 0);
+          say(j.ok ? '正解。原因の行です。' : 'ちがいます。');
+          question();
+        };
+      });
+      return;
+    }
+
+    h += '<p class="bh-label">① 原因の行</p>' + codeHtml(q, r.cause.line, 'done');
+    h += '<div class="bh-feedback ' + (r.cause.ok ? 'bh-feedback--good' : 'bh-feedback--bad') + '"><strong class="bh-verdict">' +
+      (r.cause.ok ? '✔ 当たり（+1点）' : '✘ ちがう行でした（緑の行が原因）') + '</strong>' + q.why + '</div>';
+
+    if (!r.fix) {
+      h += '<p class="bh-label">② 直し方を選ぶ</p><div class="bh-opts">';
+      LOGIC.fixOrder(q, S.seed).forEach(function (i) { h += '<button type="button" class="bh-opt" data-fix="' + i + '">' + q.fixes[i].t + '</button>'; });
+      view(h + '</div></div>');
+      document.querySelectorAll('[data-fix]').forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.dataset.fix;
+          var j = LOGIC.judgeFix(q, i);
+          r.fix = { index: i, ok: j.ok };
+          S.points[q.id] = (S.points[q.id] || 0) + (j.ok ? 1 : 0);
+          say(j.ok ? '正解。直し方です。' : 'ちがいます。');
+          question();
+        };
+      });
+      return;
+    }
+
+    h += '<p class="bh-label">② 直し方</p><div class="bh-opts">';
+    LOGIC.fixOrder(q, S.seed).forEach(function (i) {
+      var cls = 'bh-opt' + (q.fixes[i].ok ? ' bh-opt--right' : (r.fix.index === i ? ' bh-opt--wrong' : ''));
+      h += '<button type="button" class="' + cls + '" disabled>' + q.fixes[i].t + '</button>';
+    });
+    h += '</div><div class="bh-feedback ' + (r.fix.ok ? 'bh-feedback--good' : 'bh-feedback--bad') + '"><strong class="bh-verdict">' +
+      (r.fix.ok ? '✔ 当たり（+1点）' : '✘ 正しい直し方は、緑の選択肢') + '</strong>' +
+      (r.fix.ok ? q.fixes[r.fix.index].why : q.fixes[r.fix.index].why + '<br><strong>正しい直し方:</strong> ' + q.fixes.filter(function (f) { return f.ok; })[0].why) + '</div>';
+    var last = S.qi === qs.length - 1;
+    h += '<div class="bh-row"><button type="button" class="bh-btn" id="bhNext">' + (last ? 'ステージの結果を見る' : '次の問題へ') + '</button></div></div>';
+    view(h);
+    $('bhNext').onclick = function () { if (last) { finishStage(); } else { S.qi++; question(); } scrollTopOfView(); };
+    $('bhNext').focus({ preventScroll: true });
+  }
+
+  function finishStage() {
+    var st = LOGIC.stageOf(S.stage);
+    var p = stagePoints(st.id);
+    var h = '<div class="bh-card"><h2>ステージ' + st.id + '：' + esc(st.title) + '　結果</h2>' +
+      '<p><span class="bh-stars">' + LOGIC.starsText(LOGIC.starsOf(p)) + '</span>　<strong>' + p + ' / 8点</strong></p>' +
+      '<table class="bh-result"><thead><tr><th>問題</th><th>① 原因の行</th><th>② 直し方</th></tr></thead><tbody>';
+    LOGIC.questionsOf(st.id).forEach(function (q) {
+      var r = S.results[q.id] || {};
+      h += '<tr><td>' + esc(q.title) + '</td><td>' + (r.cause && r.cause.ok ? '○' : '×') + '</td><td>' + (r.fix && r.fix.ok ? '○' : '×') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    h += '<p><strong>つまずきを減らす3つの習慣</strong>（授業用のまとめ）: ①<strong>エラー文の言葉</strong>（<code>is not defined</code>・<code>null</code>・<code>SyntaxError</code>）を、そのまま読む　②エラーが出ない／AIが「できました」と言うときも、<strong>自分で試して</strong>、いじわるな操作（2回押す・空にする）もする　③直したら、<strong>前からあった機能</strong>も、もう一度動かす。</p>';
+    h += '<div class="bh-row">';
+    if (st.id < 3) h += '<button type="button" class="bh-btn" id="bhNextStage">ステージ' + (st.id + 1) + 'へ</button>';
+    h += '<button type="button" class="bh-btn bh-btn--sub" id="bhRetry">このステージをもう一度</button><button type="button" class="bh-btn bh-btn--sub" id="bhHome2">ステージを選ぶ</button></div></div>';
+    view(h);
+    if ($('bhNextStage')) $('bhNextStage').onclick = function () { startStage(st.id + 1); scrollTopOfView(); };
+    $('bhRetry').onclick = function () { startStage(st.id); scrollTopOfView(); };
+    $('bhHome2').onclick = function () { home(); scrollTopOfView(); };
+  }
+
+  $('bhHomeBtn').onclick = function () { home(); scrollTopOfView(); };
+  home();
+})();
+</script>
+</body>
+</html>
