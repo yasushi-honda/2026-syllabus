@@ -137,7 +137,7 @@
     var QUESTIONS = [
       // ---------- ステージ1：エラーが出るバグ ----------
       { id: 'q1', stage: 1, group: 'game', title: '画面に出す関数が、動かない',
-        symptom: 'ページを開くと、<code>Cannot access \'statusText\' before initialization</code>（statusTextを、作る前に使おうとした）と赤い文字が出ます。エラーが指す行は、3行目です。',
+        symptom: 'ページを開くと、<code>Cannot access \'statusText\' before initialization</code>（statusTextを、作る前に使おうとした）と赤い文字が出ます。エラーが指す行は、3行目です。<code>render()</code>は、画面を作り直す関数で、中で<code>showStatus()</code>を呼びます（ここでは省略）。',
         code: [
           'let level = 1;',
           'function showStatus() {',
@@ -159,7 +159,7 @@
           'const startButton = document.querySelector(".start");',
           'const statusText = document.getElementById("stauts");',
           'function showStatus() {',
-          '  statusText.textContent = "レベル " + level;',
+          '  statusText.textContent = "のこり 15秒";',
           '}',
           'showStatus();'
         ],
@@ -395,7 +395,7 @@
   function totalPoints() { var t = 0; Object.keys(S.points).forEach(function (k) { t += S.points[k]; }); return t; }
   function stagePoints(stageId) { var t = 0; LOGIC.questionsOf(stageId).forEach(function (q) { t += (S.points[q.id] || 0); }); return t; }
   function updateBar() { $('bhScore').textContent = totalPoints(); $('bhStage').textContent = S.stage ? S.stage + ' / 3' : '―'; }
-  function view(html) { var v = $('bhView'); v.innerHTML = html; v.classList.remove('bh-pop'); void v.offsetWidth; v.classList.add('bh-pop'); updateBar(); }
+  function view(html) { var v = $('bhView'); v.innerHTML = html; v.classList.remove('bh-pop'); void v.offsetWidth; v.classList.add('bh-pop'); updateBar(); var hd = v.querySelector('h2'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); } }
   function tagOf(q) { return q.group === 'game' ? '<span class="bh-tag bh-tag--game">ゲーム班のコード</span>' : '<span class="bh-tag bh-tag--ec">EC班のコード</span>'; }
 
   function home() {
@@ -405,7 +405,7 @@
       '<div class="bh-stages">';
     LOGIC.STAGES.forEach(function (st) {
       var p = stagePoints(st.id);
-      var done = LOGIC.questionsOf(st.id).every(function (q) { return S.results[q.id]; });
+      var done = LOGIC.questionsOf(st.id).every(function (q) { return S.results[q.id] && S.results[q.id].fix; });
       h += '<button type="button" class="bh-stage" data-st="' + st.id + '"><span class="bh-stage-num">ステージ' + st.id + '</span><span class="bh-stage-title">' + esc(st.title) + '</span>' + esc(st.sub) +
         (done ? '<br><span class="bh-stars">' + LOGIC.starsText(LOGIC.starsOf(p)) + '</span>（' + p + ' / 8点）' : '') + '</button>';
     });
@@ -431,7 +431,7 @@
         if (isCause) cls += ' bh-line--right';
         else if (picked === n) cls += ' bh-line--wrong';
       }
-      h += '<li><button type="button" class="' + cls + '" data-line="' + n + '"' + (mode === 'done' ? ' disabled' : '') + ' aria-label="' + n + '行目"><span class="bh-ln" aria-hidden="true">' + n + '</span><span class="bh-src">' + esc(src) + '</span></button></li>';
+      h += '<li><button type="button" class="' + cls + '" data-line="' + n + '"' + (mode === 'done' ? ' disabled' : '') + ' aria-label="' + n + '行目 ' + esc(src) + '"><span class="bh-ln" aria-hidden="true">' + n + '</span><span class="bh-src">' + esc(src) + '</span></button></li>';
     });
     return h + '</ol>';
   }
