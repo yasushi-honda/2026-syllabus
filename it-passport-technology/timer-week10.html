@@ -155,8 +155,8 @@
     };
 
     // 状態：段階の番号、動いているか、終わる時刻(ms)、止めているときの残り(ms)
-    var st = { idx: 0, running: false, endAt: 0, remain: PHASES[0].min * 60000, sound: false, hidden: false };
-    var wake = null, audioCtx = null, beeped = {};
+    var st = { idx: 0, running: false, endAt: 0, remain: PHASES[0].min * 60000, adjMs: 0, sound: false, hidden: false };
+    var wake = null, wantLock = false, audioCtx = null, beeped = {}, armed = null, armTimer = null, lastBanner = null;
 
     function save() { try { st.savedAt = Date.now(); localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) { /* 保存できなくても動く */ } }
     function load() {
@@ -195,9 +195,14 @@
 
     // ---- 画面を消さない ----
     function lockScreen(on) {
+      wantLock = on;
       try {
         if (on && 'wakeLock' in navigator && !wake) {
-          navigator.wakeLock.request('screen').then(function (l) { wake = l; l.addEventListener('release', function () { wake = null; }); }).catch(function () {});
+          navigator.wakeLock.request('screen').then(function (l) {
+            // 待っている間に止められていたら、すぐ手放す
+            if (!wantLock) { l.release(); return; }
+            wake = l; l.addEventListener('release', function () { wake = null; });
+          }).catch(function () {});
         } else if (!on && wake) { wake.release(); wake = null; }
       } catch (e) { /* 使えない環境では何もしない */ }
     }
@@ -207,13 +212,14 @@
       st.idx = Math.min(Math.max(i, 0), PHASES.length - 1);
       st.running = false;
       st.remain = PHASES[st.idx].min * 60000;
+      st.adjMs = 0;
       beeped = {};
       lockScreen(false);
       save(); render();
     }
     function start() {
       if (st.running) return;
-      if (st.remain <= 0) st.remain = PHASES[st.idx].min * 60000;
+      if (st.remain <= 0) { st.remain = PHASES[st.idx].min * 60000; st.adjMs = 0; beeped = {}; }
       st.endAt = Date.now() + st.remain;
       st.running = true;
       lockScreen(true);
@@ -227,11 +233,31 @@
       save(); render();
     }
     function adjust(min) {
-      var r = remainMs() + min * 60000;
-      r = Math.max(0, r);
+      var r = Math.max(0, remainMs() + min * 60000);
+      st.adjMs += r - remainMs();          // 経過時間の計算がずれないように、足し引きした分を覚えておく
       if (st.running) st.endAt = Date.now() + r; else st.remain = r;
-      beeped = {};
+      // 警告音は、時間を戻して「しきい値より上」に出たものだけ、もう一度鳴らせるようにする
+      if (r > 600000) beeped.m10 = 0;
+      if (r > 60000) beeped.m1 = 0;
+      if (r > 0) beeped.end = 0;
       save(); render();
+    }
+    // 進行中の段階を消してしまう操作は、2回押して確定する（押し間違い・キーの押しっぱなし対策）
+    function guarded(key, label, action) {
+      var r = remainMs();
+      var inProgress = st.running || (r > 0 && r < PHASES[st.idx].min * 60000 + st.adjMs - 1000);   // 終わった段階・始める前の段階は、すぐ実行
+      if (!inProgress || armed === key) { disarm(); action(); return; }
+      armed = key;
+      els.banner.textContent = '「' + label + '」をもう一度押すと実行します（いまの時間は消えます）';
+      lastBanner = null;
+      clearTimeout(armTimer);
+      armTimer = setTimeout(disarm, 3000);
+    }
+    function disarm() { armed = null; clearTimeout(armTimer); lastBanner = null; }
+    function goPhase(delta) {
+      var n = st.idx + delta;
+      if (n < 0 || n >= PHASES.length) return;          // 範囲の外へは進まない（何も起きない）
+      guarded('go' + delta, delta > 0 ? '次の段階' : '前の段階', function () { setPhase(n); });
     }
     function toggleSound() { st.sound = !st.sound; if (st.sound) beep(1); save(); render(); }
     function fullscreen() {
@@ -258,13 +284,13 @@
       var r = remainMs();
       els.phase.textContent = p.name;
       els.time.textContent = mmss(r);
-      els.toggle.textContent = st.running ? '一時停止' : (r <= 0 ? 'もう一度スタート' : (r === p.min * 60000 ? 'スタート' : '再開'));
+      els.toggle.textContent = st.running ? '一時停止' : (r <= 0 ? 'もう一度スタート' : (r >= p.min * 60000 + st.adjMs - 500 ? 'スタート' : '再開'));
       els.sound.textContent = '音：' + (st.sound ? 'オン' : 'オフ');
       els.sound.setAttribute('aria-pressed', st.sound ? 'true' : 'false');
       document.body.classList.toggle('hide-ctl', !!st.hidden);
 
       var total = p.min * 60000;
-      var elapsedMin = (total - r) / 60000;
+      var elapsedMin = Math.max(0, (total + st.adjMs - r) / 60000);
       var warn = false, alert = false, done = r <= 0 && (st.running || st.remain <= 0);
       var banner = '';
 
@@ -278,13 +304,14 @@
       document.body.classList.toggle('is-warn', warn && !alert);
       document.body.classList.toggle('is-alert', alert);
       document.body.classList.toggle('is-done', done);
-      els.banner.textContent = banner;
+      if (armed) banner = els.banner.textContent;     // 確認のメッセージが出ている間は、上書きしない
+      if (banner !== lastBanner) { els.banner.textContent = banner; lastBanner = banner; }
 
       // 終わる時刻・開始からの経過
       var sub = '';
       if (st.running) { sub = '終了予定 ' + hhmm(new Date(st.endAt)) + '　／　' + (p.test ? '経過 ' + Math.floor(elapsedMin) + '分' : ''); }
-      else if (r > 0 && r < total) { sub = '一時停止中'; }
-      else if (r >= total) { sub = '「スタート」を押すと始まります'; }
+      else if (r > 0 && r < total + st.adjMs - 500) { sub = '一時停止中'; }
+      else if (r >= total + st.adjMs - 500) { sub = '「スタート」を押すと始まります'; }
       if (p.test && st.running) {
         var q = Math.min(100, Math.max(0, Math.floor(elapsedMin / MIN_PER_Q)));
         sub += '　目安：問' + q + 'あたり';
@@ -308,8 +335,8 @@
         // 音：テストは残り10分・1分・終了。ほかの段階は終了だけ
         if (p.test && r <= 600000 && r > 0 && !beeped.m10) { beeped.m10 = 1; beep(1); }
         if (p.test && r <= 60000 && r > 0 && !beeped.m1) { beeped.m1 = 1; beep(2); }
-        if (r <= 0 && !beeped.end) {
-          beeped.end = 1; beep(3);
+        if (r <= 0) {
+          if (!beeped.end) { beeped.end = 1; beep(3); }
           st.running = false; st.remain = 0; lockScreen(false); save();
         }
       }
@@ -317,21 +344,25 @@
     }
 
     els.toggle.addEventListener('click', function () { st.running ? pause() : start(); });
-    $('btn-reset').addEventListener('click', function () { setPhase(st.idx); });
-    $('btn-prev').addEventListener('click', function () { setPhase(st.idx - 1); });
-    $('btn-next').addEventListener('click', function () { setPhase(st.idx + 1); });
+    $('btn-reset').addEventListener('click', function () { guarded('reset', 'この段階をやり直す', function () { setPhase(st.idx); }); });
+    $('btn-prev').addEventListener('click', function () { goPhase(-1); });
+    $('btn-next').addEventListener('click', function () { goPhase(1); });
     $('btn-minus').addEventListener('click', function () { adjust(-1); });
     $('btn-plus').addEventListener('click', function () { adjust(1); });
     els.sound.addEventListener('click', toggleSound);
     $('btn-full').addEventListener('click', fullscreen);
 
     document.addEventListener('keydown', function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;      // 押しっぱなしの連続入力は無視する
       var k = e.key.toLowerCase();
-      if (k === ' ' || k === 'spacebar') { e.preventDefault(); st.running ? pause() : start(); }
-      else if (k === 'n') setPhase(st.idx + 1);
-      else if (k === 'p') setPhase(st.idx - 1);
-      else if (k === 'r') setPhase(st.idx);
+      var onControl = e.target && /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.target.tagName);
+      if (k === ' ' || k === 'spacebar') {
+        if (onControl) return;                                         // ボタンにフォーカスがあるときは、ボタン本来の動き
+        e.preventDefault(); st.running ? pause() : start();
+      }
+      else if (k === 'n') goPhase(1);
+      else if (k === 'p') goPhase(-1);
+      else if (k === 'r') guarded('reset', 'この段階をやり直す', function () { setPhase(st.idx); });
       else if (k === 'f') fullscreen();
       else if (k === 'm') toggleSound();
       else if (k === 'h') toggleHide();
