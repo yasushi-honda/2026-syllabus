@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第10回 中間テスト 投影用タイマー | ITパスポート テクノロジー系</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #101418;
+      --fg: #f4f6f8;
+      --dim: #9aa5b1;
+      --line: #2b333b;
+      --ok: #4cd9a0;
+      --warn: #ffb020;
+      --alert: #ff5a5f;
+      --card: #1a2027;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      height: 100vh; height: 100dvh; overflow: hidden;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      transition: background-color .4s;
+    }
+    body.is-warn { background: #2a1f08; }
+    body.is-alert { background: #2d0f12; }
+    body.is-done { animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { 50% { background: #5a1318; } }
+    @media (prefers-reduced-motion: reduce) { body.is-done { animation: none; background: #5a1318; } }
+
+    header.top {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+      padding: .5rem 1.25rem; border-bottom: 1px solid var(--line);
+    }
+    .title { font-size: clamp(1.1rem, min(2.6vw, 4vh), 2rem); font-weight: 700; margin: 0; }
+    .clock { font-size: clamp(1rem, min(2.4vw, 3.6vh), 1.8rem); color: var(--dim); font-variant-numeric: tabular-nums; }
+
+    main { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: .4rem 1.25rem; text-align: center; }
+    .time {
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(4rem, min(24vw, 30vh), 24rem);
+      line-height: 1;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -.02em;
+    }
+    body.is-warn .time { color: var(--warn); }
+    body.is-alert .time, body.is-done .time { color: var(--alert); }
+    .sub { font-size: clamp(1rem, min(2.6vw, 3.6vh), 2.2rem); color: var(--dim); margin: .15em 0 0; min-height: 1.3em; }
+    .banner { min-height: 1.3em; font-size: clamp(1.2rem, min(4vw, 5vh), 3rem); font-weight: 700; margin: .15em 0 0; }
+    body.is-warn .banner { color: var(--warn); }
+    body.is-alert .banner, body.is-done .banner { color: var(--alert); }
+
+    .notes {
+      width: min(1200px, 100%); margin: .5rem auto 0; padding: .5rem 1rem;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-align: left;
+    }
+    .notes h2 { margin: 0 0 .15rem; font-size: clamp(1rem, min(2.2vw, 3.2vh), 1.7rem); }
+    .notes ul { margin: 0; padding-left: 1.3em; font-size: clamp(.95rem, min(2.1vw, 3vh), 1.6rem); line-height: 1.45; }
+    .notes li + li { margin-top: .1em; }
+    .notes .quiet { font-weight: 700; color: var(--ok); }
+
+    .guide { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin: .4rem 0 0; padding: 0; list-style: none; }
+    .guide li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .2rem .7rem; font-size: clamp(.85rem, min(1.7vw, 2.6vh), 1.3rem); color: var(--dim); }
+    .guide li.is-reached { border-color: var(--ok); color: var(--ok); }
+
+    footer.ctl {
+      display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; align-items: center;
+      padding: .5rem 1rem .6rem; border-top: 1px solid var(--line);
+    }
+    footer.ctl button, footer.ctl input {
+      font: inherit; font-size: clamp(.8rem, 1.25vw, 1.05rem); color: var(--fg); background: var(--card);
+      border: 1px solid var(--line); border-radius: 10px; padding: .4rem .7rem;
+    }
+    footer.ctl button { cursor: pointer; }
+    footer.ctl button:hover { border-color: var(--dim); }
+    footer.ctl button:focus-visible, footer.ctl input:focus-visible { outline: 3px solid var(--ok); outline-offset: 2px; }
+    footer.ctl button.primary { background: var(--ok); color: #06251a; border-color: var(--ok); font-weight: 700; }
+    footer.ctl button[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
+    footer.ctl input { width: 4em; text-align: center; }
+    .setbox { display: inline-flex; align-items: center; gap: .3rem; color: var(--dim); font-size: clamp(.8rem, 1.25vw, 1.05rem); }
+    .hint { width: 100%; text-align: center; color: var(--dim); font-size: .8rem; margin: .1rem 0 0; }
+    body.hide-ctl footer.ctl > * { opacity: 0; transition: opacity .4s; }
+    body.hide-ctl footer.ctl:hover > *, body.hide-ctl footer.ctl:focus-within > * { opacity: 1; }
+
+    @media (max-height: 800px) { .hint { display: none; } }
+    @media (max-height: 700px) { .guide { display: none; } header.top { padding: .3rem 1rem; } .notes { padding: .35rem .8rem; } }
+    @media (max-width: 640px) { .setbox { width: 100%; justify-content: center; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <h1 class="title">第10回 中間テスト（ITパスポート・100問・120分）</h1>
+    <div class="clock" id="clock" aria-hidden="true">--:--</div>
+  </header>
+
+  <main>
+    <div class="time" id="time" role="timer" aria-live="off">120:00</div>
+    <p class="sub" id="sub"></p>
+    <p class="banner" id="banner" aria-live="assertive"></p>
+
+    <section class="notes" aria-label="試験中の注意">
+      <h2>試験中の注意</h2>
+      <ul>
+        <li><span class="quiet">試験中は静かに。</span>ほかの人と話さない・相談しない。AIに質問しない</li>
+        <li>分からない問題は、とりあえず1つ選んで先へ進む。最後に戻って見直す</li>
+        <li><strong>終わった人</strong>：最後のページの質問に答えて<strong>送信</strong>。そのあとは、<strong>静かに退出・休憩してよい</strong>。<strong>日本語能力試験（JLPT）の勉強をしてもよい</strong></li>
+        <li>時間になったら：まだの人は、最後のページまで進んで、送信する</li>
+      </ul>
+    </section>
+
+    <ul class="guide" id="guide" aria-label="進み具合の目安">
+      <li data-at="30">30分：問25あたり</li>
+      <li data-at="60">60分：問50あたり（半分）</li>
+      <li data-at="90">90分：問75あたり</li>
+      <li data-at="110">残り10分：見直し</li>
+    </ul>
+  </main>
+
+  <footer class="ctl">
+    <button type="button" class="primary" id="btn-toggle">スタート</button>
+    <button type="button" id="btn-reset">最初に戻す（120:00）</button>
+    <button type="button" id="btn-minus5">−5分</button>
+    <button type="button" id="btn-minus">−1分</button>
+    <button type="button" id="btn-plus">＋1分</button>
+    <button type="button" id="btn-plus5">＋5分</button>
+    <span class="setbox"><label for="in-remain">残り</label><input type="number" id="in-remain" min="0" max="180" inputmode="numeric" placeholder="分"><button type="button" id="btn-set-remain">分にする</button></span>
+    <span class="setbox"><label for="in-elapsed">経過</label><input type="number" id="in-elapsed" min="0" max="120" inputmode="numeric" placeholder="分"><button type="button" id="btn-set-elapsed">分にする</button></span>
+    <button type="button" id="btn-sound" aria-pressed="false">音：オフ</button>
+    <button type="button" id="btn-full">全画面</button>
+    <p class="hint">キー操作：スペース=スタート／一時停止　R=最初に戻す　F=全画面　M=音　H=ボタンを隠す　（残り・経過の分を入れて、Enterでも設定できます）。このタイマーは、1つのタブだけ開いて使ってください</p>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var TOTAL = 120 * 60000;          // テストは120分
+    var MIN_PER_Q = 1.2;              // 1問あたりの目安（100問・120分）
+    var STORE_KEY = 'it-passport-w10-test-timer-v1';
+
+    var $ = function (id) { return document.getElementById(id); };
+    var els = { clock: $('clock'), time: $('time'), sub: $('sub'), banner: $('banner'), toggle: $('btn-toggle'), sound: $('btn-sound'), guide: $('guide') };
+
+    // 状態：動いているか、終わる時刻(ms)、止めているときの残り(ms)、＋1分などで足し引きした分(ms)
+    var st = { running: false, endAt: 0, remain: TOTAL, adjMs: 0, sound: false, hidden: false };
+    var wake = null, wakePending = false, wantLock = false, audioCtx = null, beeped = {}, armed = false, armTimer = null, lastBanner = null;
+
+    function save() { try { st.savedAt = Date.now(); localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) { /* 保存できなくても動く */ } }
+    function isNum(v) { return typeof v === 'number' && isFinite(v); }
+    function load() {
+      try {
+        var s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (!s || !isNum(s.remain) || !isNum(s.adjMs) || !isNum(s.savedAt)) return;
+        if (s.running && !isNum(s.endAt)) return;
+        // 別の日・12時間より古い保存は使わない（前の晩のリハーサルが、当日に出ないように）
+        var saved = new Date(s.savedAt), now = new Date();
+        if (now - saved > 12 * 3600 * 1000 || saved.toDateString() !== now.toDateString()) return;
+        st = s;
+      } catch (e) { /* 読めなければ最初から */ }
+    }
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
+    function hhmm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+    function remainMs() { return st.running ? st.endAt - Date.now() : st.remain; }
+
+    // ---- 音（先生が「音：オン」にしたときだけ） ----
+    function beep(times) {
+      if (!st.sound) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        for (var i = 0; i < times; i++) {
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          o.connect(g); g.connect(audioCtx.destination);
+          var t0 = audioCtx.currentTime + i * 0.35;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
+          o.start(t0); o.stop(t0 + 0.3);
+        }
+      } catch (e) { /* 音が出せなくても動く */ }
+    }
+
+    // ---- 画面を消さない ----
+    function lockScreen(on) {
+      wantLock = on;
+      try {
+        if (on && 'wakeLock' in navigator && !wake && !wakePending) {
+          wakePending = true;
+          navigator.wakeLock.request('screen').then(function (l) {
+            wakePending = false;
+            if (!wantLock) { l.release(); return; }      // 待っている間に止められていたら、すぐ手放す
+            wake = l; l.addEventListener('release', function () { wake = null; });
+          }).catch(function () { wakePending = false; });
+        } else if (!on && wake) { wake.release(); wake = null; }
+      } catch (e) { wakePending = false; /* 使えない環境では何もしない */ }
+    }
+
+    // しきい値の警告音は、いまの残りより下にあるものは「鳴らし済み」にしておく（途中から指定して始めたとき・読み込み直したとき、すぐ鳴らない）
+    function syncBeeped(r) {
+      beeped.m10 = r <= 600000 ? 1 : 0;
+      beeped.m1 = r <= 60000 ? 1 : 0;
+      beeped.end = r <= 0 ? 1 : 0;
+    }
+
+    // ---- 操作 ----
+    function start() {
+      if (st.running) return;
+      if (st.remain <= 0) { st.remain = TOTAL; st.adjMs = 0; syncBeeped(TOTAL); }
+      st.endAt = Date.now() + st.remain;
+      st.running = true;
+      lockScreen(true);
+      save(); render();
+    }
+    function pause() {
+      if (!st.running) return;
+      st.remain = Math.max(0, st.endAt - Date.now());
+      st.running = false;
+      lockScreen(false);
+      save(); render();
+    }
+    // 残り時間を決める（途中から始めるとき）。経過は「120分 − 残り」になる
+    function setRemain(ms) {
+      ms = Math.min(Math.max(ms, 0), 180 * 60000);
+      st.adjMs = Math.max(0, ms - TOTAL);                  // 120分より長く決めたときだけ、足した分として覚える
+      if (st.running) st.endAt = Date.now() + ms; else st.remain = ms;
+      syncBeeped(ms);
+      save(); render();
+    }
+    // 時間の足し引き。経過時間（目安の問番号）は変えない
+    function adjust(min) {
+      var cur = remainMs();
+      var r = Math.max(0, cur + min * 60000);
+      st.adjMs += r - cur;
+      if (st.running) st.endAt = Date.now() + r; else st.remain = r;
+      if (r > 600000) beeped.m10 = 0;
+      if (r > 60000) beeped.m1 = 0;
+      if (r > 0) beeped.end = 0;
+      save(); render();
+    }
+    function resetAll() {
+      st.running = false; st.remain = TOTAL; st.adjMs = 0;
+      syncBeeped(TOTAL); lockScreen(false);
+      save(); render();
+    }
+    // 進行中の時間を消してしまう操作は、2回押して確定する（押し間違い・キーの押しっぱなし対策）
+    function guardedReset() {
+      var r = remainMs();
+      var inProgress = st.running || (r > 0 && r < TOTAL + st.adjMs - 1000);
+      if (!inProgress || armed) { disarm(); resetAll(); return; }
+      armed = true;
+      els.banner.textContent = '「最初に戻す」をもう一度押すと実行します（いまの時間は消えます）';
+      lastBanner = null;
+      clearTimeout(armTimer);
+      armTimer = setTimeout(disarm, 3000);
+    }
+    function disarm() { armed = false; clearTimeout(armTimer); lastBanner = null; }
+    function applyInput(id, fn) {
+      var v = parseInt($(id).value, 10);
+      if (isNaN(v) || v < 0) return;
+      fn(v); $(id).value = '';
+    }
+    function setRemainFromInput() { applyInput('in-remain', function (v) { setRemain(v * 60000); }); }
+    function setElapsedFromInput() { applyInput('in-elapsed', function (v) { setRemain(Math.max(0, TOTAL - v * 60000)); }); }
+    function toggleSound() { st.sound = !st.sound; if (st.sound) beep(1); save(); render(); }
+    function fullscreen() {
+      var d = document;
+      if (!d.fullscreenElement) { (d.documentElement.requestFullscreen || function () {}).call(d.documentElement); }
+      else if (d.exitFullscreen) { d.exitFullscreen(); }
+    }
+    function toggleHide() { st.hidden = !st.hidden; save(); render(); }
+
+    // ---- 表示 ----
+    function render() {
+      var r = remainMs();
+      els.time.textContent = mmss(r);
+      var fresh = r >= TOTAL + st.adjMs - 500;
+      els.toggle.textContent = st.running ? '一時停止' : (r <= 0 ? 'もう一度スタート' : (fresh ? 'スタート' : '再開'));
+      els.sound.textContent = '音：' + (st.sound ? 'オン' : 'オフ');
+      els.sound.setAttribute('aria-pressed', st.sound ? 'true' : 'false');
+      document.body.classList.toggle('hide-ctl', !!st.hidden);
+
+      var elapsedMin = Math.max(0, (TOTAL + st.adjMs - r) / 60000);
+      var done = r <= 0;
+      var alertNow = !done && r <= 60000;
+      var warn = !done && !alertNow && r <= 600000;
+      var banner = '';
+      if (done) banner = '終了です。まだの人は、最後のページまで進んで、送信してください';
+      else if (alertNow) banner = '残り1分です。送信してください';
+      else if (warn) banner = '残り10分です。仮の答えにした問題を見直す';
+      document.body.classList.toggle('is-warn', warn);
+      document.body.classList.toggle('is-alert', alertNow);
+      document.body.classList.toggle('is-done', done);
+      if (armed) banner = els.banner.textContent;        // 確認のメッセージが出ている間は上書きしない
+      if (banner !== lastBanner) { els.banner.textContent = banner; lastBanner = banner; }   // 読み上げは、文が変わったときだけ
+
+      var sub = '';
+      if (st.running) {
+        var q = Math.min(100, Math.max(0, Math.floor(elapsedMin / MIN_PER_Q)));
+        sub = '終了予定 ' + hhmm(new Date(st.endAt)) + '　／　経過 ' + Math.floor(elapsedMin) + '分　／　目安：問' + q + 'あたり';
+      } else if (r > 0 && !fresh) { sub = '一時停止中'; }
+      else if (r > 0) { sub = '「スタート」を押すと始まります'; }
+      els.sub.textContent = sub;
+
+      Array.prototype.forEach.call(els.guide.querySelectorAll('li'), function (li) {
+        li.classList.toggle('is-reached', elapsedMin >= parseInt(li.getAttribute('data-at'), 10));
+      });
+    }
+
+    function tick() {
+      els.clock.textContent = hhmm(new Date());
+      if (st.running) {
+        var r = st.endAt - Date.now();
+        if (r <= 600000 && r > 0 && !beeped.m10) { beeped.m10 = 1; beep(1); }
+        if (r <= 60000 && r > 0 && !beeped.m1) { beeped.m1 = 1; beep(2); }
+        if (r <= 0) {
+          if (!beeped.end) { beeped.end = 1; beep(3); }
+          st.running = false; st.remain = 0; lockScreen(false); save();
+        }
+      }
+      render();
+    }
+
+    // ボタンを押したあとは、フォーカスを外す（そのあとのスペースキーが、同じボタンを押してしまわないように）
+    function on(id, fn) { $(id).addEventListener('click', function (e) { fn(); e.currentTarget.blur(); }); }
+    on('btn-toggle', function () { st.running ? pause() : start(); });
+    on('btn-reset', guardedReset);
+    on('btn-minus5', function () { adjust(-5); });
+    on('btn-minus', function () { adjust(-1); });
+    on('btn-plus', function () { adjust(1); });
+    on('btn-plus5', function () { adjust(5); });
+    on('btn-set-remain', setRemainFromInput);
+    on('btn-set-elapsed', setElapsedFromInput);
+    on('btn-sound', toggleSound);
+    on('btn-full', fullscreen);
+    $('in-remain').addEventListener('keydown', function (e) { if (e.key === 'Enter') { setRemainFromInput(); e.target.blur(); } });
+    $('in-elapsed').addEventListener('keydown', function (e) { if (e.key === 'Enter') { setElapsedFromInput(); e.target.blur(); } });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;      // 押しっぱなしの連続入力は無視する
+      var t = e.target && e.target.tagName;
+      if (t === 'INPUT') return;                                       // 数字を入れているときは、キー操作をしない
+      var k = e.key.toLowerCase();
+      if (k === ' ' || k === 'spacebar') {
+        if (t === 'BUTTON') return;                                    // ボタンにフォーカスがあるときは、ボタン本来の動き
+        e.preventDefault(); st.running ? pause() : start();
+      }
+      else if (k === 'r') guardedReset();
+      else if (k === 'f') fullscreen();
+      else if (k === 'm') toggleSound();
+      else if (k === 'h') toggleHide();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && st.running) { lockScreen(true); tick(); }
+    });
+
+    load();
+    syncBeeped(remainMs());     // 読み込み直したとき、すでに過ぎたしきい値の音は鳴らさない
+    render();
+    if (st.running) lockScreen(true);
+    setInterval(tick, 250);
+    tick();
+  })();
+  </script>
+</body>
+</html>
