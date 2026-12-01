@@ -66,6 +66,7 @@
       clear(summary);
       clear(board);
       clear(bar);
+      bar.className = mode === 'test' ? 'is-test' : '';
       var lastSec = null;
       var set = null;
       bank.forEach(function (q, i) {
@@ -88,9 +89,9 @@
         // 残り時間は「終わる時刻」から計算する（タブが止まっても、時間が延びない）
         deadline = Date.now() + TEST_MINUTES * 60 * 1000;
         tickFn = function () {
-          var remain = Math.max(0, Math.round((deadline - Date.now()) / 1000));
-          timer.textContent = '残り時間 ' + fmt(remain);
-          if (remain <= 0) { grade(true); }
+          var left = deadline - Date.now();
+          timer.textContent = '残り時間 ' + fmt(Math.max(0, Math.ceil(left / 1000)));
+          if (left <= 0) { grade(true); }
         };
         tickFn();
         timerId = setInterval(tickFn, 1000);
@@ -103,6 +104,7 @@
     function buildQuestion(q, i) {
       var box = el('div', 'jq-q');
       box.id = 'q' + (i + 1);
+      box.setAttribute('aria-live', 'polite');
       var p = el('p', 'quiz-q');
       var num = el('span', 'quiz-q-num', 'Q' + (i + 1));
       var stem = el('span', 'jq-stem');
@@ -137,6 +139,7 @@
 
     function choose(i, n, box, buttons) {
       if (submitted) return;
+      if (mode === 'test' && Date.now() >= deadline) { grade(true); return; }
       var right = correctPos[i];
       if (mode === 'practice') {
         buttons.forEach(function (b, k) {

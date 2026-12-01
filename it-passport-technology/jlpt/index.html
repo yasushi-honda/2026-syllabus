@@ -25,6 +25,8 @@
     .quiz-choice.is-picked { outline: 3px solid var(--c-amber, #b45309); outline-offset: -3px; }
     #jlpt-summary { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 2px solid var(--c-amber, #b45309); border-radius: 12px; }
     #jlpt-actionbar { margin: 1rem 0; }
+    #jlpt-actionbar.is-test { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0 0 1rem; padding: .5rem .75rem; background: var(--c-surface); border: 1px solid var(--c-border-strong); border-radius: 12px; box-shadow: var(--shadow-card); }
+    #jlpt-actionbar.is-test .jq-timer { margin: 0; }
     #jlpt-actionbar button { cursor: pointer; padding: .6rem 1.5rem; border: 0; border-radius: 999px; background: var(--c-amber, #8a5f00); color: #fff; font: inherit; font-weight: 700; }
   </style>
 </head>
