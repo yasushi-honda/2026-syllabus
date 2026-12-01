@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JLPT N1 練習 | ITパスポート テクノロジー系</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=26">
+  <style>
+    .jq-q { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--sp-5); box-shadow: var(--shadow-card); }
+    .jq-sec { margin: var(--sp-6, 2rem) 0 var(--sp-2, .5rem); font-size: 1.05rem; }
+    .jq-type { margin: .25rem 0 .5rem; font-size: .8rem; color: var(--c-text-muted); }
+    .jq-stem u { text-underline-offset: .2em; }
+    .jq-passage { margin: .5rem 0 .75rem; padding: .75rem 1rem; border-left: 4px solid var(--c-amber, #b45309); background: rgba(0,0,0,.04); line-height: 1.9; }
+    .jq-exp { margin: .25rem 0; }
+    .jq-timer { font-weight: 700; font-variant-numeric: tabular-nums; margin: 0 0 .5rem; }
+    .jq-score { font-size: 1.4rem; font-weight: 700; margin: .25rem 0; }
+    .jq-note { font-size: .85rem; color: var(--c-text-muted); }
+    .jq-modebar { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+    .jq-modebar button, .jq-reset { cursor: pointer; padding: .5rem 1rem; border: 1px solid var(--c-border, #aaa); border-radius: 999px; background: transparent; color: inherit; font: inherit; }
+    .jq-modebar button.is-on { background: var(--c-amber, #b45309); color: #fff; border-color: transparent; }
+    .quiz-choice.is-picked { outline: 3px solid var(--c-amber, #b45309); outline-offset: -3px; }
+    #jlpt-summary { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 2px solid var(--c-amber, #b45309); border-radius: 12px; }
+    #jlpt-actionbar { margin: 1rem 0; }
+    #jlpt-actionbar.is-test { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0 0 1rem; padding: .5rem .75rem; background: var(--c-surface); border: 1px solid var(--c-border-strong); border-radius: 12px; box-shadow: var(--shadow-card); }
+    #jlpt-actionbar.is-test .jq-timer { margin: 0; }
+    #jlpt-actionbar button { cursor: pointer; padding: .6rem 1.5rem; border: 0; border-radius: 999px; background: var(--c-amber, #8a5f00); color: #fff; font: inherit; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--amber">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../../it-passport-technology.html">ITパスポート テクノロジー系</a>
+        <span>/</span>
+        <a href="index.html">JLPT対策</a>
+        <span>/</span>
+        <span>N1</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">日本語能力試験 N1 の練習</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">JLPT対策</span>
+            <span class="page-badge">N1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-amber">
+
+    <div class="message-box"><strong>この練習の問題は、このサイトで作った練習用の問題で、日本語能力試験の公式の問題ではありません。</strong>回答は、このページの中だけで判定され、保存も送信もされません。問題文と選択肢は、日本語の練習のため、ブラウザの翻訳で変わらないようにしています（解説は、翻訳できます）。</div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">この練習の内容</div>
+          <div class="lesson-overview-value">33問（文字・語彙 21問・文法 9問・読解 3問）。漢字の読み・表記、言葉の使い方、文法、短い文章の読解です。聴解の問題は、このページにはありません（<a href="index.html#sec-listening">聴解の勉強のしかた</a>を見てください）。</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">2つのモード</div>
+          <div class="lesson-overview-value"><strong>練習モード</strong>：1問ずつ、すぐに答え合わせと解説が出ます。<br><strong>テストモード</strong>：全問に答えてから「採点する」。時間は40分です（目安）。分野ごとの点も出ます。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-quiz">
+      <h2>N1 のクイズとテスト</h2>
+      <div class="jq-modebar" id="jlpt-modebar" role="group" aria-label="モードを選ぶ">
+        <button type="button" data-mode="practice" aria-pressed="true" class="is-on">練習モード（1問ずつ答え合わせ）</button>
+        <button type="button" data-mode="test" aria-pressed="false">テストモード（40分・最後に採点）</button>
+        <button type="button" class="jq-reset" id="jlpt-reset">最初からやり直す</button>
+      </div>
+      <div id="jlpt-actionbar"></div>
+      <div id="jlpt-root" data-test-minutes="40">
+        <div id="jlpt-board"></div>
+        <div id="jlpt-summary" hidden></div>
+      </div>
+      <noscript><p>この練習は、JavaScriptが必要です。ブラウザの設定で、JavaScriptをオンにしてください。</p></noscript>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>つぎにやること</h2>
+      <ul>
+        <li>まちがえた問題の解説を読んで、<strong>もう一度</strong>解く</li>
+        <li>時間があれば、<a href="n2.html">N2 の練習</a>も試す</li>
+        <li><a href="index.html">JLPT対策のトップ</a>で、試験の日程や得点の仕組みを確かめる</li>
+      </ul>
+    </div>
+
+    <script type="application/json" id="jlpt-bank">[{"sec": "文字・語彙", "type": "漢字の読み", "stem": "彼の態度に、<u>憤り<\/u>を感じた。", "exp": "「憤り」は「いきどおり」。強い怒りを表す言葉です。", "choices": ["いきどおり", "いこどおり", "いきとおり", "いこどり"], "ans": 1}, {"sec": "文字・語彙", "type": "漢字の読み", "stem": "計画は、<u>概ね<\/u>順調に進んでいる。", "exp": "「概ね」は「おおむね」。「だいたい」という意味です。", "choices": ["おおむね", "がいね", "おおね", "がいむね"], "ans": 1}, {"sec": "文字・語彙", "type": "漢字の読み", "stem": "契約を<u>履行<\/u>する。", "exp": "「履行」は「りこう」。約束や契約を、実際に行うことです。", "choices": ["りこう", "りぎょう", "ふくこう", "ふくぎょう"], "ans": 1}, {"sec": "文字・語彙", "type": "漢字の読み", "stem": "審査員は、<u>寛大<\/u>な措置を求めた。", "exp": "「寛大」は「かんだい」。心が広くて、きびしくないことです。", "choices": ["かんだい", "かんたい", "かだい", "かたい"], "ans": 1}, {"sec": "文字・語彙", "type": "漢字の読み", "stem": "規則を<u>遵守<\/u>する。", "exp": "「遵守」は「じゅんしゅ」。決まりを、きちんと守ることです。", "choices": ["じゅんしゅ", "しゅんしゅ", "じゅんじゅ", "しゅんじゅ"], "ans": 1}, {"sec": "文字・語彙", "type": "表記", "stem": "自分の責任を人に<u>てんか<\/u>する。", "exp": "「転嫁」が正しい表記です。自分の責任などを、他の人に押しつけることです。", "choices": ["転嫁", "転稼", "伝嫁", "伝稼"], "ans": 1}, {"sec": "文字・語彙", "type": "表記", "stem": "彼の動作は、<u>かんまん<\/u>だった。", "exp": "「緩慢」が正しい表記です。動きが、ゆっくりしていることです。", "choices": ["緩慢", "緩漫", "暖慢", "暖漫"], "ans": 1}, {"sec": "文字・語彙", "type": "表記", "stem": "この地域では、地震が<u>ひんぱん<\/u>に起こる。", "exp": "「頻繁」が正しい表記です。何度も、よく起こることです。", "choices": ["頻繁", "頻煩", "額繁", "額煩"], "ans": 1}, {"sec": "文字・語彙", "type": "表記", "stem": "急ぎすぎると、思わぬ<u>へいがい<\/u>が出る。", "exp": "「弊害」が正しい表記です。悪い影響のことです。", "choices": ["弊害", "幣害", "弊割", "幣割"], "ans": 1}, {"sec": "文字・語彙", "type": "文脈", "stem": "長年の努力が、ついに（　　）した。", "exp": "努力の成果が出ることを「結実（けつじつ）」と言います。", "choices": ["結実", "結論", "結束", "結末"], "ans": 1}, {"sec": "文字・語彙", "type": "文脈", "stem": "会議では、全員が納得するまで（　　）的に話し合った。", "exp": "「徹底的に」は、最後までしっかり行うことです。", "choices": ["徹底", "貫徹", "透徹", "完徹"], "ans": 1}, {"sec": "文字・語彙", "type": "文脈", "stem": "新製品の発売を（　　）に、販売体制を見直した。", "exp": "「〜を機に」は、「〜をきっかけにして」という意味です。", "choices": ["機", "器", "気", "起"], "ans": 1}, {"sec": "文字・語彙", "type": "文脈", "stem": "小さな会社が、大手企業に（　　）を挑んだ。", "exp": "「勝負を挑む」は、競争や戦いを、自分から始めることです。", "choices": ["勝負", "勝利", "勝敗", "勝算"], "ans": 1}, {"sec": "文字・語彙", "type": "文脈", "stem": "国の（　　）を守るために、国境の警備が強化された。", "exp": "国が自分で決める力を「主権」と言います。「国の主権を守る」は、よく使う言い方です。", "choices": ["主権", "特権", "実権", "政権"], "ans": 1}, {"sec": "文字・語彙", "type": "言い換え", "stem": "事態は<u>切迫<\/u>している。", "exp": "「切迫」は、時間や状況に余裕がなく、急がなければならないことです。", "choices": ["急いで対応しなければならない状況だ", "もうすぐ終わる状況だ", "少しずつ良くなる状況だ", "だれにも分からない状況だ"], "ans": 1}, {"sec": "文字・語彙", "type": "言い換え", "stem": "彼女は、<u>したたか<\/u>な人だ。", "exp": "「したたか」は、強くて、ねばり強く、簡単には負けないことです。", "choices": ["強くて、簡単には負けない", "優しくて、いつも親切だ", "静かで、あまり話さない", "明るくて、よく笑う"], "ans": 1}, {"sec": "文字・語彙", "type": "言い換え", "stem": "彼は、服装に<u>無頓着<\/u>だ。", "exp": "「無頓着（むとんちゃく）」は、気にかけないことです。", "choices": ["まったく気にしない", "とても気にする", "少し気にする", "ときどき気にする"], "ans": 1}, {"sec": "文字・語彙", "type": "言い換え", "stem": "計画は、途中で<u>頓挫<\/u>した。", "exp": "「頓挫（とんざ）」は、計画などが、途中で行きづまって進まなくなることです。", "choices": ["進まなくなった", "変更になった", "成功した", "早く終わった"], "ans": 1}, {"sec": "文字・語彙", "type": "用法", "stem": "<u>ひたすら<\/u><br>", "exp": "「ひたすら」は、他のことを考えず、一つのことだけを続けるときに使います。", "choices": ["彼は、ひたすら練習を続けた。", "ひたすら、雨が降りそうだ。", "ひたすら、駅に着いた。", "ひたすら、新しいスマートフォンだ。"], "ans": 1}, {"sec": "文字・語彙", "type": "用法", "stem": "<u>兼ねる<\/u><br>", "exp": "「兼ねる」は、一つのものが、二つ以上の役目を持つことです。「居間と書斎を兼ねる」が正しい使い方です。", "choices": ["この部屋は、居間と書斎を兼ねている。", "私は、毎日、電車を兼ねて通勤している。", "彼は、風邪を兼ねて、学校を休んだ。", "雨を兼ねて、傘を持って出かけた。"], "ans": 1}, {"sec": "文字・語彙", "type": "用法", "stem": "<u>著しい<\/u><br>", "exp": "「著しい」は、変化や差が、はっきり目立つことです。「著しく増える」が正しい使い方です。", "choices": ["近年、この地域の人口が、著しく増えている。", "彼は、著しい人で、だれにでも優しい。", "著しい本を、図書館で借りた。", "今日は、著しく、昼ご飯を食べた。"], "ans": 1}, {"sec": "文法", "type": "文法形式", "stem": "事情が事情（　　）、今回は特別に許可する。", "exp": "「事情が事情だけに」は、「その事情だから、特別に」という意味です。", "choices": ["だけに", "なりに", "ながらに", "ばかりに"], "ans": 1}, {"sec": "文法", "type": "文法形式", "stem": "彼は、痛み（　　）、最後まで走り続けた。", "exp": "「〜をものともせず」は、困難を気にしないで、という意味です。痛みを気にせず走った、という文になります。", "choices": ["をものともせず", "をかわきりに", "にひきかえ", "にかこつけて"], "ans": 1}, {"sec": "文法", "type": "文法形式", "stem": "この大役を務められるのは、彼（　　）ほかにいない。", "exp": "「〜をおいてほかにいない」は、「〜だけだ」という意味です。", "choices": ["をおいて", "ならでは", "ともなると", "をふまえて"], "ans": 1}, {"sec": "文法", "type": "文法形式", "stem": "努力を重ねた（　　）、ついに優勝した。", "exp": "「〜末に」は、長い時間や努力のあとで、という意味です。", "choices": ["末に", "ついでに", "きっかけに", "かたわら"], "ans": 1}, {"sec": "文法", "type": "文法形式", "stem": "最近は、子ども（　　）、スマートフォンを持っている。", "exp": "「〜ですら」は、「〜も」を強めて、「ふつうは持たないと思われる人も」という意味を表します。", "choices": ["ですら", "ながら", "きり", "だらけ"], "ans": 1}, {"sec": "文法", "type": "文法形式", "stem": "話を聞く（　　）、だんだん腹が立ってきた。", "exp": "「〜うちに」は、ある動作を続けている間に、状態が変わることを表します。", "choices": ["うちに", "かぎりに", "ところに", "ばかりに"], "ans": 1}, {"sec": "文法", "type": "文法形式", "stem": "約束した（　　）、必ず守らなければならない。", "exp": "「〜以上は」は、「〜したのだから、当然」という意味です。", "choices": ["以上は", "ばかりか", "どころか", "ことなく"], "ans": 1}, {"sec": "文法", "type": "文の組み立て", "stem": "彼は、（　1　）（　2　）（　<b>★<\/b>　）（　4　）にはいられない人だ。<br><small>1・2・3・4に入る言葉を正しく並べたとき、★に入るものはどれか。<\/small>", "exp": "正しい順番は「困っている／人を／見ると／助けず」です。「彼は、困っている人を見ると、助けずにはいられない人だ。」★には「見ると」が入ります。", "choices": ["助けず", "見ると", "人を", "困っている"], "ans": 2}, {"sec": "文法", "type": "文の組み立て", "stem": "この映画は、（　1　）（　2　）（　<b>★<\/b>　）（　4　）作品である。<br><small>1・2・3・4に入る言葉を正しく並べたとき、★に入るものはどれか。<\/small>", "exp": "正しい順番は「子どもは／もとより／大人まで／楽しめる」です。「この映画は、子どもはもとより大人まで楽しめる作品である。」★には「大人まで」が入ります。", "choices": ["楽しめる", "もとより", "大人まで", "子どもは"], "ans": 3}, {"sec": "読解", "type": "短文（お知らせ）", "stem": "<div class=\"jq-passage\">本日、システムの点検のため、午後10時から翌朝6時まで、オンライン予約サービスをご利用いただけません。ご不便をおかけしますが、ご了承ください。なお、電話での予約は、通常どおり午後9時まで受け付けております。<\/div>この案内の内容と合っているものはどれか。", "exp": "「午後10時から翌朝6時まで」オンライン予約は使えません。電話予約は午後9時までです。", "choices": ["夜10時以降も、電話で予約できる。", "夜10時から朝6時までは、オンラインで予約できない。", "電話での予約は、夜10時まで受け付ける。", "点検は、昼間に行われる。"], "ans": 2}, {"sec": "読解", "type": "短文（意見）", "stem": "<div class=\"jq-passage\">「効率」を追い求めるあまり、私たちは、無駄を悪いものと考えがちだ。しかし、遠回りや失敗の中でこそ、思いがけない発見が生まれることも多い。無駄を恐れすぎることは、かえって可能性を狭めることになりかねない。<\/div>筆者の考えに合うものはどれか。", "exp": "「遠回りや失敗の中でこそ、思いがけない発見が生まれる」が、筆者の考えです。", "choices": ["無駄は、すべて避けるべきだ。", "効率は、まったく必要ない。", "無駄に見える経験が、新しい発見につながることもある。", "失敗しないために、遠回りをするべきだ。"], "ans": 3}, {"sec": "読解", "type": "短文（意見）", "stem": "<div class=\"jq-passage\">手で書くと、書く速さが限られるため、要点を選んでまとめることになる。この「選ぶ」作業が、理解を深めると言われることがある。しかし、書く道具の違いよりも大切なのは、あとで見返して使えるメモになっているかどうかだ。<\/div>筆者の考えに最も近いものはどれか。", "exp": "最後の文「道具の違いよりも大切なのは、あとで見返して使えるメモになっているか」が、筆者の考えです。", "choices": ["手で書くメモが、いつでも最もすぐれている。", "キーボードで入力すると、理解が妨げられる。", "道具の違いよりも、メモをあとで活用できることが重要だ。", "メモは、取らないほうがよい。"], "ans": 3}]</script>
+
+    <nav class="lesson-nav">
+      <a href="index.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">JLPT対策</span>
+        <span class="lesson-nav-title">トップに戻る</span>
+      </a>
+      <a href="../week10.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業のページ</span>
+        <span class="lesson-nav-title">第10回 中間テスト</span>
+      </a>
+      <a href="n2.html" class="lesson-nav-item" style="text-align:right">
+        <span class="lesson-nav-label">もう一つのレベル</span>
+        <span class="lesson-nav-title">N2 の練習</span>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+  <script src="../../app.js?v=5"></script>
+  <script src="jlpt-quiz.js"></script>
+</body>
+</html>
