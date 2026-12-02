@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第12回 FDEという仕事を知ろう＋無料枠と課金を可視化しよう | 自然言語開発 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=26">
+  <!-- 第12回（2026-12-02作成、先生の指示「FDEという新しい職業にふれるなどすると良い。3・4限は卒業進級制作の制作時間や自由な制作時間にあてている」）。親ページの第12回「無料枠と課金を可視化しよう」を、FDEの話＋無料枠と課金の可視化＋制作時間に差し替えた（親ページ・content/*.mdを先に更新）。第13回以降の行は直していない（授業後に先生が見直す）。授業の大半は卒業進級制作（または個人制作）の制作時間。FDEの話は就職を勧める・勧めない話ではなく、「こういう仕事がある」という紹介。学生は登録・課金をしない。 -->
+  <!-- 公式情報確認: 2026-12-02。①FDEの定義・起源・求人の伸び: Salesforce「フォワード・デプロイド・エンジニア」の解説記事（salesforce.com/ap/blog/forward-deployed-engineer/、公開 2026-03-27、WebFetchで取得）:「顧客の現場に入り込み、AIエージェントの導入を支える技術者」、Palantirが2010年代初頭に政府機関の顧客へエンジニアを派遣したのが始まりで社内では「Deltas」と呼んだ、2016年まではソフトウェアエンジニアより人数が多かったとされる、Indeedと英フィナンシャル・タイムズの分析で2025年1〜9月の求人が800%以上増えた、Salesforceでは約3か月・1社専念・デプロイメントストラテジスト1名とFDE2名が一組のことがある。必要なスキルは問題解決力・技術力・コミュニケーション力・ビジネス理解力・学び続ける姿勢（同記事）。②Pragmatic Engineer「Forward Deployed Engineers」（newsletter.pragmaticengineer.com/p/forward-deployed-engineers、公開 2025-08-12）: FDEは顧客チームに常駐して課題を解決しつつ自社のコア製品の開発にも関わるエンジニア、Palantirで2000年代後半〜2010年代初頭に生まれ社内で「Delta」（1つの顧客に多様な機能）、通常のエンジニアは「Dev」（1つの機能を多くの顧客に）、顧客先に出る時間はPalantirで約25%・Commureで最大50%が目安。長所: 最新技術の実践経験を速く積める・起業の素養。短所: 専門性が高くFDEの少ない会社では選択肢が限られる・製品開発と顧客対応を両方求められ負荷が高い・出張や常駐が多い。（起源の時期は、Salesforceは「2010年代初頭」、Pragmatic Engineerは「2000年代後半〜2010年代初頭」と資料で違う。検索結果の要約では「2005年」「2006年」「2009年」などの記述もあり、一次資料では確認していない。）③批判と業界の動き: Business Insider Japan（2026-05-29、元Snowflake CROのクリス・デグナン氏のポッドキャスト「20VC」での発言。原文はBusiness Insider US）:「名ばかりのプロフェッショナルサービス担当者」「優秀なエンジニアはコア製品に関わりたがる」「顧客向けに作ったものは雇用元に残りにくく技術的負債になる」。同記事が伝える動き: OpenAIが「OpenAIデプロイメントカンパニー」を設立（40億ドル超の初期投資）、GoogleもFDEを擁する新しいAI組織を発表、Stripeが2026年5月初めに「フォワード・デプロイド・AIアクセラレーター」を募集。求人の伸びはIndeedのデータとして同記事が引用（2026年4月は2025年1月比で5230%増、前年同月比で約729%増）。記事が引用した数字で、私が算出したものではない。④Anthropicの採用ページにもFDEの募集がある（検索結果で確認。anthropic.com/careers/jobs/…はgreenhouseへリダイレクトされ、本文はWebFetchで取得できず、仕事内容・年収は未確認）。日本語の求人（BizReachなど）にも「フォワードデプロイドエンジニア」の募集があることを検索結果で確認（求人ごとに条件が違い、年収などの数字は載せない）。⑤Cloudflare（developers.cloudflare.com、curlで生取得）: Workers limits「Workers Free: Requests 100,000/day、CPU time 10 ms」／D1 pricing（Last updated Oct 30, 2026）: Workers Free の rows read 5 million/day・rows written 100,000/day・storage 5 GB（total）・databases 10、「Free daily usage limits reset at 00:00 UTC」、無料枠の日次上限に達すると「you will not be able to run queries against D1. D1 API will return errors to your client」「Upgrading to the Workers Paid plan will remove these limits」。⑥AWS Budgets（docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html）: 通知はEメールとAmazon SNSトピックで受け取れる、「Configuring budget actions」で、しきい値に達したときに自動でIAMポリシーを適用するなどの動作を設定できる（既定では設定しない）。未確認: 学生の画面でCloudflareのダッシュボードのどこに使用量が出るか（画面の名前は変わるため、公式のPricingページと見比べる）、日本の求人の中身（条件・年収）、FDEの定義の統一（会社によって違う）。 -->
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--green">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../natural-language-dev-2.html">自然言語開発 II</a>
+        <span>/</span>
+        <span>第12回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">FDEという仕事を知ろう＋<wbr>無料枠と課金を可視化しよう</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 12</span>
+            <span class="page-badge">木曜 3・4限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-green">
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week12-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week12-page.svg" alt="この第12回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">AI分野で募集が増えているとされる職種<strong>FDE（Forward Deployed Engineer、前線展開エンジニア）</strong>を、公式ブログと報道から知る。顧客の現場に入り込んで技術を使える形にする仕事で、<strong>よい面も難しい面（批判）もある</strong>。その見方で、自分の進級制作を<strong>「使う人の現場」</strong>から見直す。あわせて、Cloudflareの<strong>使用量と無料枠</strong>を確かめ、AWSの予算アラートとの違いを知る。授業の後半は、<strong>制作の時間</strong></div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">FDE / Palantir・Delta / 現場に入り込む / 使われるところまで見届ける / 使用量と無料枠 / Cloudflareは止まる・AWSの通知 / 制作時間</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">進級制作（または個人制作）のリポジトリを開けること。Cloudflareを使っている人は、<strong>ダッシュボードにログイン</strong>できること。<strong>登録・課金は、しません</strong>。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li><strong>FDE</strong>とは何をする仕事かを、<strong>1文</strong>で言える（定義は、会社によって違うことも言える）</li>
+        <li>FDEと、通常の製品開発のエンジニアの<strong>違い</strong>を、1つ言える</li>
+        <li>FDEの<strong>よい面</strong>と<strong>難しい面（批判）</strong>を、1つずつ言える</li>
+        <li>自分の進級制作を、<strong>使う人の現場</strong>から見て、<strong>次の一歩</strong>を1つ決められる</li>
+        <li>Cloudflareの<strong>使用量と無料枠</strong>を確かめ、<strong>上限を超えたときの動き</strong>（Cloudflareは止まる、AWSの既定は通知）の違いを言える</li>
+      </ul>
+      <div class="lesson-tip">
+        <strong>今日の優先順位:</strong> 授業の大半は、<strong>制作の時間</strong>です。FDEの話は、<strong>就職先として勧める・勧めない</strong>話ではありません。<strong>「こういう仕事がある」を、公式の説明と報道から知り、自分の制作に使える見方を1つ持ち帰る</strong>のが目標です。
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>FDEとは何かを知る</h3>
+          <div class="timeline-body">
+            <figure class="vz-fig" aria-labelledby="cap-n12-map">
+              <p class="vz-fig-title" id="cap-n12-map">今日の流れ：知る → 見直す → 確かめる → 作る</p>
+              <svg class="vz-svg" viewBox="0 0 360 248" role="img" aria-labelledby="n12-map-t n12-map-d">
+                <title id="n12-map-t">今日の流れ：知る → 見直す → 確かめる → 作る</title>
+                <desc id="n12-map-d">1 FDEという仕事を知る。何をする仕事か、通常のエンジニアとの違い、よい面と批判。1限。2 自分の進級制作を、使う人の現場から見直し、次の一歩を決める。1限の後半。3 Cloudflareの使用量と無料枠を確かめる。2限の前半。4 制作の時間。2限。5 一言メモ。まとめ。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 FDEという仕事を知る</text>
+                <text class="t-sm" x="22" y="47">何をする・違い・よい面と批判</text>
+                <text class="t-sm" x="342" y="28" text-anchor="end">1限前半</text>
+                <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="90">2 使う人の現場から見直す</text>
+                <text class="t-sm" x="22" y="109">自分の進級制作の、次の一歩</text>
+                <text class="t-sm" x="342" y="90" text-anchor="end">1限後半</text>
+                <line class="line" x1="180" y1="120" x2="180" y2="128" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="130" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="152">3 無料枠と使用量を確かめる</text>
+                <text class="t-sm" x="22" y="171">Cloudflareは止まる、AWSは通知</text>
+                <text class="t-sm" x="342" y="152" text-anchor="end">2限前半</text>
+                <line class="line" x1="180" y1="182" x2="180" y2="190" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="192" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="214">4 制作の時間</text>
+                <text class="t-sm" x="22" y="233">進級制作（または個人制作）を進める</text>
+                <text class="t-sm" x="342" y="214" text-anchor="end">1限後半〜</text>
+              </svg>
+              <figcaption>説明は短く、<strong>制作の時間</strong>を多くとります。</figcaption>
+            </figure>
+
+            <p><strong>① 今日の流れと、12限のメモ</strong>（約7分）</p>
+            <ul>
+              <li>前回までに、AIエージェントの<strong>使い方・比べ方</strong>を学んだ。今日は、AIを使って<strong>仕事をする人</strong>の側から、新しく名前がついた職種<strong>FDE</strong>を知る</li>
+              <li>12限のリハーサルに行った人は、<strong>言った一言アドバイス</strong>を1行メモする（行かなかった人は、自分の最終審査に向けて、<strong>いま一番気がかりなこと</strong>を1行）。あとの「見直し」で使う</li>
+            </ul>
+
+            <p><strong>② FDEとは</strong>（約18分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n12-what">
+              <p class="vz-fig-title" id="cap-n12-what">FDE：顧客の現場に入り込んで、使えるところまで</p>
+              <svg class="vz-svg" viewBox="0 0 360 214" role="img" aria-labelledby="n12-what-t n12-what-d">
+                <title id="n12-what-t">FDE：顧客の現場に入り込んで、使えるところまで</title>
+                <desc id="n12-what-d">FDEは、顧客の現場に入り込み、課題を聞く、技術で作って動かす、使われるところまで見届ける、現場で分かったことを製品に返す、という流れの仕事。会社や職場によって、中身は違う。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="31">1 現場に入り込み、課題を聞く</text>
+                <line class="line" x1="180" y1="48" x2="180" y2="54" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="56" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="81">2 技術で作り、実際の業務で動かす</text>
+                <line class="line" x1="180" y1="98" x2="180" y2="104" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="106" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="131">3 使われるところまで見届ける</text>
+                <line class="line" x1="180" y1="148" x2="180" y2="154" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="156" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="181">4 現場で分かったことを、製品に返す</text>
+                <text class="t-sm" x="22" y="208">中身は、会社や職場によって違う</text>
+              </svg>
+              <figcaption>Salesforceの解説（2026-03-27）の説明をもとにした、この授業用の図です。</figcaption>
+            </figure>
+            <ul>
+              <li>Salesforceの解説記事: FDEは、<strong>顧客の現場に入り込み、AIエージェントの導入を支える技術者</strong>。技術面のガイド役、業務コンサルタント、導入の伴走者を<strong>兼ねる</strong>。<strong>現場で得た顧客の声を、製品チームに届ける</strong>役割もある</li>
+              <li>同じ記事の例: Salesforceでは、<strong>約3か月</strong>、1社に専念して、1社または2つのユースケースの展開が終わるまで。<strong>顧客先に常駐する</strong>こともある</li>
+              <li>必要なスキルとして、同記事は<strong>問題解決力・技術力・コミュニケーション力・ビジネス理解力・学び続ける姿勢</strong>を挙げる。<strong>コードを書く力だけではない</strong>点に注目する</li>
+              <li><strong>定義は会社によって違う</strong>。出張・常駐の割合も、会社で違う（Pragmatic Engineer: Palantirで約25%、Commureで最大50%が目安）。<strong>「FDEとはこれ」と1つに決めない</strong></li>
+            </ul>
+
+            <p><strong>③ どこから来て、いま何が起きているか</strong>（約15分）</p>
+            <ul>
+              <li><strong>起源</strong>: <strong>Palantir</strong>が、顧客の現場にエンジニアを送ったのが始まりとされる。社内では<strong>Delta</strong>と呼ぶ（Salesforce・Pragmatic Engineer）。起源の時期は、資料によって<strong>書き方が違う</strong>（Salesforce「2010年代初頭」、Pragmatic Engineer「2000年代後半〜2010年代初頭」）。<strong>時期は断定しない</strong></li>
+              <li><strong>募集の増え方</strong>: Indeedと英フィナンシャル・タイムズの分析で、<strong>2025年1〜9月の求人が800%以上増えた</strong>（Salesforceの記事）。2026年4月は、<strong>前年同月比で約729%増</strong>（Business Insider Japanが、Indeedのデータとして引用）。<strong>どちらも、記事が引用した数字</strong>で、増えた割合は「もとが小さかった」ことの影響も受ける</li>
+              <li><strong>動き</strong>（Business Insider Japan、2026-05-29）: OpenAIが「OpenAIデプロイメントカンパニー」を設立、GoogleもFDEを擁する新しいAI組織を発表、Stripeも関連の募集を出した。AnthropicやSalesforceにも、FDEの募集・チームがある</li>
+              <li><strong>日本</strong>: 日本語の求人にも「フォワードデプロイドエンジニア」の募集がある（求人サイトで確認。条件は求人ごとに違い、<strong>数字は載せない</strong>）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>違いと、よい面・難しい面を知り、自分の制作に当てはめる</h3>
+          <div class="timeline-body">
+            <p><strong>④ 通常のエンジニアとの違い</strong>（約8分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n12-vs">
+              <p class="vz-fig-title" id="cap-n12-vs">Dev と Delta：誰に・何を届けるか</p>
+              <svg class="vz-svg" viewBox="0 0 360 184" role="img" aria-labelledby="n12-vs-t n12-vs-d">
+                <title id="n12-vs-t">Dev と Delta：誰に・何を届けるか</title>
+                <desc id="n12-vs-d">Palantirの社内の呼び方で、Devは、1つの機能を、多くの顧客に届ける通常のエンジニア。Deltaは、1つの顧客に、多様な機能を使って成果を出すFDE。どちらが上ということではなく、役割が違う。</desc>
+                <rect class="box-white" x="8" y="6" width="168" height="120" rx="10"/>
+                <text class="t-b" x="20" y="28">Dev（通常）</text>
+                <text class="t-sm" x="20" y="50">1つの機能を、</text>
+                <text class="t-sm" x="20" y="68">多くの顧客に</text>
+                <text class="t-sm" x="20" y="90">製品づくりが中心</text>
+                <rect class="box-orange box-key" x="184" y="6" width="168" height="120" rx="10"/>
+                <text class="t-b" x="196" y="28">Delta（FDE）</text>
+                <text class="t-sm" x="196" y="50">1つの顧客に、</text>
+                <text class="t-sm" x="196" y="68">多様な機能を使って</text>
+                <text class="t-sm" x="196" y="90">現場で成果を出す</text>
+                <rect class="band" x="8" y="136" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="161">どちらが上、ではなく、役割の違い</text>
+              </svg>
+              <figcaption>出典: Pragmatic Engineer「Forward Deployed Engineers」（2025-08-12）。DevとDeltaはPalantirの社内の呼び方です。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>コンサルタントとの違い</strong>: コンサルタントは、単発の提言が多い。FDEは、<strong>顧客と長く関わり、実際にコードを書いて動かす</strong>（Pragmatic Engineer）</li>
+              <li><strong>通常のエンジニアとの違い</strong>: 通常のエンジニアは製品全体を担当する。FDEは、<strong>特定の顧客の課題を解くために現場でコードを書き</strong>、そこで分かったことを製品に返す</li>
+              <li>この授業の進級制作に引き寄せると、<strong>「作る人」と「使う人」の間に立つ</strong>仕事、とも言える</li>
+            </ul>
+
+            <p><strong>⑤ よい面と、難しい面（批判）</strong>（約10分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n12-pc">
+              <p class="vz-fig-title" id="cap-n12-pc">よい面と、難しい面：両方を見る</p>
+              <svg class="vz-svg" viewBox="0 0 360 214" role="img" aria-labelledby="n12-pc-t n12-pc-d">
+                <title id="n12-pc-t">よい面と、難しい面：両方を見る</title>
+                <desc id="n12-pc-d">よい面は、最新技術の実践経験を速く積める、現場の課題を知る力がつく、起業の素養になるとされる。難しい面は、専門性が高く選択肢が限られることがある、製品開発と顧客対応の両方を求められ負荷が高い、出張や常駐が多い、作ったものが残りにくいという批判がある。</desc>
+                <rect class="box-white" x="8" y="6" width="168" height="196" rx="10"/>
+                <text class="t-b" x="20" y="28">よい面</text>
+                <text class="t-sm" x="20" y="52">最新技術を、</text>
+                <text class="t-sm" x="20" y="70">現場で速く経験</text>
+                <text class="t-sm" x="20" y="96">現場の課題を</text>
+                <text class="t-sm" x="20" y="114">知る力がつく</text>
+                <text class="t-sm" x="20" y="140">起業の素養に</text>
+                <text class="t-sm" x="20" y="158">なるとされる</text>
+                <rect class="box-orange box-key" x="184" y="6" width="168" height="196" rx="10"/>
+                <text class="t-b" x="196" y="28">難しい面</text>
+                <text class="t-sm" x="196" y="52">専門性が高く、</text>
+                <text class="t-sm" x="196" y="70">選択肢が狭いことも</text>
+                <text class="t-sm" x="196" y="96">開発と顧客対応の</text>
+                <text class="t-sm" x="196" y="114">両方で負荷が高い</text>
+                <text class="t-sm" x="196" y="140">出張・常駐が多い</text>
+                <text class="t-sm" x="196" y="158">作ったものが残りにくい</text>
+                <text class="t-sm" x="196" y="176">という批判も</text>
+              </svg>
+              <figcaption>出典: Pragmatic Engineer（2025-08-12）、Business Insider Japan（2026-05-29）。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>よい面</strong>（Pragmatic Engineer）: 最新技術、とくにAIの<strong>実践経験を速く積める</strong>。起業の準備になる、という見方もある</li>
+              <li><strong>難しい面</strong>（同）: 専門性が高く、FDEの少ない会社では<strong>選択肢が限られる</strong>。製品開発と顧客対応の<strong>両方</strong>を求められ、<strong>負荷が高い</strong>。<strong>出張や常駐が多い</strong>。シニアのエンジニアには、必ずしも魅力的でない、という指摘もある</li>
+              <li><strong>批判</strong>（Business Insider Japan。元Snowflake CROのデグナン氏の発言）: FDEを「<strong>名ばかりのプロフェッショナルサービス担当者</strong>」と呼び、優秀なエンジニアはコア製品に関わりたがるため希望しない、と主張。顧客向けに作ったものは、雇用元に残りにくく、<strong>保守を顧客が負うことで技術的負債になる</strong>、とも指摘している</li>
+              <li><strong>これは一人の人の意見</strong>で、全体の評価ではない。<strong>よい面・難しい面の両方を見て、自分で考える</strong>（第11回Devinで「公式で確認できた範囲」を分けたのと同じ）</li>
+            </ul>
+
+            <p><strong>⑥ 自分の進級制作を、「使う人の現場」から見直す</strong>（約15分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n12-3q">
+              <p class="vz-fig-title" id="cap-n12-3q">FDEの目で見る、3つの問い</p>
+              <svg class="vz-svg" viewBox="0 0 360 194" role="img" aria-labelledby="n12-3q-t n12-3q-d">
+                <title id="n12-3q-t">FDEの目で見る、3つの問い</title>
+                <desc id="n12-3q-d">自分の制作を使う人の現場から見直す3つの問い。1 使う人は誰で、いまどう困っているか。2 その人の現場で、実際に動くか、使えるか。3 使い続けてもらうために、何を残すか。説明、手順、連絡先、直しやすさ。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="29">1 使う人は誰で、何に困っているか</text>
+                <text class="t-sm" x="22" y="50">審査員・来場者・身近な1人でもよい</text>
+                <rect class="box-white" x="8" y="70" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="93">2 その人の現場で、動くか・使えるか</text>
+                <text class="t-sm" x="22" y="114">自分のPCではなく、他の端末で</text>
+                <rect class="box-white" x="8" y="134" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="157">3 使い続けてもらうために、何を残すか</text>
+                <text class="t-sm" x="22" y="178">使い方の説明・直し方・連絡先</text>
+              </svg>
+              <figcaption><strong>3つの問いは、この授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
+            </figure>
+            <ul>
+              <li>自分の進級制作（または個人制作）について、<strong>3つの問い</strong>に、<strong>1行ずつ</strong>答える</li>
+              <li>答えたうえで、<strong>次の一歩を1つ</strong>決めて書く（例: 「他の端末で開いて、動くか確かめる」「使い方を3行で書く」「身近な1人に、30秒で見せて感想を聞く」）</li>
+              <li>1限前半に書いた<strong>12限のメモ</strong>（または一番気がかりなこと）と、つなげてもよい</li>
+              <li>決めた「次の一歩」が、<strong>今日の制作の最初の目標</strong>になる</li>
+            </ul>
+            <div class="lesson-tip">
+              <strong>FDE的な見方を、1つだけ持ち帰る</strong>: 作って終わりではなく、<strong>使う人の手元で動いて、使われるところまで</strong>見届ける。これは、最終審査・展示会でも役に立ちます。
+            </div>
+
+            <p><strong>⑦ 制作の時間（ここから）</strong>（約17分）</p>
+            <ul>
+              <li>決めた「次の一歩」から、制作を進める。AIエージェントを使うときは、<strong>小さく頼み、出てきたものは人が確かめる</strong>（第10回までと同じ）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>無料枠と使用量を確かめる／制作の時間</h3>
+          <div class="timeline-body">
+            <p><strong>⑧ 無料枠と課金を可視化する</strong>（約20分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n12-cost">
+              <p class="vz-fig-title" id="cap-n12-cost">上限を超えたとき：Cloudflare と AWS の違い</p>
+              <svg class="vz-svg" viewBox="0 0 360 214" role="img" aria-labelledby="n12-cost-t n12-cost-d">
+                <title id="n12-cost-t">上限を超えたとき：Cloudflare と AWS の違い</title>
+                <desc id="n12-cost-d">Cloudflareの無料プランは、日ごとの上限に達すると、処理が止まる。D1は、上限に達すると、クエリを実行できずエラーを返す。AWSの予算アラートは、既定では、通知を出すだけで、課金を自動で止めない。止める動作は、自分で設定する必要がある。どちらの場合も、使用量を自分で見る習慣が大事。</desc>
+                <rect class="box-white" x="8" y="6" width="168" height="150" rx="10"/>
+                <text class="t-b" x="20" y="28">Cloudflare（無料）</text>
+                <text class="t-sm" x="20" y="52">日ごとの上限に</text>
+                <text class="t-sm" x="20" y="70">達すると</text>
+                <text class="t-b" x="20" y="96">処理が止まる</text>
+                <text class="t-sm" x="20" y="120">D1はエラーを返す</text>
+                <text class="t-sm" x="20" y="138">（UTC 0時にリセット）</text>
+                <rect class="box-orange box-key" x="184" y="6" width="168" height="150" rx="10"/>
+                <text class="t-b" x="196" y="28">AWS（予算アラート）</text>
+                <text class="t-sm" x="196" y="52">既定では</text>
+                <text class="t-sm" x="196" y="70">メールなどで</text>
+                <text class="t-b" x="196" y="96">通知するだけ</text>
+                <text class="t-sm" x="196" y="120">自動で止めるには</text>
+                <text class="t-sm" x="196" y="138">自分で設定が必要</text>
+                <rect class="band" x="8" y="166" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="191">どちらも、使用量を自分で見る習慣</text>
+              </svg>
+              <figcaption>出典: Cloudflare Docs（D1 Pricing、Workers Limits）、AWS Docs（Budgets）（確認日 2026-12-02）。数字は変わることがあります。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Cloudflareを使っている人</strong>: ダッシュボードで、<strong>Workers と D1 の使用量</strong>を見る（画面の名前は変わることがある。見つからなければ、先生へ）。公式の数字と見比べる:
+                <ul>
+                  <li>Workers（Free）: <strong>1日10万リクエスト</strong>（Workers Limits）</li>
+                  <li>D1（Free）: 読み取り<strong>1日500万行</strong>・書き込み<strong>1日10万行</strong>・保存は合計<strong>5GB</strong>、データベース10個まで。<strong>日ごとの上限は、UTCの0時にリセット</strong>（日本時間の午前9時）（D1 Pricing。ページの更新日は 2026-10-30）</li>
+                </ul>
+              </li>
+              <li><strong>上限に達したら</strong>: D1は、<strong>クエリを実行できず、エラーを返す</strong>（公式）。<strong>無料のままでは、請求ではなく、止まる</strong>。展示会の本番の日に止まらないよう、<strong>アクセスが増えそうな日の前に、使用量を見る</strong></li>
+              <li><strong>AWSの予算アラート</strong>（第3回から）: 通知は、<strong>メールやAmazon SNS</strong>で受け取る（公式）。<strong>既定では、通知だけ</strong>で、課金を止めない。<strong>Budgets Actions</strong>（しきい値に達したら、自動でIAMポリシーを適用して新しいリソースを作れなくする、など）もあるが、<strong>設定が必要</strong>で、本授業では扱わない</li>
+              <li><strong>AWSに登録した人</strong>: これまでの<strong>予算アラートの履歴</strong>（届いた通知）を、見返す。使い方に<strong>驚きがなかったか</strong>、確かめる</li>
+              <li><strong>登録・課金は、しません</strong>。Cloudflareに登録していない人は、先生の画面か、公式のPricingページで見る</li>
+            </ul>
+            <div class="lesson-tip">
+              <strong>止まるのと、請求が来るのは、別の困りごと</strong>です。<strong>止まる</strong>のは、本番の日に動かなくなる困りごと。<strong>請求が来る</strong>のは、気づかないうちにお金がかかる困りごと。<strong>どちらも、見ていれば防げます</strong>。
+            </div>
+
+            <p><strong>⑨ 制作の時間</strong>（約30分）</p>
+            <ul>
+              <li>1限後半に決めた「次の一歩」を進める。<strong>自分の進級制作（または自由な制作）</strong>でよい</li>
+              <li>AIエージェントを使うときは、<strong>小さく頼み、出てきたものは人が確かめる</strong>。確かめたら、<strong>小さな単位でコミット</strong>する</li>
+              <li>先生が席をまわって、<strong>詰まっているところ</strong>の相談に乗る</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>制作の時間：使う人に見せる／自由な制作</h3>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>制作の続き</strong>（約20分）: 進級制作（または自由な制作）を進める</li>
+              <li><strong>FDE的な一歩（できる人だけ。任意）</strong>（約10分）: <strong>身近な1人</strong>（チームの人、隣の人、先生）に、作品を<strong>30秒だけ見せて</strong>、「<strong>どこで迷ったか</strong>」を1つ聞く。<strong>自分で説明しすぎず、相手が自分で触るのを見る</strong>。聞いたことは、<strong>メモ</strong>に残す（個人情報は書かない）</li>
+              <li>進んだ分は、<strong>コミット・プッシュ</strong>する。やり方が分からない人や、チームでGitの共有に困っている人は、先生へ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>今日の気づきを残し、次回を知る</h3>
+          <div class="timeline-body">
+            <figure class="vz-fig" aria-labelledby="cap-n12-wrap">
+              <p class="vz-fig-title" id="cap-n12-wrap">今日の一言メモ（3つ）</p>
+              <svg class="vz-svg" viewBox="0 0 360 132" role="img" aria-labelledby="n12-wrap-t n12-wrap-d">
+                <title id="n12-wrap-t">今日の一言メモ（3つ）</title>
+                <desc id="n12-wrap-d">今日の一言メモ。1 FDEについて、なるほどと思ったこと、または疑問に思ったこと。2 自分の制作で、使う人の現場から見て、次にやること。3 無料枠と使用量で、気づいたこと。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="27">FDEで、なるほど・疑問に思ったこと</text>
+                <text class="t-sm" x="22" y="44">一言で</text>
+                <rect class="box-white" x="8" y="62" width="168" height="62" rx="10"/>
+                <text class="t-b" x="22" y="86">制作の次の一歩</text>
+                <text class="t-sm" x="22" y="108">使う人の現場から</text>
+                <rect class="box-white" x="184" y="62" width="168" height="62" rx="10"/>
+                <text class="t-b" x="198" y="86">使用量の気づき</text>
+                <text class="t-sm" x="198" y="108">無料枠・予算アラート</text>
+              </svg>
+              <figcaption>個人情報・パスワードは書きません。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>先生のひとこと</strong>（約2分）: 今日の「使う人の現場から見る」を、最終審査・展示会にどうつなげるか</li>
+              <li><strong>一言メモ</strong>（約4分）: FDEで思ったこと、制作の<strong>次の一歩</strong>、使用量の気づき</li>
+              <li>次回（第13回、約1分）：<a href="../natural-language-dev-2.html">授業計画一覧</a>を見てください。授業計画の第13回以降は、授業後に先生が見直します</li>
+              <li>メモが残っているか、最後に確かめて退出（約3分）</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>今日の一言メモ（FDE、制作の次の一歩、使用量の気づき）を、メモに残す</strong>
+            <p>次の回の最初に開きます。<strong>個人情報とパスワードは書かない</strong>。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>FDEについて、公式の説明か報道を1本、自分で読む</strong>
+            <p>下の参考リンクから1つ選ぶ。<strong>誰が・いつ書いた記事か</strong>を、メモに書く。<strong>数字は、出典つきで書く</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <p class="lesson-note">FDEについては、<strong>会社の解説記事・報道・ニュースレター</strong>です（公式の職種定義ではありません）。確認日 2026-12-02。内容は、変わることがあります。</p>
+      <ul>
+        <li><a href="https://www.salesforce.com/ap/blog/forward-deployed-engineer/" target="_blank" rel="noopener">forward deployed engineer（Salesforce、2026-03-27）</a> — FDEの定義・起源・必要なスキル</li>
+        <li><a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers" target="_blank" rel="noopener">Forward Deployed Engineers（The Pragmatic Engineer、2025-08-12）</a> — Delta と Dev、よい面と難しい面</li>
+        <li><a href="https://www.businessinsider.jp/article/2605-snowflake-cro-forward-deployed-engineers-ai-job/" target="_blank" rel="noopener">元Snowflake CROが語る、トップエンジニアが急成長中の“AI職”『FDE』を敬遠する理由（Business Insider Japan、2026-05-29）</a> — 批判と、業界の動き</li>
+        <li><a href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="noopener">Pricing（Cloudflare D1 Docs）</a> — 無料枠、上限に達したとき</li>
+        <li><a href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener">Limits（Cloudflare Workers Docs）</a> — Workers Free の上限</li>
+        <li><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" target="_blank" rel="noopener">Managing your costs with AWS Budgets（AWS Docs）</a> — 通知と Budgets Actions</li>
+        <li><a href="week11.html">第11回 Devin（本サイト）</a> — 公式で確認できた範囲を分ける</li>
+        <li><a href="week09.html">第9回 Cloudflare WorkersとD1に触れてみよう（本サイト）</a></li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week11.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第11回 Devin：クラウドで働く自律型AIエージェントを知る</span>
+      </a>
+      <a href="../natural-language-dev-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">自然言語開発 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第13回 検証と改善（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
