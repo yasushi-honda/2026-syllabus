@@ -495,7 +495,7 @@
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-11.jpg" target="_blank" rel="noopener"><img src="images/week12-render-11.jpg" alt="設定の画面（下半分）。Root Directoryは注釈で「なし」。Start Commandの欄に注釈で「同じ文字を書く（ランダム）」。Computeの欄では、月0ドルのFreeの行がオレンジの枠で囲まれ、「これを選ぶ」と書かれている。初めは月7ドルの行が選ばれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
-              <figcaption><strong>手順 11　設定（2）：Compute</strong><br><strong>Compute は、$0 / month の Free を選ぶ</strong>（学生の画面では、初めは <strong>$7 / month</strong> が選ばれていた）。Build Command・Start Command の欄は、<strong>リポジトリを調べて自動で入る</strong>（2026-12-03の実機で、Nodeの公式サンプルでは <code>yarn install --frozen-lockfile</code>／<code>yarn start</code> が入った。画面に「It looks like you're using Node, so we've autofilled some fields」と出る）。学生の画面にあった Go用の例（<code>go build …</code>／<code>./app</code>）は、<strong>Goの作品のときの自動入力</strong>とみられる。<strong>自分の作品に合っているか</strong>、<code>package.json</code>の<code>scripts</code>の<code>start</code>と見比べる（公式の例: <code>npm install</code>／<code>npm start</code>）。<strong>画面下の金額が <code>$0 / month</code> になったことも確かめる</strong><br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+              <figcaption><strong>手順 11　設定（2）：Compute</strong><br><strong>Compute は、$0 / month の Free を選ぶ</strong>（学生の画面では、初めは <strong>$7 / month</strong> が選ばれていた）。Build Command・Start Command の欄は、<strong>リポジトリを調べて自動で入る</strong>（2026-12-03の実機で、Nodeの公式サンプルでは <code>yarn install --frozen-lockfile</code>／<code>yarn start</code> が入った。画面に「It looks like you're using Node, so we've autofilled some fields」と出る）。学生の画面にあった Go用の例（<code>go build …</code>／<code>./app</code>）は、<strong>Goの作品のときの自動入力</strong>とみられる。<strong>自動入力は、あくまで便利な下書き</strong>で、合っている保証はない。<strong>Build Command と Start Command を、別々に</strong>、自分の作品の実際の手順と見比べる。<code>package.json</code>の<code>scripts</code>に<code>build</code>（<code>npm run build</code>が要る作品）や<code>start</code>があるか、READMEや手元で動かしている手順と同じか、を確かめる（公式の例: <code>npm install</code>／<code>npm start</code>）。<strong>画面下の金額が <code>$0 / month</code> になったことも確かめる</strong><br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-12.jpg" target="_blank" rel="noopener"><img src="images/week12-render-12.jpg" alt="設定の最後。Environment Variablesの欄は、注釈で「なし」。左下の「Deploy web service」のボタンがオレンジの枠で囲まれ、「できたら押す」と書かれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
@@ -521,9 +521,9 @@
                 <text class="t-sm" x="22" y="114">画面の上のほうに出る。コピーする</text>
                 <rect class="box-orange box-key" x="8" y="134" width="344" height="54" rx="10"/>
                 <text class="t-b" x="22" y="157">3 URLを開いて、作品が見える</text>
-                <text class="t-sm" x="22" y="178">見えたら成功。見えなければ、ログを読む</text>
+                <text class="t-sm" x="22" y="178">見えたら成功。見えなければ、下の注を読む</text>
               </svg>
-              <figcaption>先生の実機（公式サンプル）では、Deploy を押してから約36秒で Live になりました（2026-12-03）。作品の大きさで変わります。</figcaption>
+              <figcaption>先生の実機（公式サンプル）では、Deploy を押してから約36秒で Live になりました（2026-12-03）。作品の大きさで変わります。<br><strong>注</strong>: ページを返さない作品（APIや、WebSocketだけのサーバー）は、<code>onrender.com</code>のURLをそのまま開くと <strong>404</strong> でも、<strong>動いていることがあります</strong>。その場合は、<strong>作品が実際に使うページや接続先</strong>で確かめます（WebSocketは<strong>wss://</strong>で、<a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render</a>）。Live なのに開かない／動かないときは、ログを読みます。</figcaption>
             </figure>
             <details class="vz-more">
               <summary>先生が実機で確認したこと（2026-12-03）</summary>
