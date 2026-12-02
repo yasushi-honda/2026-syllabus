@@ -70,7 +70,7 @@
         </div>
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">必要な準備</div>
-          <div class="lesson-overview-value"><strong>リハーサルを受けるチーム</strong>: 発表の資料・メモと、見せる画面（動く作品）を開ける状態にしておく。<strong>それ以外</strong>: 進級制作（または個人制作）のGitHubリポジトリを開けること。Renderを試すチームは、<strong>サーバー（Node）で動く作品</strong>があるとよい。<strong>クレジットカードの登録を求められたら、先に進まず先生へ</strong>。</div>
+          <div class="lesson-overview-value"><strong>リハーサルを受けるチーム</strong>: 発表の資料・メモと、見せる画面（動く作品）を開ける状態にしておく。<strong>それ以外</strong>: 進級制作（または個人制作）のGitHubリポジトリを開けること。Renderを試すチームは、<strong>サーバーで動く作品</strong>（言語は問わない。作った道具が決めた言語でよい）があるとよい。<strong>クレジットカードの登録を求められたら、先に進まず先生へ</strong>。</div>
         </div>
       </div>
     </div>
@@ -411,16 +411,16 @@
               <p class="vz-fig-title" id="cap-a12-ready">Renderチーム：動く作りの確認（5つ）</p>
               <svg class="vz-svg" viewBox="0 0 360 310" role="img" aria-labelledby="a12-ready-t a12-ready-d">
                 <title id="a12-ready-t">Renderチーム：動く作りの確認（5つ）</title>
-                <desc id="a12-ready-d">1 作品の言語は Node（JavaScript）か。この資料の手順は Node で確認したもの。Go や Python など別の言語なら、先生に相談する。2 リポジトリは公開か。公開リポジトリだけが、この授業の方法で使える。非公開なら先生へ。3 package.json に start があり、手元で npm start などで動くか。4 サーバーは、環境変数 PORT の番号で、0.0.0.0 に待ち受けているか。5 秘密の情報と、.env や node_modules を、GitHub に上げていないか。</desc>
+                <desc id="a12-ready-d">1 サーバーが要る作品か。画面だけの作品は、GitHub Pagesで足りる。サーバーが要るなら、使っている言語と、起動のコマンドを、作った道具（AI Studio Build や agy）に聞いて確かめる。2 リポジトリは公開か。公開リポジトリだけが、この授業の方法で使える。非公開なら先生へ。3 起動のコマンド（start）が決まっていて、手元で動くか。Node なら package.json の scripts の start。4 サーバーは、環境変数 PORT の番号で、0.0.0.0 に待ち受けているか。5 秘密の情報と、.env や node_modules を、GitHub に上げていないか。</desc>
                 <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
-                <text class="t-b" x="22" y="28">1 作品の言語は Node か</text>
-                <text class="t-sm" x="22" y="47">Go・Python など別の言語は、先生へ</text>
+                <text class="t-b" x="22" y="28">1 サーバーが要る作品か</text>
+                <text class="t-sm" x="22" y="47">画面だけなら、GitHub Pagesで足りる</text>
                 <rect class="box-white" x="8" y="64" width="344" height="50" rx="10"/>
                 <text class="t-b" x="22" y="86">2 リポジトリは「公開」か</text>
                 <text class="t-sm" x="22" y="105">非公開なら、先生へ（公開に変えない）</text>
                 <rect class="box-white" x="8" y="122" width="344" height="50" rx="10"/>
-                <text class="t-b" x="22" y="144">3 start で動くか</text>
-                <text class="t-sm" x="22" y="163">package.json の scripts に start がある</text>
+                <text class="t-b" x="22" y="144">3 起動のコマンドで動くか</text>
+                <text class="t-sm" x="22" y="163">Node なら package.json の start</text>
                 <rect class="box-white" x="8" y="180" width="344" height="50" rx="10"/>
                 <text class="t-b" x="22" y="202">4 PORT と 0.0.0.0 で待ち受けるか</text>
                 <text class="t-sm" x="22" y="221">番号を決め打ちしない（既定は10000）</text>
@@ -432,7 +432,8 @@
             </figure>
             <ul>
               <li><strong>誰のアカウントで作るか</strong>は、先生の指示に従う（目安: 1チームで1つ）。無料の時間（月750時間）は、<strong>ワークスペース全体で共通</strong>（公式）。パスワードは、チームでも共有しない</li>
-              <li>作品が <strong>Node 以外</strong>（Go など）のときは、<strong>Language と Build・Start を自分の作品に合わせる</strong>必要がある。この資料は<strong>Nodeの手順しか実機で確認していない</strong>ので、先生と一緒に進める（学生の画像11は Go 用のコマンド）</li>
+              <li><strong>作品の言語は、作った道具（AI Studio Build や agy）が決めたもの</strong>で、人によって違う（Node のこともあれば、Go など別のこともある）。<strong>Language と Build・Start は、自分の作品に合わせる</strong>。分からないときは、<strong>作った道具に聞く</strong>（下の文）。<strong>先生が実機で確認したのは Node の公式サンプルだけ</strong>で、ほかの言語は未確認なので、<strong>出てきたコマンドは、人が確かめてから使い</strong>、迷ったら先生へ</li>
+              <li><strong>道具に聞く文の例</strong>: <code>この作品を、Renderの Web Service（無料のFree）に公開したいです。使っている言語を教えてください。Build Command と Start Command は何ですか。サーバーは、環境変数 PORT の番号で、0.0.0.0 に待ち受けていますか。手元で動かす手順も教えてください。ファイルを直す場合は、直す前に、どこをどう直すかを説明してください。</code>（出てきた答えと、Renderの画面の自動入力を<strong>見比べる</strong>。食い違ったら、先生へ）</li>
             </ul>
 
             <p><strong>⑧ Renderチーム：サインインから Web Service まで</strong>（約21分）</p>
@@ -519,7 +520,7 @@
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-10.jpg" target="_blank" rel="noopener"><img src="images/week12-render-10.jpg" alt="設定の画面（上半分）。Name、Project、Language、Branch、Regionの欄がある。注釈で、Projectは「なし」、Languageは「Node」、Branchは「main」、Regionは「Singapore」と書かれている。リポジトリ名は黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
-              <figcaption><strong>手順 10　設定（1）</strong><br><strong>Name</strong>、<strong>Project</strong>=なし、<strong>Language</strong>=Node（この画像の学生の画面。<strong>Language は自分の作品の言語に合わせる</strong>。リポジトリを調べて自動で選ばれる。<strong>次の画像11のコマンドは Go 用に見え、画像10の Node と合っていない</strong>。同じ画面か、あとで直したのかは未確認）、<strong>Branch</strong>=main、<strong>Region</strong>=Singapore（学生の画面。選べるのは Oregon・Ohio・Virginia・Frankfurt・Singapore。<strong>作成後は変えられない</strong>と公式にある）、<strong>Root Directory</strong>=なし。Regionは自分の画面で確認する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+              <figcaption><strong>手順 10　設定（1）</strong><br><strong>Name</strong>、<strong>Project</strong>=なし、<strong>Language</strong>=Node（この画像の学生の画面。<strong>Language は、自分の作品の言語に合わせる</strong>。リポジトリを調べて自動で選ばれ、<strong>人によって違う</strong>。<strong>次の画像11のコマンドは Go 用に見え、画像10の Node と合っていない</strong>が、同じ画面か、あとで直したのかは未確認）、<strong>Branch</strong>=main、<strong>Region</strong>=Singapore（学生の画面。選べるのは Oregon・Ohio・Virginia・Frankfurt・Singapore。<strong>作成後は変えられない</strong>と公式にある）、<strong>Root Directory</strong>=なし。Regionは自分の画面で確認する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-11.jpg" target="_blank" rel="noopener"><img src="images/week12-render-11.jpg" alt="設定の画面（下半分）。Root Directoryは注釈で「なし」。Start Commandの欄に注釈で「同じ文字を書く（ランダム）」。Computeの欄では、月0ドルのFreeの行がオレンジの枠で囲まれ、「これを選ぶ」と書かれている。初めは月7ドルの行が選ばれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
