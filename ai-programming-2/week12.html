@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../styles.css?v=26">
   <!-- 第12回（2026-11-26作成。1・2限の学生が、Renderの使い方を画面つきでチャットで提案してくれたのを受けて、先生の指示で次の木曜12限に取り入れた）。親ページの第12回「仕上げ①」の最終調整は残し、Renderで公開してみる部分は任意。学生の画像は、アカウント名・リポジトリ名を黒塗りしてある（先生が本人に使うことを伝える）。ページ・コメント・コミットに、学生の名前や学籍番号、リポジトリ名を書かない。 -->
   <!-- 公式情報確認: 2026-11-26（render.com/docs を生取得）。/docs/free: 「Render grants 750 Free instance hours to each workspace per calendar month」「Render spins down a Free web service that goes 15 minutes without receiving any inbound traffic.」「This process takes about one minute.」ファイルは再デプロイ・再起動・スピンダウンで失われる、永続ディスク・Shellは使えない、「Render might restart a Free web service at any time.」「Do not use them for production applications.」WebSocketは「HTTP requests and WebSocket messages from existing connections」が止まる条件に数えられ、「new WebSocket connection」で再開する（使えない機能の一覧には入っていない）。/pricing: Hobby「$0/month + compute」、Free $0・512MB、次は $7/月（0.5 CPU）。無料インスタンス作成にカード登録が必要かは書かれていない（未確認）。/docs/web-services: 「Use this method only to deploy a public repository you don't belong to.」「Render does not support auto-deploys or pull request previews for services that use it.」Build例 npm install、Start例 npm start、ポートは PORT（既定10000）、0.0.0.0 にバインド、公開URLは onrender.com のサブドメイン。/docs/deploys: 「Services that use a prebuilt Docker image or a public Git repository URL must be deployed manually.」/docs/github: 「Render automatically redeploys your service with every push to its linked branch」。GitHub Docs（about-github-pages）: 「GitHub Pages is a static site hosting service」（2026-11-26確認）。画面（学生のスクリーンショット。デプロイ中の画面には「Your free instance will spin down with inactivity, which can delay requests by 50 seconds or more.」とも出る）には「PR Previews and Auto-Deploy are available only for repositories configured with Blueprints」とあるが、公式docsに同じ文言は見つからなかった（未確認）。追加確認（2026-11-26）: サインイン画面 dashboard.render.com/register の実画面に、メール・GitHub・Google・GitLab・Bitbucket・「More options」が並び、カード入力欄はない。/docs/your-first-deploy:「This tutorial uses free Render resources. No payment is required.」。render.com/terms（Last Modified: July 10, 2026、Playwrightで本文取得）:「Any use or access to the Service by anyone under 16 is strictly prohibited」、サーバー上のデータは「may be deleted, altered, moved or transferred at any time」。render.com/privacy（同日）にも16歳未満の記載。顧客のコードを学習に使うかの記載は、規約・プライバシーポリシーの本文に見つからなかった。/docs/github: Account Settings > Account Security > Git Deployment Credentials > Add credential > GitHub、Repository access（GitHub App）。/docs/web-services:「You can deploy any public or private repo that your account has access to.」。/docs/regions: Oregon・Ohio・Virginia・Frankfurt・Singapore、「Render doesn't currently support changing the region for an existing service or database.」。/docs/node-version: 既定は 24.22.1（2026-10-21以降に作ったサービス）、「Always include an upper bound in your version range.」。/docs/deploys: Auto-Deployの既定は On Commit、「Your service continues running its most recent successful deploy (if any)」。/docs/troubleshooting-deploys: ログはDeploysページ、「Port scan timeout reached」。未確認: 学校ネットワークでの表示、Build/Start Commandの学生メモ（「同じ文字を書く（ランダム）」）の意味、実機でのデプロイ、実際の画面でカード登録を求められるか。 -->
+  <!-- 2026-12-03実機確認（先生の指示「無料で学生に確実に対応できるか、Playwrightでも、CLIでも試してほしい」）: 先生の既存Renderアカウント（支払い方法は「No card on file.」。新規登録直後の画面ではない）で、Playwrightにより New → Web Service → Public Git Repository → 公式サンプル render-examples/express-hello-world を Connect → Compute を $0 の Free に選び直す → Deploy web service。35.6秒で Live、公開URLは HTTP 200 で「Hello from Render!」。Node は自動判定され Build（yarn install --frozen-lockfile）・Start（yarn start）が自動入力された。Compute の初期値は $7/month、画面下の金額も $7→$0 に変わった。CLI（Homebrew版 render v2.40.0、macOS）で render login（ブラウザで承認、トークン7日）→ render workspace set → render services create --type web_service --repo … --runtime node --plan free --auto-deploy=false → render deploys create --wait → HTTP 200。約17分（07:46〜08:02）アクセスしないでおいたあとの最初のリクエストは16.3秒で HTTP 200、2回目は0.17秒（公式は約1分、画面は50秒以上）。テスト用サービス2つ（zz-claude-*）は確認後に削除した。未確認: 新規登録直後の画面とカード要否（既存アカウントのため）、Git Provider方式（先生のアカウントは既にGitHub連携済みで、同じ手順を再現できない）、WebSocketを使う作品の動作、学校ネットワークでの表示、Codespaces上でのCLI。 -->
   <!-- 2026-12-02改訂（先生の指示）: 1限を卒業進級制作の最終審査の発表リハーサルに、2限をRenderの回にした。リハーサルは、翌日または翌火曜に最終審査があるチームだけが受け、今回を含め3回目まで毎週（受けるチームは変わる）。発表後に、可能であれば3年生（システム専攻）が一言アドバイス（来られないときは先生と聞き手）。最終審査の形式・1チームの時間・受けるチームは、先生が当日決める（ページには書かない）。Renderの公式情報は2026-12-02に再確認（render.com/docs の free・web-services・deploys・regions・node-version・websocket・your-first-deploy・troubleshooting-deploys、pricing、terms〔Last Modified: July 10, 2026〕を生取得。上の2026-11-26の記述と同じ文言を確認、変更なし）。 -->
 </head>
 <body>
@@ -129,6 +130,29 @@
               <figcaption>リハーサルのないチームも、1限は<strong>聞き手</strong>として参加します。Renderは<strong>任意</strong>です。</figcaption>
             </figure>
 
+            <figure class="vz-fig" aria-labelledby="cap-a12-time">
+              <p class="vz-fig-title" id="cap-a12-time">1限（90分）の使い方</p>
+              <svg class="vz-svg" viewBox="0 0 360 214" role="img" aria-labelledby="a12-time-t a12-time-d">
+                <title id="a12-time-t">1限（90分）の使い方</title>
+                <desc id="a12-time-d">1限は90分。1 流れの確認、約5分。2 準備、約15分。発表するチームは練習し、聞き手のチームは観点を確かめる。3 リハーサル、約70分。1チームずつ、発表、質問、一言アドバイス、直す点のメモ。発表と発表の間は、最終調整をしてよい。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="27">1 流れの確認</text>
+                <text class="t-sm" x="22" y="44">順番と持ち時間を、先生が知らせる</text>
+                <text class="t-sm" x="342" y="27" text-anchor="end">約5分</text>
+                <rect class="box-orange box-key" x="8" y="60" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="81">2 準備</text>
+                <text class="t-sm" x="22" y="98">発表チームは練習／聞き手は観点を確認</text>
+                <text class="t-sm" x="342" y="81" text-anchor="end">約15分</text>
+                <rect class="box-white" x="8" y="114" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="135">3 リハーサル（1チームずつ）</text>
+                <text class="t-sm" x="22" y="152">発表 → 質問 → 一言アドバイス → 直す点</text>
+                <text class="t-sm" x="342" y="135" text-anchor="end">約70分</text>
+                <rect class="band" x="8" y="168" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="193">発表と発表の間は、最終調整をしてよい</text>
+              </svg>
+              <figcaption>時間の目安です。1チームの持ち時間は、本番に合わせて先生が決めます。</figcaption>
+            </figure>
+
             <p><strong>① 今日の流れと、リハーサルの進め方</strong>（約5分）</p>
             <ul>
               <li>今日の1限は、<strong>卒業進級制作の最終審査の発表リハーサル</strong>。<strong>翌日または翌火曜に最終審査があるチーム</strong>が受ける。受けるチームと順番は、<strong>先生が知らせる</strong></li>
@@ -138,10 +162,38 @@
             </ul>
 
             <p><strong>② 準備</strong>（約15分）</p>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-prep.jpg" alt="三人の学生が、一つの机を囲んでいる。二人は発表の原稿の紙を持ち、一人がノートパソコンの画面を指さしている。机の上に、小さな時計がある。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>発表チームは、発表の前に一度、通して練習する</strong><br>原稿・見せる画面・持ち時間を、チームで確かめる（絵の例）</figcaption>
+            </figure>
+            <figure class="vz-fig" aria-labelledby="cap-a12-prep">
+              <p class="vz-fig-title" id="cap-a12-prep">発表チームの、準備の4つ</p>
+              <svg class="vz-svg" viewBox="0 0 360 248" role="img" aria-labelledby="a12-prep-t a12-prep-d">
+                <title id="a12-prep-t">発表チームの、準備の4つ</title>
+                <desc id="a12-prep-d">1 誰が何を話すか、順番と役割を決める。2 見せる画面を開いておく。ネットワークが不安なときは、動画や画面写真を予備に用意する。3 持ち時間に合わせて、声に出して1回通す。4 聞いてほしいことを1つ決める。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 誰が何を話すか</text>
+                <text class="t-sm" x="22" y="47">順番と役割を決める</text>
+                <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="90">2 見せる画面を開いておく</text>
+                <text class="t-sm" x="22" y="109">不安なときは、動画や画面写真を予備に</text>
+                <rect class="box-white" x="8" y="130" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="152">3 声に出して、1回通す</text>
+                <text class="t-sm" x="22" y="171">持ち時間に合わせて</text>
+                <rect class="box-orange box-key" x="8" y="192" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="214">4 聞いてほしいことを、1つ決める</text>
+                <text class="t-sm" x="22" y="233">例:「最初の1分で、何の作品か伝わるか」</text>
+              </svg>
+              <figcaption><strong>準備の4つは、この授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
+            </figure>
             <ul>
               <li><strong>リハーサルを受けるチーム</strong>: ①<strong>誰が何を話すか</strong>（順番・役割）を決める ②<strong>見せる画面</strong>（動く作品）を開いておく。ネットワークが不安なときは、<strong>動画や画面写真の予備</strong>を用意する ③持ち時間に合わせて、<strong>声に出して1回通す</strong> ④<strong>聞いてほしいこと</strong>を1つ決める（例:「最初の1分で何の作品か伝わるか」）</li>
               <li><strong>聞き手のチーム</strong>: 下の<strong>3つの観点</strong>を確かめ、ノートに<strong>発表チームごとの欄</strong>を作る。<strong>発表のあいだは、顔を上げて聞く。自分たちの最終調整は、発表と発表の間の入れ替えや、順番待ちの時間に、手元で進める</strong></li>
             </ul>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-listen.jpg" alt="教室の客席に座った三人の学生が、それぞれカードを持っている。カードの絵は、電球、星、吹き出しに入ったはてなの印。奥の演壇では、発表者が小さく話している。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>聞き手は、3つの観点を持って聞く</strong><br>電球＝分かったか、星＝よかった所、吹き出し＝質問（絵の例）</figcaption>
+            </figure>
             <figure class="vz-fig" aria-labelledby="cap-a12-ear">
               <p class="vz-fig-title" id="cap-a12-ear">聞き手の3つの観点</p>
               <svg class="vz-svg" viewBox="0 0 360 194" role="img" aria-labelledby="a12-ear-t a12-ear-d">
@@ -160,6 +212,27 @@
               <figcaption><strong>3つの観点は、この授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
             </figure>
 
+            <figure class="vz-fig" aria-labelledby="cap-a12-room">
+              <p class="vz-fig-title" id="cap-a12-room">教室の配置（例）</p>
+              <svg class="vz-svg" viewBox="0 0 360 236" role="img" aria-labelledby="a12-room-t a12-room-d">
+                <title id="a12-room-t">教室の配置（例）</title>
+                <desc id="a12-room-d">前にスクリーン。その前に、発表するチームが立つ。横に、3年生と先生。後ろに、聞き手のチームが座り、顔を上げて聞く。配置は例で、先生が当日決める。</desc>
+                <rect class="band" x="8" y="6" width="344" height="36" rx="10"/>
+                <text class="t-b" x="22" y="30">スクリーン（見せる画面）</text>
+                <rect class="box-orange box-key" x="8" y="54" width="168" height="70" rx="10"/>
+                <text class="t-b" x="20" y="80">発表チーム</text>
+                <text class="t-sm" x="20" y="102">本番のつもりで話す</text>
+                <rect class="box-white" x="184" y="54" width="168" height="70" rx="10"/>
+                <text class="t-b" x="196" y="80">3年生・先生</text>
+                <text class="t-sm" x="196" y="102">発表のあと、一言</text>
+                <rect class="box-white" x="8" y="136" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="160">聞き手のチーム</text>
+                <text class="t-sm" x="22" y="180">顔を上げて聞き、3つの観点で一言</text>
+                <rect class="band" x="8" y="204" width="344" height="26" rx="10"/>
+                <text class="t-sm" x="22" y="222">配置は例。先生が当日決める</text>
+              </svg>
+              <figcaption>3年生が来られないときは、先生が一言を伝えます。</figcaption>
+            </figure>
             <p><strong>③ 最初のリハーサル</strong>（約20分）</p>
             <ul>
               <li>先生が知らせた順に、最初のチームから、<strong>本番のつもりで発表</strong>する。進め方は、1限後半の図のとおり</li>
@@ -197,6 +270,20 @@
               </svg>
               <figcaption>1チームの時間は、本番に合わせて先生が決めます。</figcaption>
             </figure>
+
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-present.jpg" alt="教室の前で、二人の学生が発表している。大きなスクリーンに作品の画面が映っている。席の学生たちが、ノートを持って聞いている。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>1 発表する</strong><br>本番のつもりで話す。止まっても、最後まで通す（絵の例）</figcaption>
+            </figure>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-advice.jpg" alt="発表のあと、先輩の学生が、発表した二人の横で、手を広げて一言アドバイスをしている。発表した二人は、うなずきながらメモを取っている。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>3 一言アドバイスを聞く</strong><br>3年生（いなければ先生）の一言を、まずメモする（絵の例）</figcaption>
+            </figure>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-memo.jpg" alt="机で、学生がノートに書いている。ノートには、短い線と、丸で囲んだ星印と、矢印だけが描かれている。机の上に、付せんが2枚ある。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>4 直す点を、その場で書く</strong><br>1つ以上。書いてから席に戻る（絵の例）</figcaption>
+            </figure>
+            <p class="lesson-note">絵の番号は、上の「1チームの進み方」の番号と同じです（2の「質問」は、聞き手の仕事なので、絵はありません）。</p>
             <ul>
               <li><strong>発表するチーム</strong>: 本番のつもりで話す。止まっても、<strong>やり直さず最後まで</strong>通す（どこで詰まったかが、直す点になる）。もらった意見は、<strong>その場で言い返さず</strong>、まずメモする。<strong>直す点を1つ以上</strong>書いてから、席に戻る</li>
               <li><strong>聞き手のチーム</strong>: 3つの観点を、<strong>一言ずつ</strong>伝える。<strong>責めるのではなく、本番までに直せること</strong>を言う</li>
@@ -231,7 +318,7 @@
               <p class="vz-fig-title" id="cap-a12-vs">GitHub Pages と Render の違い</p>
               <svg class="vz-svg" viewBox="0 0 360 184" role="img" aria-labelledby="a12-vs-t a12-vs-d">
                 <title id="a12-vs-t">GitHub Pages と Render の違い</title>
-                <desc id="a12-vs-d">GitHub Pagesは、HTML、CSS、JavaScriptのファイルをそのまま見せる、静的な公開。Renderは、サーバーも動かせる。NodeやWebSocketを使う作品も試せる。どちらが上ということではなく、作品に合う方を選ぶ。</desc>
+                <desc id="a12-vs-d">GitHub Pagesは、HTML、CSS、JavaScriptのファイルをそのまま見せる、静的な公開。Renderは、サーバーも動かせる。Nodeの作品を試せる。WebSocketは、公式の説明に出てくるが、動くかは実機では未確認。どちらが上ということではなく、作品に合う方を選ぶ。</desc>
                 <rect class="box-white" x="8" y="6" width="168" height="120" rx="10"/>
                 <text class="t-b" x="20" y="28">GitHub Pages</text>
                 <text class="t-sm" x="20" y="50">HTML・CSS・JSの</text>
@@ -242,7 +329,7 @@
                 <text class="t-b" x="196" y="28">Render</text>
                 <text class="t-sm" x="196" y="50">サーバーも</text>
                 <text class="t-sm" x="196" y="68">動かせる</text>
-                <text class="t-sm" x="196" y="86">Node・WebSocket</text>
+                <text class="t-sm" x="196" y="86">Nodeの作品</text>
                 <text class="t-sm" x="196" y="104">の作品も試せる</text>
                 <rect class="band" x="8" y="136" width="344" height="40" rx="10"/>
                 <text class="t-b" x="22" y="161">どちらが上、ではなく、作品に合う方</text>
@@ -251,7 +338,7 @@
             </figure>
             <ul>
               <li><strong>GitHub Pages</strong>は、HTML・CSS・JavaScriptの<strong>静的なファイル</strong>を見せる公開（GitHub Docs）。<strong>サーバー側のプログラム</strong>（NodeやWebSocketのサーバー）は、Pagesの上では動かせない</li>
-              <li><strong>Render</strong>は、サーバーも動かして公開できるサービス（<strong>Web Service</strong>）。公式のFreeの説明にも、WebSocketが出てくる（止まる条件・再起動の条件）。公開すると、<code>onrender.com</code>のURLができる</li>
+              <li><strong>Render</strong>は、サーバーも動かして公開できるサービス（<strong>Web Service</strong>）。公式のFreeの説明にも、WebSocketが出てくる（止まる条件・再起動の条件。<strong>実際に動くかは、先生の実機では未確認</strong>）。公開すると、<code>onrender.com</code>のURLができる</li>
               <li>「作品がサーバーを必要とするか」を、チームで確かめる。<strong>必要でないなら、無理に使わなくてよい</strong></li>
             </ul>
 
@@ -283,7 +370,7 @@
             <ul>
               <li>公式の説明: <strong>「Render spins down a Free web service that goes 15 minutes without receiving any inbound traffic.」</strong>（15分アクセスがないと止まる）、再び開くと<strong>「about one minute」</strong>かかる。Renderの画面にも「Your free instance will spin down with inactivity, which can delay requests by 50 seconds or more.」と出る（手順 13の画面）</li>
               <li><strong>「Do not use them for production applications.」</strong>（本番用途には使わないでください）。だから、<strong>最終審査の本番は、いつもの方法で動かせる準備をしておく</strong>。Renderは、予備や、試しの公開として使う</li>
-              <li>数字や条件は、<strong>変わることがあります</strong>（確認日 2026-12-02）。無料のインスタンスを作るのに、クレジットカードが要るとは、<strong>公式に書かれていません</strong>（最初のデプロイの説明に「No payment is required」とある）。<strong>実際に求められるかは、画面で確かめます</strong></li>
+              <li>数字や条件は、<strong>変わることがあります</strong>（確認日 2026-12-03）。公式に書かれているのは、最初のデプロイの説明の「No payment is required」まで。<strong>新規登録直後の画面でカードを求められるかは、確認できていません</strong>（先生の実機は、カード未登録の既存アカウント）。<strong>実際に求められるかは、画面で確かめます</strong></li>
             </ul>
 
             <p><strong>⑥ 公開前の点検</strong>（約8分）</p>
@@ -400,7 +487,7 @@
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-08.jpg" target="_blank" rel="noopener"><img src="images/week12-render-08.jpg" alt="URLを入れた画面。右の「Connect」のボタンがオレンジの枠で囲まれ、矢印が付いている。URLは黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
-              <figcaption><strong>手順 9　Connect</strong><br><strong>Connect</strong> を押す。画面には「PR Previews and Auto-Deploy are available only for repositories configured with Blueprints」とある。この方法は<strong>手動デプロイのみ</strong>（公式）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+              <figcaption><strong>手順 9　Connect</strong><br><strong>Connect</strong> を押す。画面には「PR Previews and Auto-Deploy are available only for repositories configured with Blueprints」とある。この方法は<strong>手動デプロイのみ</strong>（公式）。作成後の Settings には Auto-Deploy「On Commit」と出たが、<strong>実際に自動で動くかは確認できていない</strong>（他人のリポジトリには push できないため）。確実にするため、<strong>更新は手動で Deploy</strong> する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-10.jpg" target="_blank" rel="noopener"><img src="images/week12-render-10.jpg" alt="設定の画面（上半分）。Name、Project、Language、Branch、Regionの欄がある。注釈で、Projectは「なし」、Languageは「Node」、Branchは「main」、Regionは「Singapore」と書かれている。リポジトリ名は黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
@@ -408,7 +495,7 @@
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-11.jpg" target="_blank" rel="noopener"><img src="images/week12-render-11.jpg" alt="設定の画面（下半分）。Root Directoryは注釈で「なし」。Start Commandの欄に注釈で「同じ文字を書く（ランダム）」。Computeの欄では、月0ドルのFreeの行がオレンジの枠で囲まれ、「これを選ぶ」と書かれている。初めは月7ドルの行が選ばれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
-              <figcaption><strong>手順 11　設定（2）：Compute</strong><br><strong>Compute は、$0 / month の Free を選ぶ</strong>（学生の画面では、初めは <strong>$7 / month</strong> が選ばれていた）。Build Command・Start Command の欄には、<strong>Go用の例</strong>（<code>go build …</code>／<code>./app</code>。入力例とみられる）が入っている。<strong>Nodeの作品なら、自分の作品に合わせて書く</strong>（公式の例: <code>npm install</code>／<code>npm start</code>）。学生のメモの意味は確認中（未確認）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+              <figcaption><strong>手順 11　設定（2）：Compute</strong><br><strong>Compute は、$0 / month の Free を選ぶ</strong>（学生の画面では、初めは <strong>$7 / month</strong> が選ばれていた）。Build Command・Start Command の欄は、<strong>リポジトリを調べて自動で入る</strong>（2026-12-03の実機で、Nodeの公式サンプルでは <code>yarn install --frozen-lockfile</code>／<code>yarn start</code> が入った。画面に「It looks like you're using Node, so we've autofilled some fields」と出る）。学生の画面にあった Go用の例（<code>go build …</code>／<code>./app</code>）は、<strong>Goの作品のときの自動入力</strong>とみられる。<strong>自動入力は、あくまで便利な下書き</strong>で、合っている保証はない。<strong>Build Command と Start Command を、別々に</strong>、自分の作品の実際の手順と見比べる。<code>package.json</code>の<code>scripts</code>に<code>build</code>（<code>npm run build</code>が要る作品）や<code>start</code>があるか、READMEや手元で動かしている手順と同じか、を確かめる（公式の例: <code>npm install</code>／<code>npm start</code>）。<strong>画面下の金額が <code>$0 / month</code> になったことも確かめる</strong><br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-12.jpg" target="_blank" rel="noopener"><img src="images/week12-render-12.jpg" alt="設定の最後。Environment Variablesの欄は、注釈で「なし」。左下の「Deploy web service」のボタンがオレンジの枠で囲まれ、「できたら押す」と書かれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
@@ -419,8 +506,36 @@
               <figcaption><strong>手順 13　デプロイ中の画面</strong><br><strong>Deploy</strong> を押すと、この画面になる。Statusが <strong>Building</strong> の間は、ログを見て待つ（注釈: 「終わったら、最後にURLが出る」）。上の帯には「Your free instance will spin down with inactivity, which can delay requests by 50 seconds or more.」とある（無料のインスタンスは、使われないと止まり、再開に<strong>50秒以上</strong>かかることがある）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
             <div class="lesson-tip">
-              <strong>止まる合図:</strong> ①<strong>クレジットカードの登録</strong>や<strong>Upgrade</strong>を求められた ②金額が <strong>$7/月</strong> のまま ③<strong>支払い方法が、すでに登録されている</strong>（Billing の画面で確認。登録済みだと、帯域・ビルド時間の超過分が請求されることがある。未登録だと、請求ではなく止まる。公式） ④公開してよいか迷う。この4つは、<strong>先に進まず、先生を呼びます</strong>。
+              <strong>止まる合図:</strong> ①<strong>クレジットカードの登録</strong>や<strong>Upgrade</strong>を求められた ②金額が <strong>$7/月</strong> のまま ③<strong>支払い方法が、すでに登録されている</strong>（左の <strong>Billing</strong> の画面の <strong>Payment Method</strong> が <strong>「No card on file.」</strong>なら未登録。登録済みだと、<strong>帯域</strong>を使い切ったときは<strong>請求される</strong>。未登録だと、その月の残りは<strong>Freeのサービスが止まる</strong>（公開が落ちる）。<strong>ビルド時間</strong>を使い切ったときは、登録済みだと<strong>請求される</strong>。未登録だと<strong>新しいビルドができなくなる</strong>が、<strong>動いているサービスは、前のビルドのまま動き続ける</strong>（公式 Free のページ）） ④公開してよいか迷う。この4つは、<strong>先に進まず、先生を呼びます</strong>。
             </div>
+            <figure class="vz-fig" aria-labelledby="cap-a12-ok">
+              <p class="vz-fig-title" id="cap-a12-ok">うまくいったときの、3つのしるし</p>
+              <svg class="vz-svg" viewBox="0 0 360 194" role="img" aria-labelledby="a12-ok-t a12-ok-d">
+                <title id="a12-ok-t">うまくいったときの、3つのしるし</title>
+                <desc id="a12-ok-d">1 画面の Status が Live になり、Deploy succeeded と出る。2 画面の上のほうに、onrender.com で終わる公開URLが出る。3 そのURLを開くと、自分の作品のページが開く。先生の実機（公式サンプル）では、約36秒で Live になった。作品の大きさで変わる。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="29">1 Status が「Live」になる</text>
+                <text class="t-sm" x="22" y="50">ログの最後に、成功の文が出る</text>
+                <rect class="box-white" x="8" y="70" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="93">2 URL（onrender.com）が出る</text>
+                <text class="t-sm" x="22" y="114">画面の上のほうに出る。コピーする</text>
+                <rect class="box-orange box-key" x="8" y="134" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="157">3 URLを開いて、作品が見える</text>
+                <text class="t-sm" x="22" y="178">見えたら成功。見えなければ、下の注を読む</text>
+              </svg>
+              <figcaption>先生の実機（公式サンプル）では、Deploy を押してから約36秒で Live になりました（2026-12-03）。作品の大きさで変わります。<br><strong>注</strong>: ページを返さない作品（APIや、WebSocketだけのサーバー）は、<code>onrender.com</code>のURLをそのまま開くと <strong>404</strong> でも、<strong>動いていることがあります</strong>。その場合は、<strong>作品が実際に使うページや接続先</strong>で確かめます（WebSocketは<strong>wss://</strong>で、<a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render</a>）。Live なのに開かない／動かないときは、ログを読みます。</figcaption>
+            </figure>
+            <details class="vz-more">
+              <summary>先生が実機で確認したこと（2026-12-03）</summary>
+              <ul>
+                <li><strong>手順</strong>: New → Web Service → <strong>Public Git Repository</strong> → 公式サンプル（Node・Express）のURLを Connect → Compute を <strong>$0 の Free</strong> に選び直す → Deploy。<strong>約36秒で Live</strong>、公開URLは<strong>正しく開いた</strong>（HTTP 200）</li>
+                <li><strong>カード</strong>: 確認したアカウントは、Billing の Payment Method が<strong>「No card on file.」</strong>のまま、Free のデプロイが通った。<strong>ただし、すでにあるアカウントで確認したため、新規登録直後の画面は確認していない</strong>（公式の最初のデプロイの説明には「No payment is required」とある）</li>
+                <li><strong>Compute</strong>: 初期値は <strong>$7 / month</strong> で、Free（<strong>$0 / month</strong>）に選び直す必要がある。画面の下の金額も、<strong>$7 → $0</strong> に変わる</li>
+                <li><strong>自動入力</strong>: Node の作品は、<strong>言語・Build・Start が自動で入る</strong></li>
+                <li><strong>止まったあとの再開</strong>: 15分以上（約17分）アクセスしなかったあとの<strong>最初のアクセスは、16秒</strong>かかって開いた（公式は「約1分」、画面は「50秒以上」と書く）。<strong>次のアクセスは、1秒未満</strong>。最小のサンプルで1回だけはかった値なので、<strong>作品の大きさで変わる</strong>。「待たされることがある」ことが分かればよい</li>
+                <li><strong>まだ確認できていないこと</strong>: 新規登録直後の画面／Git Provider（GitHub連携）の手順／<strong>WebSocketを使う作品が動くか</strong>（公式の説明だけ）／<strong>Public Git Repository で作ったサービスの Auto-Deploy が、Settings では「On Commit」と出るのに、実際に自動で動くか</strong>（公式は非対応と説明。更新は手動で Deploy する）／学校ネットワークでの表示。<strong>授業中に学生の画面が違っていたら、その画面を優先して、先生に聞く</strong></li>
+              </ul>
+            </details>
             <p><strong>うまくいかなかったとき</strong></p>
             <ul>
               <li><strong>失敗したときは、ログの最後</strong>の文を読む。AIエージェントに聞くときは、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・URLに含まれる秘密・個人情報</strong>が入っていないか<strong>目で確かめ</strong>、あれば消す。迷ったら先生へ（下の「つまずきやすい点」も見る）</li>
@@ -437,6 +552,18 @@
                 <li><strong>失敗したとき</strong>: まず<strong>ログ</strong>を見る（Deploys のページ）。ビルドや起動が失敗しても、<strong>前に成功した版は動き続ける</strong>（公式）。起動の失敗でよくあるのは「Port scan timeout reached」で、<code>0.0.0.0</code>と<code>PORT</code>を確認する</li>
                 <li><strong>ファイルの保存</strong>: 無料のWeb Serviceでは、<strong>ファイルは、再デプロイ・再起動・停止で消えます</strong>。ゲームの記録などをファイルに書く作りは、消えるものとして扱う</li>
                 <li><strong>更新のしかた</strong>: <strong>Public Git Repository</strong>で作ったサービスは、<strong>自動デプロイが使えず、手動で更新</strong>します（公式）。コードを直したら、<strong>手動で Deploy</strong> を押す。<strong>Git Provider</strong>（GitHub連携）で作ると、既定では、pushで自動デプロイ（公式。切ることもできる）</li>
+              </ul>
+            </details>
+            <details class="vz-more">
+              <summary>CLI（コマンド）でもできる：先生・上級者向けの任意の方法（確認日 2026-12-03）</summary>
+              <ul>
+                <li>先生の Mac（Homebrew の <code>render</code> v2.40.0）で、<strong>CLIだけでも、無料のWeb Serviceを作って公開できる</strong>ことを確かめた。<strong>学生には、画面（ダッシュボード）の手順を基本にする</strong>。CLIは、学校のPCやCodespacesで使えるかを確認していないので、<strong>授業の必須にしない</strong></li>
+                <li>手順: <code>brew install render</code> → <code>render login</code>（ブラウザで、画面に出るコードが同じか確かめて <strong>Authorize CLI</strong>。トークンは、先生の画面では<strong>7日で失効</strong>と出た（公式は「定期的に失効」）。Account settings から取り消せる）→ <code>render workspace set &lt;ワークスペースID&gt;</code></li>
+                <li><strong>作る前に</strong>、画面の左の <strong>Billing</strong> で <strong>Payment Method</strong> を確かめる（<strong>「No card on file.」</strong>なら未登録。登録済みだと、<code>--plan free</code> でも、帯域・ビルド時間の超過分が請求されることがある。詳しくは上の「止まる合図」③。公式 Free のページ）。登録済みなら、先生に聞く</li>
+                <li>作る: <code>render services create --name &lt;名前&gt; --type web_service --repo &lt;公開リポジトリのURL&gt; --runtime node --build-command "npm install" --start-command "npm start" --plan free --auto-deploy=false</code>。<strong><code>--plan free</code> を必ず付ける</strong>（付け忘れたときの動きは確認していない。有料にならないよう、必ず付ける）。なお、この <code>npm install</code>／<code>npm start</code> は<strong>書き方の例</strong>で、先生が実機で通したのは、公式サンプルに合わせた <code>yarn install --frozen-lockfile</code>／<code>yarn start</code> の方。自分の作品に合わせる</li>
+                <li>更新: <code>render deploys create &lt;サービスID&gt; --wait</code>（完了まで待つ）。確認: <code>render deploys list &lt;サービスID&gt;</code>、<code>render services</code></li>
+                <li>後始末: <code>render services delete &lt;サービスID&gt;</code> は、<code>--help</code> の説明では<strong>消す前の確認（プレビュー）だけ</strong>（先生のMacで見た説明。公式のCLIのページには、この動きの記載はない）。<strong>本当に消すには <code>--confirm</code> を付ける</strong>（先生は <code>--confirm</code> 付きで、テスト用の2つを消せた）。<strong>消す前に、名前とIDが、自分で作ったテスト用のものか</strong>を <code>render services</code> で必ず確かめる。<strong>消したあとは、公開URLが開かなくなる（404）</strong>ことを確かめる。使い終わった CLI のトークンは、<strong>Account settings で取り消す</strong></li>
+                <li>コマンドの書き方は、<a href="https://render.com/docs/cli" target="_blank" rel="noopener">Render CLI（Render Docs）</a>と、<code>render services create --help</code> を見る</li>
               </ul>
             </details>
             <p><strong>最終調整チーム</strong>（約30分）</p>
@@ -520,6 +647,7 @@
         <li><a href="https://render.com/docs/web-services" target="_blank" rel="noopener">Web Services（Render Docs）</a> — Build Command・Start Command・Public Git Repository・ポート</li>
         <li><a href="https://render.com/docs/deploys" target="_blank" rel="noopener">Deploying on Render（Render Docs）</a> — 自動デプロイと手動デプロイ</li>
         <li><a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render（Render Docs）</a></li>
+        <li><a href="https://render.com/docs/cli" target="_blank" rel="noopener">Render CLI（Render Docs）</a> — コマンドでの操作（任意）</li>
         <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">About GitHub Pages（GitHub Docs）</a> — 静的なサイトのホスティング</li>
         <li><a href="week11.html">第11回 先輩に聞く：卒業進級制作の最終審査に向けて（本サイト）</a></li>
         <li><a href="week10.html">第10回 進級制作に小さな改善を加える①（本サイト）</a> — 小さく頼み、人が確かめる</li>
