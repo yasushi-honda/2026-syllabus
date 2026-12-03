@@ -656,33 +656,34 @@
             </details>
             <figure class="vz-fig" aria-labelledby="cap-a12-trouble">
               <p class="vz-fig-title" id="cap-a12-trouble">うまくいかないとき：症状 → 次の一手</p>
-              <svg class="vz-svg" viewBox="0 0 360 242" role="img" aria-labelledby="a12-trouble-t a12-trouble-d">
+              <svg class="vz-svg" viewBox="0 0 360 250" role="img" aria-labelledby="a12-trouble-t a12-trouble-d">
                 <title id="a12-trouble-t">うまくいかないとき：症状 → 次の一手</title>
-                <desc id="a12-trouble-d">症状と次の一手。開くのが遅いときは、無料のインスタンスの停止からの再開なので待つ（約1分。50秒以上かかることもある）。URLが404のときは、ページのない作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
-                <rect class="box-white" x="8" y="6" width="150" height="50" rx="10"/>
-                <text class="t-b" x="18" y="36">開くのが遅い</text>
-                <line class="line" x1="158" y1="31" x2="168" y2="31" marker-end="url(#mk-s)"/>
-                <rect class="box-white" x="170" y="6" width="182" height="50" rx="10"/>
-                <text class="t-sm" x="180" y="27">無料の停止からの再開。</text>
-                <text class="t-sm" x="180" y="45">待つ（約1分。50秒以上も）</text>
-                <rect class="box-white" x="8" y="64" width="150" height="50" rx="10"/>
-                <text class="t-b" x="18" y="94">URLが 404</text>
-                <line class="line" x1="158" y1="89" x2="168" y2="89" marker-end="url(#mk-s)"/>
-                <rect class="box-white" x="170" y="64" width="182" height="50" rx="10"/>
-                <text class="t-sm" x="180" y="85">ページのない作品かも。</text>
-                <text class="t-sm" x="180" y="103">実際の接続先で確かめる</text>
-                <rect class="box-white" x="8" y="122" width="150" height="50" rx="10"/>
-                <text class="t-b" x="18" y="152">Deploy が失敗</text>
-                <line class="line" x1="158" y1="147" x2="168" y2="147" marker-end="url(#mk-s)"/>
-                <rect class="box-white" x="170" y="122" width="182" height="50" rx="10"/>
-                <text class="t-sm" x="180" y="143">ログの最後の文を読む。</text>
-                <text class="t-sm" x="180" y="161">前の版は動き続ける</text>
-                <rect class="box-orange box-key" x="8" y="180" width="150" height="50" rx="10"/>
-                <text class="t-b" x="18" y="210">Port scan timeout</text>
-                <line class="line" x1="158" y1="205" x2="168" y2="205" marker-end="url(#mk-s)"/>
-                <rect class="box-white" x="170" y="180" width="182" height="50" rx="10"/>
-                <text class="t-sm" x="180" y="201">0.0.0.0 と PORT を</text>
-                <text class="t-sm" x="180" y="219">確認する</text>
+                <desc id="a12-trouble-d">症状と次の一手。最初のアクセスだけ遅いときは、しばらく使わなかったあとの、無料のインスタンスの再開かもしれないので、待つ（約1分。50秒以上かかることもある）。ずっと遅いままなら、ログと状態を見る。URLが404のときは、ページのない作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
+                <rect class="box-white" x="8" y="6" width="150" height="64" rx="10"/>
+                <text class="t-b" x="18" y="43">最初だけ遅い</text>
+                <line class="line" x1="158" y1="38" x2="168" y2="38" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="6" width="182" height="64" rx="10"/>
+                <text class="t-sm" x="180" y="25">しばらく使わなかった後の</text>
+                <text class="t-sm" x="180" y="42">再開なら、待つ（約1分）</text>
+                <text class="t-sm" x="180" y="59">ずっと遅いなら、ログへ</text>
+                <rect class="box-white" x="8" y="78" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="108">URLが 404</text>
+                <line class="line" x1="158" y1="103" x2="168" y2="103" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="78" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="98">ページのない作品かも。</text>
+                <text class="t-sm" x="180" y="115">実際の接続先で確かめる</text>
+                <rect class="box-white" x="8" y="136" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="166">Deploy が失敗</text>
+                <line class="line" x1="158" y1="161" x2="168" y2="161" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="136" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="156">ログの最後の文を読む。</text>
+                <text class="t-sm" x="180" y="173">前の版は動き続ける</text>
+                <rect class="box-orange box-key" x="8" y="194" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="224">Port scan timeout</text>
+                <line class="line" x1="158" y1="219" x2="168" y2="219" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="194" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="214">0.0.0.0 と PORT を</text>
+                <text class="t-sm" x="180" y="231">確認する</text>
               </svg>
               <figcaption>出典: Render Docs（Free、Troubleshooting deploys。確認日 2026-12-03）。迷ったら、ログの画面を先生に見せます。</figcaption>
             </figure>
@@ -785,7 +786,7 @@
             </figure>
             <ul>
               <li><strong>先生のひとこと</strong>（約2分）: 今日のリハーサルの全体の感想と、次回のリハーサルの予定</li>
-              <li><strong>一言メモ</strong>（約4分）: <strong>リハーサルで直す点（または聞いて気づいたこと）</strong>、<strong>Renderの結果</strong>（動いた・動かなかったと理由。試さなかったら、最終調整で進んだこと）、<strong>最終審査までにやること</strong>を、一言ずつ</li>
+              <li><strong>一言メモ</strong>（約4分）: <strong>リハーサルで直す点（または聞いて気づいたこと）</strong>、<strong>Renderの結果</strong>（動いた・動かなかったと理由。試さなかったら、<strong>個人制作</strong>で進んだこと）、<strong>最終審査までにやること</strong>（卒業進級制作のリハーサルを受けた・聞いた人だけ）を、一言ずつ</li>
               <li><strong>コミット・プッシュ</strong>（約2分）: 進んだ分を<strong>コミットして、プッシュ</strong>する。やり方が分からない人は、先生へ</li>
               <li>次回（第13回、約1分）：<strong>発表準備</strong>——発表用の資料・メモ作りに着手（<a href="../ai-programming-2.html">授業計画一覧</a>）。<strong>最終審査のリハーサルは、次回以降も続く予定です</strong>（受けるチームは日程で変わります。内容は先生が知らせます）</li>
               <li>メモが残っているか、最後に確かめて退出（約1分）</li>
