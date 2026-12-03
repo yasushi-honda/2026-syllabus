@@ -12,6 +12,7 @@
   <!-- 第12回（2026-11-26作成。1・2限の学生が、Renderの使い方を画面つきでチャットで提案してくれたのを受けて、先生の指示で次の木曜12限に取り入れた）。親ページの第12回「仕上げ①」の最終調整は残し、Renderで公開してみる部分は任意。学生の画像は、アカウント名・リポジトリ名を黒塗りしてある（先生が本人に使うことを伝える）。ページ・コメント・コミットに、学生の名前や学籍番号、リポジトリ名を書かない。 -->
   <!-- 公式情報確認: 2026-11-26（render.com/docs を生取得）。/docs/free: 「Render grants 750 Free instance hours to each workspace per calendar month」「Render spins down a Free web service that goes 15 minutes without receiving any inbound traffic.」「This process takes about one minute.」ファイルは再デプロイ・再起動・スピンダウンで失われる、永続ディスク・Shellは使えない、「Render might restart a Free web service at any time.」「Do not use them for production applications.」WebSocketは「HTTP requests and WebSocket messages from existing connections」が止まる条件に数えられ、「new WebSocket connection」で再開する（使えない機能の一覧には入っていない）。/pricing: Hobby「$0/month + compute」、Free $0・512MB、次は $7/月（0.5 CPU）。無料インスタンス作成にカード登録が必要かは書かれていない（未確認）。/docs/web-services: 「Use this method only to deploy a public repository you don't belong to.」「Render does not support auto-deploys or pull request previews for services that use it.」Build例 npm install、Start例 npm start、ポートは PORT（既定10000）、0.0.0.0 にバインド、公開URLは onrender.com のサブドメイン。/docs/deploys: 「Services that use a prebuilt Docker image or a public Git repository URL must be deployed manually.」/docs/github: 「Render automatically redeploys your service with every push to its linked branch」。GitHub Docs（about-github-pages）: 「GitHub Pages is a static site hosting service」（2026-11-26確認）。画面（学生のスクリーンショット。デプロイ中の画面には「Your free instance will spin down with inactivity, which can delay requests by 50 seconds or more.」とも出る）には「PR Previews and Auto-Deploy are available only for repositories configured with Blueprints」とあるが、公式docsに同じ文言は見つからなかった（未確認）。追加確認（2026-11-26）: サインイン画面 dashboard.render.com/register の実画面に、メール・GitHub・Google・GitLab・Bitbucket・「More options」が並び、カード入力欄はない。/docs/your-first-deploy:「This tutorial uses free Render resources. No payment is required.」。render.com/terms（Last Modified: July 10, 2026、Playwrightで本文取得）:「Any use or access to the Service by anyone under 16 is strictly prohibited」、サーバー上のデータは「may be deleted, altered, moved or transferred at any time」。render.com/privacy（同日）にも16歳未満の記載。顧客のコードを学習に使うかの記載は、規約・プライバシーポリシーの本文に見つからなかった。/docs/github: Account Settings > Account Security > Git Deployment Credentials > Add credential > GitHub、Repository access（GitHub App）。/docs/web-services:「You can deploy any public or private repo that your account has access to.」。/docs/regions: Oregon・Ohio・Virginia・Frankfurt・Singapore、「Render doesn't currently support changing the region for an existing service or database.」。/docs/node-version: 既定は 24.22.1（2026-10-21以降に作ったサービス）、「Always include an upper bound in your version range.」。/docs/deploys: Auto-Deployの既定は On Commit、「Your service continues running its most recent successful deploy (if any)」。/docs/troubleshooting-deploys: ログはDeploysページ、「Port scan timeout reached」。未確認: 学校ネットワークでの表示、Build/Start Commandの学生メモ（「同じ文字を書く（ランダム）」）の意味、実機でのデプロイ、実際の画面でカード登録を求められるか。 -->
   <!-- 2026-12-03実機確認（先生の指示「無料で学生に確実に対応できるか、Playwrightでも、CLIでも試してほしい」）: 先生の既存Renderアカウント（支払い方法は「No card on file.」。新規登録直後の画面ではない）で、Playwrightにより New → Web Service → Public Git Repository → 公式サンプル render-examples/express-hello-world を Connect → Compute を $0 の Free に選び直す → Deploy web service。35.6秒で Live、公開URLは HTTP 200 で「Hello from Render!」。Node は自動判定され Build（yarn install --frozen-lockfile）・Start（yarn start）が自動入力された。Compute の初期値は $7/month、画面下の金額も $7→$0 に変わった。CLI（Homebrew版 render v2.40.0、macOS）で render login（ブラウザで承認、トークン7日）→ render workspace set → render services create --type web_service --repo … --runtime node --plan free --auto-deploy=false → render deploys create --wait → HTTP 200。約17分（07:46〜08:02）アクセスしないでおいたあとの最初のリクエストは16.3秒で HTTP 200、2回目は0.17秒（公式は約1分、画面は50秒以上）。テスト用サービス2つ（zz-claude-*）は確認後に削除した。未確認: 新規登録直後の画面とカード要否（既存アカウントのため）、Git Provider方式（先生のアカウントは既にGitHub連携済みで、同じ手順を再現できない）、WebSocketを使う作品の動作、学校ネットワークでの表示、Codespaces上でのCLI。 -->
+  <!-- 2026-12-03追記（先生の作品で「Deploy succeededだが Cannot GET /」）: 公開リポジトリのコード（server.js の express.static("public")、package.json、README）と、同じリポジトリの zip（public/ の中に index.html・game.js・style.css）を gh api で読み、GitHub 側には public フォルダが無いことを確認して原因を特定（実行しての再現はしていない）。動く作りの確認に「GitHub の中身が手元と同じ構成か」を追加（6つに）、うまくいかないときの図に Cannot GET / を追加、折りたたみ「Cannot GET / と出たとき」を追加。ページには、リポジトリ名や所有者を書かない。 -->
   <!-- 2026-12-03追記（先生の指示「必要な内容があるか」）: 学生が自分の作品を公開するための前提と後始末を追加。実機（Playwright、先生の既存アカウント、テスト用サービス zz-claude-render-check-b-1203 は確認後に削除）で確認: サービスの画面の上に Node・Free のタグと公開URL、右上の Manual Deploy（Deploy latest commit／Deploy a specific commit／Clear build cache & deploy／Restart service）、Settings いちばん下の「Delete or suspend」（Delete Web Service／Suspend Web Service）、削除は画面の「sudo delete web service ＋名前」を入力して確定、削除後は公開URLが404。未確認: Suspend の動き、Go など Node 以外の手順、非公開リポジトリ（Git Provider）、チームでのアカウント共有。 -->
   <!-- 2026-12-02改訂（先生の指示）: 1限を卒業進級制作の最終審査の発表リハーサルに、2限をRenderの回にした。リハーサルは、翌日または翌火曜に最終審査があるチームだけが受け、今回を含め3回目まで毎週（受けるチームは変わる）。発表後に、可能であれば3年生（システム専攻）が一言アドバイス（来られないときは先生と聞き手）。最終審査の形式・1チームの時間・受けるチームは、先生が当日決める（ページには書かない）。Renderの公式情報は2026-12-02に再確認（render.com/docs の free・web-services・deploys・regions・node-version・websocket・your-first-deploy・troubleshooting-deploys、pricing、terms〔Last Modified: July 10, 2026〕を生取得。上の2026-11-26の記述と同じ文言を確認、変更なし）。 -->
 </head>
@@ -319,7 +320,7 @@
                 <title id="a12-route-t">2限の道のり：6つのステップ</title>
                 <desc id="a12-route-d">2限の道のり。1 動く作りの確認。直したら、push してから次へ。2限前半。2 サインインから Web Service まで、手順1から5、2限前半。3 ソースを選んで Connect、手順6から9、2限後半。4 設定で Compute を Free にする、手順10から12。5 Deploy して URL を開く、手順12から13。6 結果をメモして push、まとめ。</desc>
                 <rect class="box-white" x="8" y="6" width="344" height="42" rx="10"/>
-                <text class="t-b" x="22" y="24">1 動く作りの確認（5つ）</text>
+                <text class="t-b" x="22" y="24">1 動く作りの確認（6つ）</text>
                 <text class="t-sm" x="22" y="41">動く作りか。直したら push してから</text>
                 <text class="t-sm" x="342" y="24" text-anchor="end">2限前半</text>
                 <line class="line" x1="180" y1="49" x2="180" y2="55" marker-end="url(#mk-s)"/>
@@ -445,10 +446,10 @@
               <li><strong>Renderを試す人</strong>: 作品がサーバーを必要とし、公開して試したい。下の<strong>「動く作りの確認」を、先に</strong>やる。<strong>1つでも「いいえ」なら、先に進まず、先生へ</strong></li>
             </ul>
             <figure class="vz-fig" aria-labelledby="cap-a12-ready">
-              <p class="vz-fig-title" id="cap-a12-ready">Renderを試す人：動く作りの確認（5つ）</p>
-              <svg class="vz-svg" viewBox="0 0 360 310" role="img" aria-labelledby="a12-ready-t a12-ready-d">
-                <title id="a12-ready-t">Renderを試す人：動く作りの確認（5つ）</title>
-                <desc id="a12-ready-d">1 サーバーが要る作品か。画面だけの作品は、GitHub Pagesで足りる。サーバーが要るなら、使っている言語と、起動のコマンドを、作った道具（AI Studio Build や agy）に聞いて確かめる。2 リポジトリは公開か。公開リポジトリだけが、この授業の方法で使える。非公開なら先生へ。3 起動のコマンド（start）が決まっていて、手元で動くか。Node なら package.json の scripts の start。4 サーバーは、環境変数 PORT の番号で、0.0.0.0 に待ち受けているか。5 秘密の情報と、.env や node_modules を、GitHub に上げていないか。</desc>
+              <p class="vz-fig-title" id="cap-a12-ready">Renderを試す人：動く作りの確認（6つ）</p>
+              <svg class="vz-svg" viewBox="0 0 360 358" role="img" aria-labelledby="a12-ready-t a12-ready-d">
+                <title id="a12-ready-t">Renderを試す人：動く作りの確認（6つ）</title>
+                <desc id="a12-ready-d">1 サーバーが要る作品か。画面だけの作品は、GitHub Pagesで足りる。サーバーが要るなら、使っている言語と、起動のコマンドを、作った道具（AI Studio Build や agy）に聞いて確かめる。2 リポジトリは公開か。公開リポジトリだけが、この授業の方法で使える。非公開なら先生へ。3 起動のコマンド（start）が決まっていて、手元で動くか。Node なら package.json の scripts の start。4 サーバーは、環境変数 PORT の番号で、0.0.0.0 に待ち受けているか。5 GitHub の中身が、手元と同じ構成か。サーバーが public などのフォルダから画面のファイルを配る作りなら、そのフォルダが GitHub に実在し、index.html などが入っているか。6 秘密の情報と、.env や node_modules を、GitHub に上げていないか。</desc>
                 <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
                 <text class="t-b" x="22" y="28">1 サーバーが要る作品か</text>
                 <text class="t-sm" x="22" y="47">画面だけなら、GitHub Pagesで足りる</text>
@@ -461,11 +462,14 @@
                 <rect class="box-white" x="8" y="180" width="344" height="50" rx="10"/>
                 <text class="t-b" x="22" y="202">4 PORT と 0.0.0.0 で待ち受けるか</text>
                 <text class="t-sm" x="22" y="221">番号を決め打ちしない（既定は10000）</text>
-                <rect class="box-white" x="8" y="238" width="344" height="60" rx="10"/>
-                <text class="t-b" x="22" y="260">5 秘密・.env・node_modules を上げていないか</text>
-                <text class="t-sm" x="22" y="280">秘密は Render の環境変数へ。.gitignore を確かめる</text>
+                <rect class="box-white" x="8" y="238" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="260">5 GitHub の中身が、手元と同じ構成か</text>
+                <text class="t-sm" x="22" y="279">public などのフォルダが崩れていないか</text>
+                <rect class="box-white" x="8" y="296" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="318">6 秘密・.env・node_modules を上げていないか</text>
+                <text class="t-sm" x="22" y="337">秘密は Render の環境変数へ。.gitignore を確かめる</text>
               </svg>
-              <figcaption><strong>確認の5つは、この授業用の整理</strong>です（公式の分類ではありません）。3〜4は、下の「つまずきやすい点」の公式の説明がもとです。</figcaption>
+              <figcaption><strong>確認の6つは、この授業用の整理</strong>です（公式の分類ではありません）。3〜4は、下の「つまずきやすい点」の公式の説明がもとです。5は、実際に起きた例（下の「Cannot GET / と出たとき」）から足しました。</figcaption>
             </figure>
             <figure class="vz-fig" aria-labelledby="cap-a12-fork">
               <p class="vz-fig-title" id="cap-a12-fork">Renderを使うか：2つの分かれ道</p>
@@ -641,7 +645,7 @@
                 <text class="t-b" x="22" y="157">3 URLを開いて、作品が見える</text>
                 <text class="t-sm" x="22" y="178">見えたら成功。見えなければ、下の注を読む</text>
               </svg>
-              <figcaption>先生の実機（公式サンプル）では、Deploy を押してから約36秒で Live になりました（2026-12-03）。作品の大きさで変わります。<br>サービスの画面の上には、言語（<strong>Node</strong>）、プラン（<strong>Free</strong>）、<strong>公開URL</strong>（コピーのマーク付き）が出る（先生の実機）。<br><strong>注</strong>: ページを返さない作品（APIや、WebSocketだけのサーバー）は、<code>onrender.com</code>のURLをそのまま開くと <strong>404</strong> でも、<strong>動いていることがあります</strong>。その場合は、<strong>作品が実際に使うページや接続先</strong>で確かめます（WebSocketは<strong>wss://</strong>で、<a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render</a>）。Live なのに開かない／動かないときは、ログを読みます。</figcaption>
+              <figcaption>先生の実機（公式サンプル）では、Deploy を押してから約36秒で Live になりました（2026-12-03）。作品の大きさで変わります。<br>サービスの画面の上には、言語（<strong>Node</strong>）、プラン（<strong>Free</strong>）、<strong>公開URL</strong>（コピーのマーク付き）が出る（先生の実機）。<br><strong>注</strong>: ページを返さない作品（APIや、WebSocketだけのサーバー）は、<code>onrender.com</code>のURLをそのまま開くと <strong>404</strong> でも、<strong>動いていることがあります</strong>。<strong>画面があるはずの作品</strong>で「<code>Cannot GET /</code>」と出たら、<strong>画面のファイルの場所と、配る設定</strong>を疑います（下の折りたたみ）。その場合は、<strong>作品が実際に使うページや接続先</strong>で確かめます（WebSocketは<strong>wss://</strong>で、<a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render</a>）。Live なのに開かない／動かないときは、ログを読みます。</figcaption>
             </figure>
             <details class="vz-more">
               <summary>先生が実機で確認したこと（2026-12-03）</summary>
@@ -656,9 +660,9 @@
             </details>
             <figure class="vz-fig" aria-labelledby="cap-a12-trouble">
               <p class="vz-fig-title" id="cap-a12-trouble">うまくいかないとき：症状 → 次の一手</p>
-              <svg class="vz-svg" viewBox="0 0 360 250" role="img" aria-labelledby="a12-trouble-t a12-trouble-d">
+              <svg class="vz-svg" viewBox="0 0 360 324" role="img" aria-labelledby="a12-trouble-t a12-trouble-d">
                 <title id="a12-trouble-t">うまくいかないとき：症状 → 次の一手</title>
-                <desc id="a12-trouble-d">症状と次の一手。最初のアクセスだけ遅いときは、しばらく使わなかったあとの、無料のインスタンスの再開かもしれないので、待つ（約1分。50秒以上かかることもある）。ずっと遅いままなら、ログと状態を見る。URLが404のときは、ページのない作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
+                <desc id="a12-trouble-d">症状と次の一手。最初のアクセスだけ遅いときは、しばらく使わなかったあとの、無料のインスタンスの再開かもしれないので、待つ（約1分。50秒以上かかることもある）。ずっと遅いままなら、ログと状態を見る。Cannot GET / と出たときは、サーバーは動いているが、/ で返す画面のファイルがない。下の例を読む。URLが404のときは、画面を持たないAPIだけの作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
                 <rect class="box-white" x="8" y="6" width="150" height="64" rx="10"/>
                 <text class="t-b" x="18" y="43">最初だけ遅い</text>
                 <line class="line" x1="158" y1="38" x2="168" y2="38" marker-end="url(#mk-s)"/>
@@ -666,31 +670,51 @@
                 <text class="t-sm" x="180" y="25">しばらく使わなかった後の</text>
                 <text class="t-sm" x="180" y="42">再開なら、待つ（約1分）</text>
                 <text class="t-sm" x="180" y="59">ずっと遅いなら、ログへ</text>
-                <rect class="box-white" x="8" y="78" width="150" height="50" rx="10"/>
-                <text class="t-b" x="18" y="108">URLが 404</text>
-                <line class="line" x1="158" y1="103" x2="168" y2="103" marker-end="url(#mk-s)"/>
-                <rect class="box-white" x="170" y="78" width="182" height="50" rx="10"/>
-                <text class="t-sm" x="180" y="98">ページのない作品かも。</text>
-                <text class="t-sm" x="180" y="115">実際の接続先で確かめる</text>
-                <rect class="box-white" x="8" y="136" width="150" height="50" rx="10"/>
-                <text class="t-b" x="18" y="166">Deploy が失敗</text>
-                <line class="line" x1="158" y1="161" x2="168" y2="161" marker-end="url(#mk-s)"/>
-                <rect class="box-white" x="170" y="136" width="182" height="50" rx="10"/>
-                <text class="t-sm" x="180" y="156">ログの最後の文を読む。</text>
-                <text class="t-sm" x="180" y="173">前の版は動き続ける</text>
-                <rect class="box-orange box-key" x="8" y="194" width="150" height="50" rx="10"/>
-                <text class="t-b" x="18" y="224">Port scan timeout</text>
-                <line class="line" x1="158" y1="219" x2="168" y2="219" marker-end="url(#mk-s)"/>
-                <rect class="box-white" x="170" y="194" width="182" height="50" rx="10"/>
-                <text class="t-sm" x="180" y="214">0.0.0.0 と PORT を</text>
-                <text class="t-sm" x="180" y="231">確認する</text>
+                <rect class="box-orange box-key" x="8" y="78" width="150" height="64" rx="10"/>
+                <text class="t-b" x="18" y="115">Cannot GET /</text>
+                <line class="line" x1="158" y1="110" x2="168" y2="110" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="78" width="182" height="64" rx="10"/>
+                <text class="t-sm" x="180" y="97">サーバーは動いている。</text>
+                <text class="t-sm" x="180" y="114">/ で返す画面のファイルが</text>
+                <text class="t-sm" x="180" y="131">ない。下の例を読む</text>
+                <rect class="box-white" x="8" y="150" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="180">URLが 404</text>
+                <line class="line" x1="158" y1="175" x2="168" y2="175" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="150" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="170">API だけの作品かも。</text>
+                <text class="t-sm" x="180" y="187">実際の接続先で確かめる</text>
+                <rect class="box-white" x="8" y="208" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="238">Deploy が失敗</text>
+                <line class="line" x1="158" y1="233" x2="168" y2="233" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="208" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="228">ログの最後の文を読む。</text>
+                <text class="t-sm" x="180" y="245">前の版は動き続ける</text>
+                <rect class="box-white" x="8" y="266" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="296">Port scan timeout</text>
+                <line class="line" x1="158" y1="291" x2="168" y2="291" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="266" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="286">0.0.0.0 と PORT を</text>
+                <text class="t-sm" x="180" y="303">確認する</text>
               </svg>
-              <figcaption>出典: Render Docs（Free、Troubleshooting deploys。確認日 2026-12-03）。迷ったら、ログの画面を先生に見せます。</figcaption>
+              <figcaption>出典: Render Docs（Free、Troubleshooting deploys。確認日 2026-12-03）。「Cannot GET /」は、先生が実際の作品のコードを読んで特定した例です。迷ったら、ログの画面を先生に見せます。</figcaption>
             </figure>
             <p><strong>うまくいかなかったとき</strong></p>
             <ul>
               <li><strong>失敗したときは、ログの最後</strong>の文を読む。AIエージェントに聞くときは、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・URLに含まれる秘密・個人情報</strong>が入っていないか<strong>目で確かめ</strong>、あれば消す。迷ったら先生へ（下の「つまずきやすい点」も見る）</li>
             </ul>
+            <details class="vz-more">
+              <summary>「Cannot GET /」と出たとき（Express の作品。実例）</summary>
+              <ul>
+                <li><strong>意味</strong>: Node の Express（フレームワーク）が「<code>/</code> に返すものがない」と答えている。<strong>サーバーは動いている</strong>ので、Deploy succeeded になり、<code>PORT</code> や <code>0.0.0.0</code> の問題ではない</li>
+                <li><strong>よくある原因</strong>: ①画面のファイル（<code>index.html</code> など）を配る設定がない ②<strong>配る設定の場所と、ファイルの実際の場所が違う</strong></li>
+                <li><strong>実例</strong>（先生が、実際の作品のコードと、同じリポジトリの zip の中身を読んで特定。実行しての再現はしていない）: <code>server.js</code> に <code>express.static("public")</code> と書いてあり、元の構成は <code>public/index.html</code>・<code>public/game.js</code>・<code>public/style.css</code>。ところが GitHub には <code>public</code> フォルダがなく、3つのファイルが<strong>一番上の階層</strong>にあった。<strong>ファイルを1つずつ画面から上げたときに、フォルダの階層が失われた</strong>とみられる。<code>public</code> が無いので、<code>/</code> で返すファイルが無く、<code>Cannot GET /</code> になった</li>
+                <li><strong>見分け方</strong>: GitHub のリポジトリで、①<code>server.js</code> の <code>express.static(…)</code> の中のフォルダ名 ②そのフォルダが<strong>実在するか</strong> ③中に <code>index.html</code> があるか、を見る</li>
+                <li><strong>直し方</strong>（GitHub の画面。公式の手順は <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a>）: ファイルを開いて鉛筆（Edit）→ ファイル名の欄に、<strong>フォルダ名と <code>/</code></strong> を足して（<code>public/index.html</code>）移す → <strong>Commit changes</strong>。残りのファイルも同じようにする → Render で <strong>Manual Deploy → Deploy latest commit</strong></li>
+                <li><strong>勧めない直し方</strong>: <code>server.js</code> を、一番上の階層をそのまま配る形（<code>express.static(__dirname)</code> など）に変える。<code>server.js</code> や <code>package.json</code> まで、<strong>外から読める</strong>ようになる</li>
+                <li><strong>予防</strong>: GitHub の画面で1つずつ上げると、フォルダが崩れやすい。<strong>Codespaces から commit と push で上げる</strong>と、構成は変わらない。上げたあと、<strong>GitHub 上のフォルダ構成が手元と同じか</strong>、目で確かめる（上の確認の5）</li>
+                <li>画面を持たない作品（API や WebSocket だけ）なら、<code>/</code> が <code>Cannot GET /</code> でも正常。<strong>作品が実際に使う接続先</strong>（たとえば <code>/health</code> のような道）で確かめる</li>
+              </ul>
+            </details>
             <p><strong>公開できたら（時間があれば）</strong></p>
             <ul>
               <li>スマホや、隣の人のPCで、公開URLを開いてもらう（<strong>URLは、そのとき見せる人以外へ広げない</strong>）。<strong>マルチプレイなど WebSocket を使う作品は、2台で、1つの操作を実際に行って</strong>確かめる。接続先が <code>localhost</code> のままだと動かない。公開では <strong>wss://</strong> を使うよう、公式が書いている（公式: 「Always use the wss protocol for WebSocket connections over the public internet.」）</li>
@@ -835,6 +859,7 @@
         <li><a href="https://render.com/docs/deploys" target="_blank" rel="noopener">Deploying on Render（Render Docs）</a> — 自動デプロイと手動デプロイ</li>
         <li><a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render（Render Docs）</a></li>
         <li><a href="https://render.com/docs/cli" target="_blank" rel="noopener">Render CLI（Render Docs）</a> — コマンドでの操作（任意）</li>
+        <li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a> — ファイルをフォルダの中へ移す（Cannot GET / の直し方）</li>
         <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">About GitHub Pages（GitHub Docs）</a> — 静的なサイトのホスティング</li>
         <li><a href="week11.html">第11回 先輩に聞く：卒業進級制作の最終審査に向けて（本サイト）</a></li>
         <li><a href="week10.html">第10回 進級制作に小さな改善を加える①（本サイト）</a> — 小さく頼み、人が確かめる</li>
