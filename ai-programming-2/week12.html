@@ -313,6 +313,43 @@
           <h3>Renderを知り、公開前に確かめる（任意）／最終調整</h3>
           <div class="timeline-body">
             <p class="lesson-note">2限は<strong>Renderを試すのは任意</strong>です。試さないチームは、リハーサルで出た<strong>直す点</strong>（受けなかったチームは、第11回のアドバイスや、聞き手で気づいたこと）を反映する最終調整を続けます。時間が足りなければ、<strong>手順は途中まででよい</strong>です。</p>
+            <figure class="vz-fig" aria-labelledby="cap-a12-route">
+              <p class="vz-fig-title" id="cap-a12-route">2限の道のり：6つのステップ</p>
+              <svg class="vz-svg" viewBox="0 0 360 310" role="img" aria-labelledby="a12-route-t a12-route-d">
+                <title id="a12-route-t">2限の道のり：6つのステップ</title>
+                <desc id="a12-route-d">2限の道のり。1 動く作りの確認、2限前半。2 サインインから Web Service まで、手順1から5、2限前半。3 ソースを選んで Connect、手順6から9、2限後半。4 設定で Compute を Free にする、手順10から12。5 Deploy して URL を開く、手順12から13。6 結果をメモして push、まとめ。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="24">1 動く作りの確認（5つ）</text>
+                <text class="t-sm" x="22" y="41">動く作りか・公開か・秘密は</text>
+                <text class="t-sm" x="342" y="24" text-anchor="end">2限前半</text>
+                <line class="line" x1="180" y1="49" x2="180" y2="55" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="56" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="74">2 サインイン → Web Service</text>
+                <text class="t-sm" x="22" y="91">手順 1〜5</text>
+                <text class="t-sm" x="342" y="74" text-anchor="end">2限前半</text>
+                <line class="line" x1="180" y1="99" x2="180" y2="105" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="106" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="124">3 ソースを選んで Connect</text>
+                <text class="t-sm" x="22" y="141">手順 6〜9</text>
+                <text class="t-sm" x="342" y="124" text-anchor="end">2限後半</text>
+                <line class="line" x1="180" y1="149" x2="180" y2="155" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="156" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="174">4 設定：Compute は Free</text>
+                <text class="t-sm" x="22" y="191">手順 10〜12。下の金額が $0</text>
+                <text class="t-sm" x="342" y="174" text-anchor="end">2限後半</text>
+                <line class="line" x1="180" y1="199" x2="180" y2="205" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="206" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="224">5 Deploy → URLを開く</text>
+                <text class="t-sm" x="22" y="241">手順 12〜13。Live を待つ</text>
+                <text class="t-sm" x="342" y="224" text-anchor="end">2限後半</text>
+                <line class="line" x1="180" y1="249" x2="180" y2="255" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="256" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="274">6 結果をメモして、push</text>
+                <text class="t-sm" x="22" y="291">動いた・動かなかった</text>
+                <text class="t-sm" x="342" y="274" text-anchor="end">まとめ</text>
+              </svg>
+              <figcaption>いま、どこにいるかが分かるように、手順の番号（画像の番号）と対応させています。時間が足りなければ、途中までで構いません。</figcaption>
+            </figure>
 
             <p><strong>④ Renderとは、なぜ必要か</strong>（約8分）</p>
             <figure class="vz-fig" aria-labelledby="cap-a12-vs">
@@ -430,6 +467,37 @@
               </svg>
               <figcaption><strong>確認の5つは、この授業用の整理</strong>です（公式の分類ではありません）。3〜4は、下の「つまずきやすい点」の公式の説明がもとです。</figcaption>
             </figure>
+            <figure class="vz-fig" aria-labelledby="cap-a12-fork">
+              <p class="vz-fig-title" id="cap-a12-fork">Renderを使うか：2つの分かれ道</p>
+              <svg class="vz-svg" viewBox="0 0 360 262" role="img" aria-labelledby="a12-fork-t a12-fork-d">
+                <title id="a12-fork-t">Renderを使うか：2つの分かれ道</title>
+                <desc id="a12-fork-d">1 サーバーが要る作品か。いいえなら、GitHub Pagesで足りる。はいなら次へ。2 Renderが標準で対応している言語か。Node.js、Bun、Python、Ruby、Go、Rust、Elixir。はいなら、この資料の画面の手順で進める。いいえ、たとえばJavaやPHPや.NETなら、Dockerが必要なので、先生に相談する。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="28">1 サーバーが要る作品か</text>
+                <text class="t-sm" x="22" y="45">ボタンを押すと動く、だけでなく、サーバーが必要か</text>
+                <line class="line" x1="94" y1="56" x2="94" y2="64" marker-end="url(#mk-s)"/>
+                <line class="line" x1="266" y1="56" x2="266" y2="64" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="66" width="168" height="52" rx="10"/>
+                <text class="t-b" x="20" y="88">いいえ</text>
+                <text class="t-sm" x="20" y="108">GitHub Pagesで足りる</text>
+                <rect class="box-white" x="184" y="66" width="168" height="52" rx="10"/>
+                <text class="t-b" x="196" y="88">はい</text>
+                <text class="t-sm" x="196" y="108">下へ進む</text>
+                <line class="line" x1="268" y1="120" x2="268" y2="128" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="130" width="344" height="60" rx="10"/>
+                <text class="t-b" x="22" y="152">2 Render が標準で対応している言語か</text>
+                <text class="t-sm" x="22" y="170">Node.js/Bun・Python・Ruby・Go・Rust・Elixir</text>
+                <line class="line" x1="94" y1="192" x2="94" y2="200" marker-end="url(#mk-s)"/>
+                <line class="line" x1="266" y1="192" x2="266" y2="200" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="202" width="168" height="52" rx="10"/>
+                <text class="t-b" x="20" y="224">はい</text>
+                <text class="t-sm" x="20" y="244">この資料の手順（画面）</text>
+                <rect class="box-white" x="184" y="202" width="168" height="52" rx="10"/>
+                <text class="t-b" x="196" y="224">いいえ（Javaなど）</text>
+                <text class="t-sm" x="196" y="244">Dockerが要る → 先生へ</text>
+              </svg>
+              <figcaption>出典: Render Docs「Supported Languages」（確認日 2026-12-03）。</figcaption>
+            </figure>
             <ul>
               <li><strong>誰のアカウントで作るか</strong>は、先生の指示に従う（目安: 1チームで1つ）。無料の時間（月750時間）は、<strong>ワークスペース全体で共通</strong>（公式）。パスワードは、チームでも共有しない</li>
               <li><strong>作品の言語は、作った道具（AI Studio Build や agy）が決めたもの</strong>で、人によって違う（Node のこともあれば、Go など別のこともある）。<strong>Language と Build・Start は、自分の作品に合わせる</strong>。分からないときは、<strong>作った道具に聞く</strong>（下の文）。<strong>Render が標準で対応している言語は、Node.js／Bun、Python、Ruby、Go、Rust、Elixir</strong>（公式）。<strong>画面の Language の欄は、作品の言語名と同じとは限らない</strong>（例: Bun の作品は、公式のガイドで <strong>Language は「Node」</strong>、Build は <code>bun install</code>、Start は <code>bun start</code>）。<strong>作品の言語と一緒に、Language の欄に何を選ぶか</strong>も道具に聞く。<strong>Java・PHP・.NET などは Docker が要り、画面の入力欄（Language・Build・Start）では進められない</strong>ので、<strong>設定の画面に入る前に、先生へ</strong>。<strong>先生が実機で確認したのは Node の公式サンプルだけ</strong>で、ほかの言語は未確認なので、<strong>出てきたコマンドは、人が確かめてから使い</strong>、迷ったら先生へ。<strong>Build Command・Start Command の欄が空のときや、薄い文字だけのとき</strong>（薄い文字は<strong>入力例で、値ではない</strong>）は、<strong>道具に聞いて確かめた自分のコマンドを、自分で書き入れる</strong></li>
@@ -519,6 +587,25 @@
               <a href="images/week12-render-08.jpg" target="_blank" rel="noopener"><img src="images/week12-render-08.jpg" alt="URLを入れた画面。右の「Connect」のボタンがオレンジの枠で囲まれ、矢印が付いている。URLは黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
               <figcaption><strong>手順 9　Connect</strong><br><strong>Connect</strong> を押す。画面には「PR Previews and Auto-Deploy are available only for repositories configured with Blueprints」とある。この方法は<strong>手動デプロイのみ</strong>（公式）。作成後の Settings には Auto-Deploy「On Commit」と出たが、<strong>実際に自動で動くかは確認できていない</strong>（他人のリポジトリには push できないため）。確実にするため、<strong>更新は手動で Deploy</strong> する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
+            <figure class="vz-fig" aria-labelledby="cap-a12-set3">
+              <p class="vz-fig-title" id="cap-a12-set3">設定の画面で、必ず見る3か所</p>
+              <svg class="vz-svg" viewBox="0 0 360 232" role="img" aria-labelledby="a12-set3-t a12-set3-d">
+                <title id="a12-set3-t">設定の画面で、必ず見る3か所</title>
+                <desc id="a12-set3-d">設定の画面で見る3か所。1 Languageを、自分の作品に合わせる。Bunの作品はNode。2 Build CommandとStart Command。空欄や薄い文字だけなら、自分のコマンドを書く。3 Computeは Free を選び、画面下の金額が0ドルになったことを確かめる。この3つを見てから、Deploy を押す。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 Language（言語）</text>
+                <text class="t-sm" x="22" y="47">自分の作品に合わせる。Bun は「Node」</text>
+                <rect class="box-white" x="8" y="66" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="88">2 Build・Start Command</text>
+                <text class="t-sm" x="22" y="107">空・薄い文字だけなら、自分で書く</text>
+                <rect class="box-orange box-key" x="8" y="126" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="148">3 Compute は Free</text>
+                <text class="t-sm" x="22" y="167">画面下の金額が「$0 / month」に</text>
+                <rect class="band" x="8" y="186" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="211">Deploy は、この3つを見てから</text>
+              </svg>
+              <figcaption>金額が「$7 / month」のままなら、Deploy を押しません。</figcaption>
+            </figure>
             <figure style="margin:1.4rem 0">
               <a href="images/week12-render-10.jpg" target="_blank" rel="noopener"><img src="images/week12-render-10.jpg" alt="設定の画面（上半分）。Name、Project、Language、Branch、Regionの欄がある。注釈で、Projectは「なし」、Languageは「Node」、Branchは「main」、Regionは「Singapore」と書かれている。リポジトリ名は黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
               <figcaption><strong>手順 10　設定（1）</strong><br><strong>Name</strong>、<strong>Project</strong>=なし、<strong>Language</strong>=Node（この画像の学生の画面。<strong>Language は、自分の作品の言語に合わせる</strong>。リポジトリを調べて自動で選ばれ、<strong>人によって違う</strong>。<strong>次の画像11のコマンドは Go 用に見え、画像10の Node と合っていない</strong>が、同じ画面か、あとで直したのかは未確認）、<strong>Branch</strong>=main、<strong>Region</strong>=Singapore（学生の画面。選べるのは Oregon・Ohio・Virginia・Frankfurt・Singapore。<strong>作成後は変えられない</strong>と公式にある）、<strong>Root Directory</strong>=なし。Regionは自分の画面で確認する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
@@ -566,6 +653,38 @@
                 <li><strong>まだ確認できていないこと</strong>: 新規登録直後の画面／Git Provider（GitHub連携）の手順／<strong>WebSocketを使う作品が動くか</strong>（公式の説明だけ）／<strong>Public Git Repository で作ったサービスの Auto-Deploy が、Settings では「On Commit」と出るのに、実際に自動で動くか</strong>（公式は非対応と説明。更新は手動で Deploy する）／学校ネットワークでの表示。<strong>授業中に学生の画面が違っていたら、その画面を優先して、先生に聞く</strong></li>
               </ul>
             </details>
+            <figure class="vz-fig" aria-labelledby="cap-a12-trouble">
+              <p class="vz-fig-title" id="cap-a12-trouble">うまくいかないとき：症状 → 次の一手</p>
+              <svg class="vz-svg" viewBox="0 0 360 242" role="img" aria-labelledby="a12-trouble-t a12-trouble-d">
+                <title id="a12-trouble-t">うまくいかないとき：症状 → 次の一手</title>
+                <desc id="a12-trouble-d">症状と次の一手。開くのが遅いときは、無料のインスタンスの停止からの再開なので待つ。URLが404のときは、ページのない作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
+                <rect class="box-white" x="8" y="6" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="36">開くのが遅い</text>
+                <line class="line" x1="158" y1="31" x2="168" y2="31" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="6" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="27">無料の停止からの再開。</text>
+                <text class="t-sm" x="180" y="45">待つ（最大で約1分）</text>
+                <rect class="box-white" x="8" y="64" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="94">URLが 404</text>
+                <line class="line" x1="158" y1="89" x2="168" y2="89" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="64" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="85">ページのない作品かも。</text>
+                <text class="t-sm" x="180" y="103">実際の接続先で確かめる</text>
+                <rect class="box-white" x="8" y="122" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="152">Deploy が失敗</text>
+                <line class="line" x1="158" y1="147" x2="168" y2="147" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="122" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="143">ログの最後の文を読む。</text>
+                <text class="t-sm" x="180" y="161">前の版は動き続ける</text>
+                <rect class="box-orange box-key" x="8" y="180" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="210">Port scan timeout</text>
+                <line class="line" x1="158" y1="205" x2="168" y2="205" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="180" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="201">0.0.0.0 と PORT を</text>
+                <text class="t-sm" x="180" y="219">確認する</text>
+              </svg>
+              <figcaption>出典: Render Docs（Free、Troubleshooting deploys。確認日 2026-12-03）。迷ったら、ログの画面を先生に見せます。</figcaption>
+            </figure>
             <p><strong>うまくいかなかったとき</strong></p>
             <ul>
               <li><strong>失敗したときは、ログの最後</strong>の文を読む。AIエージェントに聞くときは、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・URLに含まれる秘密・個人情報</strong>が入っていないか<strong>目で確かめ</strong>、あれば消す。迷ったら先生へ（下の「つまずきやすい点」も見る）</li>
@@ -584,6 +703,33 @@
                 <li><strong>更新のしかた</strong>: <strong>Public Git Repository</strong>で作ったサービスは、<strong>自動デプロイが使えず、手動で更新</strong>します（公式）。コードを直したら、<strong>サービスの画面の右上の「Manual Deploy」→「Deploy latest commit」</strong>を押す（先生の実機で確認。ほかに「Deploy a specific commit」「Clear build cache & deploy」「Restart service」がある）。<strong>Git Provider</strong>（GitHub連携）で作ると、既定では、pushで自動デプロイ（公式。切ることもできる）</li>
               </ul>
             </details>
+            <figure class="vz-fig" aria-labelledby="cap-a12-after">
+              <p class="vz-fig-title" id="cap-a12-after">公開したあと：直す → 公開 → 消す</p>
+              <svg class="vz-svg" viewBox="0 0 360 276" role="img" aria-labelledby="a12-after-t a12-after-d">
+                <title id="a12-after-t">公開したあと：直す → 公開 → 消す</title>
+                <desc id="a12-after-d">公開したあとの流れ。1 直して、手元で動かす。2 コミットして、プッシュする。プッシュしていない直しは、公開に入らない。3 サービスの画面の右上の Manual Deploy から、Deploy latest commit を押す。4 URLを開いて確かめる。5 やめるときは、Settings の Delete Web Service で消す。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="24">1 直して、手元で動かす</text>
+                <text class="t-sm" x="22" y="41">動いたことを、人が確かめる</text>
+                <line class="line" x1="180" y1="49" x2="180" y2="59" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="60" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="78">2 コミットして、プッシュ</text>
+                <text class="t-sm" x="22" y="95">プッシュしない直しは、公開に入らない</text>
+                <line class="line" x1="180" y1="103" x2="180" y2="113" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="114" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="132">3 Manual Deploy</text>
+                <text class="t-sm" x="22" y="149">右上「Manual Deploy」→「Deploy latest commit」</text>
+                <line class="line" x1="180" y1="157" x2="180" y2="167" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="168" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="186">4 URLを開いて確かめる</text>
+                <text class="t-sm" x="22" y="203">Live になってから</text>
+                <line class="line" x1="180" y1="211" x2="180" y2="221" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="222" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="240">5 やめるとき：消す</text>
+                <text class="t-sm" x="22" y="257">Settings → Delete Web Service</text>
+              </svg>
+              <figcaption>Public Git Repository のサービスは、自動では更新されません（公式）。確実にするため、手動で Deploy します。</figcaption>
+            </figure>
             <details class="vz-more">
               <summary>公開をやめる・消す（画面の手順。先生が実機で確認、2026-12-03）</summary>
               <ul>
