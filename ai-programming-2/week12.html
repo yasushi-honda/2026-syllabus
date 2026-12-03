@@ -709,7 +709,7 @@
                 <li><strong>よくある原因</strong>: ①画面のファイル（<code>index.html</code> など）を配る設定がない ②<strong>配る設定の場所と、ファイルの実際の場所が違う</strong></li>
                 <li><strong>実例</strong>（先生が、実際の作品のコードと、同じリポジトリの zip の中身を読んで特定。実行しての再現はしていない）: <code>server.js</code> に <code>express.static("public")</code> と書いてあり、元の構成は <code>public/index.html</code>・<code>public/game.js</code>・<code>public/style.css</code>。ところが GitHub には <code>public</code> フォルダがなく、3つのファイルが<strong>一番上の階層</strong>にあった。<strong>ファイルを1つずつ画面から上げたときに、フォルダの階層が失われた</strong>とみられる。<code>public</code> が無いので、<code>/</code> で返すファイルが無く、<code>Cannot GET /</code> になった</li>
                 <li><strong>見分け方</strong>: GitHub のリポジトリで、①<code>server.js</code> の <code>express.static(…)</code> の中のフォルダ名 ②そのフォルダが<strong>実在するか</strong> ③中に <code>index.html</code> があるか、を見る</li>
-                <li><strong>直し方</strong>（GitHub の画面）: ファイルを開いて鉛筆（Edit）→ ファイル名の欄の先頭に <code>public/</code> を足して <code>public/index.html</code> にする → <strong>Commit changes</strong>。残りのファイルも同じようにする → Render で <strong>Manual Deploy → Deploy latest commit</strong></li>
+                <li><strong>直し方</strong>（GitHub の画面。公式の手順は <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a>）: ファイルを開いて鉛筆（Edit）→ ファイル名の欄に、<strong>フォルダ名と <code>/</code></strong> を足して（<code>public/index.html</code>）移す → <strong>Commit changes</strong>。残りのファイルも同じようにする → Render で <strong>Manual Deploy → Deploy latest commit</strong></li>
                 <li><strong>勧めない直し方</strong>: <code>server.js</code> を、一番上の階層をそのまま配る形（<code>express.static(__dirname)</code> など）に変える。<code>server.js</code> や <code>package.json</code> まで、<strong>外から読める</strong>ようになる</li>
                 <li><strong>予防</strong>: GitHub の画面で1つずつ上げると、フォルダが崩れやすい。<strong>Codespaces から commit と push で上げる</strong>と、構成は変わらない。上げたあと、<strong>GitHub 上のフォルダ構成が手元と同じか</strong>、目で確かめる（上の確認の5）</li>
                 <li>画面を持たない作品（API や WebSocket だけ）なら、<code>/</code> が <code>Cannot GET /</code> でも正常。<strong>作品が実際に使う接続先</strong>（たとえば <code>/health</code> のような道）で確かめる</li>
@@ -859,6 +859,7 @@
         <li><a href="https://render.com/docs/deploys" target="_blank" rel="noopener">Deploying on Render（Render Docs）</a> — 自動デプロイと手動デプロイ</li>
         <li><a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render（Render Docs）</a></li>
         <li><a href="https://render.com/docs/cli" target="_blank" rel="noopener">Render CLI（Render Docs）</a> — コマンドでの操作（任意）</li>
+        <li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a> — ファイルをフォルダの中へ移す（Cannot GET / の直し方）</li>
         <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">About GitHub Pages（GitHub Docs）</a> — 静的なサイトのホスティング</li>
         <li><a href="week11.html">第11回 先輩に聞く：卒業進級制作の最終審査に向けて（本サイト）</a></li>
         <li><a href="week10.html">第10回 進級制作に小さな改善を加える①（本サイト）</a> — 小さく頼み、人が確かめる</li>
