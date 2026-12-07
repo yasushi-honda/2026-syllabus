@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第12回 🎯ミニ完成② 公開＆スマホ確認 | プログラム基礎 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=27">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- 公式情報確認: 2026-12-07（QRコード作成サイト qr.quel.jp の操作を、実画面で確認（入力欄「URLをQRコードにします」→「作成する」→作成後の画面にQRが出る→「ダウンロードする」（PNG））。サイトの案内の「作成後は必ず読み取って確認」「https://は省略せずに入力」「QRコードに有効期限はない」も原文で確認。GitHub Pagesの手順は、前期第5回・後期第4回と同じ内容の再掲。①スマホで押しやすいボタンの大きさ: W3C「WCAG 2.2 Understanding 2.5.8 Target Size (Minimum)」は24×24 CSSピクセル、「2.5.5 Target Size (Enhanced)」は44×44ピクセル（どちらも原文で確認）。授業では、余裕のある44pxを目安にする。②参考リンクのMDN 3ページ（メディアクエリーの使用／meta name=viewport 属性値／max-width）とChrome DevToolsのデバイスモードのページの生存とタイトルを確認。③教材のCSS（はみ出し・押しにくさ・列の数・折り返し）は、第8回の骨組み（game.html・shop.html）に当てたページを、幅375pxの画面で実行して確認した結果を、本文の「成功の目安」に書いた。④「確認シート6項目」「症状→原因→直し方」「公開前の4点検」は授業用の整理で、公式の分類ではない。未確認: 学生のスマホ（iPhone・Android）での実機の見え方、学校のネットワークからGitHub Pagesが開けるか。第6〜11回の授業結果は未反映） -->
+  <header class="page-header page-header--blue">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../program-basics-2.html">プログラム基礎 II</a>
+        <span>/</span>
+        <span>第12回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">🎯ミニ完成② 公開＆スマホ確認</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 12</span>
+            <span class="page-badge">火曜 1・2限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-blue">
+
+    <!-- 図解の矢印の部品（画面には表示されない） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week12-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week12-page.svg" alt="この第12回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">第11回までに作った作品を、<strong>公開URL</strong>で開き、<strong>自分のスマホ</strong>で動かして確かめる。見つけた<strong>崩れ</strong>（はみ出し・押しにくさ・文字の小ささ）を、<strong>症状→原因→直し方</strong>の順にたどって<strong>CSSで直し</strong>、公開し直して、もう一度スマホで確かめる。公開前に、<strong>名前・素材・鍵</strong>の点検もする</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">公開URL / QRコード / <code>viewport</code> / <code>@media</code> / <code>max-width</code> / タップのしやすさ（44px） / DevToolsのレスポンシブモード / 確認シート / 公開前の点検</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">第11回までに作った<strong><code>game.html</code>（EC班は<code>shop.html</code>）</strong>と<strong><code>plan.md</code></strong>の第12回の欄（「公開前に直したいこと」）。<strong>自分のスマートフォン</strong>（持っていない人・見られない人は、<strong>DevToolsのレスポンシブモード</strong>で代わりに確かめる）。GitHub Pagesの公開URL（後期第4回で取得したもの）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li>自分の作品の<strong>公開URL</strong>を、スマホで開き、<strong>確認シートの6項目</strong>で◎△✕を付けられる</li>
+        <li>崩れを見つけたとき、<strong>症状→原因→直し方</strong>の順にたどり、<strong>CSSを1つ書いて</strong>直せる</li>
+        <li>直した結果を、<strong>push → 公開URLの反映 → スマホで再確認</strong>まで、自分で回せる</li>
+        <li>公開する前に、<strong>名前・素材の出典・鍵（パスワードやAPIキー）</strong>が入っていないかを、自分で点検できる</li>
+        <li><code>plan.md</code>に、できたことと<strong>第13回に回す残り</strong>を書ける（🎯ミニ完成②）</li>
+      </ul>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <figure class="vz-fig" aria-labelledby="cap-w12-map">
+        <p class="vz-fig-title" id="cap-w12-map">今日の地図</p>
+        <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="w12-map-t w12-map-d">
+          <title id="w12-map-t">今日の地図</title>
+          <desc id="w12-map-d">1 公開URLをQRコードにして、スマホで開き、確認シートで確かめる（40分）。2 崩れの原因を知り、1つ直す（50分）。3 続けて直し、公開前の点検をして、pushして、スマホで再確認する（50分）。4 plan.mdに記録し、見せ合う（30分）。5 次回予告と振り返り（10分）。休憩は2と3のあいだ。</desc>
+          <rect class="box-blue" x="8" y="8" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="28">① 公開URL→QR→スマホで開く</text>
+          <text class="t-sm" x="22" y="46">1限前半。確認シートで◎△✕</text>
+          <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="68" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="88">② なぜ崩れる？ 1つ直す</text>
+          <text class="t-sm" x="22" y="106">1限後半。症状→原因→直し方</text>
+          <line class="line" x1="180" y1="118" x2="180" y2="126" marker-end="url(#mk-s)"/>
+          <rect class="box-white box-key" x="8" y="128" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="148">③ 直して、点検して、公開し直す</text>
+          <text class="t-sm" x="22" y="166">2限前半。push→スマホで再確認</text>
+          <line class="line" x1="180" y1="178" x2="180" y2="186" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="188" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="208">④ 記録して、見せ合う（任意）</text>
+          <text class="t-sm" x="22" y="226">2限後半。plan.mdと第13回へ</text>
+          <line class="line" x1="180" y1="238" x2="180" y2="246" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="248" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="268">⑤ 次回予告と振り返り</text>
+          <text class="t-sm" x="22" y="286">まとめ</text>
+          <rect class="band" x="8" y="302" width="344" height="24" rx="8"/>
+          <text class="t-c" x="180" y="319">公開して、スマホで確かめて、直す</text>
+        </svg>
+        <figcaption>今日の主役は、新しい機能ではなく、<strong>今ある作品を、他の人のスマホでも使える形にする</strong>ことです。</figcaption>
+      </figure>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>公開URLをQRコードにして、スマホで開き、確認シートで確かめる</h3>
+          <div class="timeline-body">
+            <p><strong>環境を整えて、第11回に追いつく（10分）</strong></p>
+            <ul>
+              <li>Codespacesを<strong>再開（resume）</strong>する（新規作成しない）。<code>game.html</code>（EC班は<code>shop.html</code>）が、第11回の終わりの状態で動くか見る。動かない人は、ここで直す（誰かと見比べてもよい）</li>
+              <li><code>plan.md</code>の<strong>第12回の欄</strong>（公開前に直したいこと）を、読み返す</li>
+              <li>第11回の最後に<code>push</code>していない人は、先に<code>commit</code>・<code>push</code>する（<code>push</code>の手順は後期第4回と同じ）</li>
+            </ul>
+
+            <p><strong>公開URLを開く（5分）</strong></p>
+            <ul>
+              <li>公開URLは<code>https://&lt;ユーザー名&gt;.github.io/&lt;リポジトリ名&gt;/</code>の形（第4回で取得したもの）。末尾に<code>game.html</code>（EC班は<code>shop.html</code>）を付けて、<strong>PCのブラウザで</strong>開く。第11回の機能が、動くことを見る</li>
+              <li><code>push</code>してから反映まで、<strong>1〜数分</strong>かかることがある。<strong>反映前は古いページが出る</strong>ので、慌てない</li>
+              <li><strong>公開URLの先頭が<code>https://</code>になっているか</strong>を、アドレスバーで見ておく（この後のQRコードに、そのまま使う）</li>
+            </ul>
+
+            <p><strong>QRコードにして、スマホで開く（10分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-qr">
+              <p class="vz-fig-title" id="cap-w12-qr">URL → QRコード → スマホ</p>
+              <svg class="vz-svg" viewBox="0 0 360 352" role="img" aria-labelledby="w12-qr-t w12-qr-d">
+                <title id="w12-qr-t">公開URLをQRコードにして、スマホで開く5つの手順</title>
+                <desc id="w12-qr-d">1 PCで作品の公開URLを開き、アドレスバーのURLを、https から game.html まで全部コピーする。2 QRコードを作るサイト qr.quel.jp の入力欄に貼って、作成するを押す。3 画面にQRコードが出る。ダウンロードするで、画像として保存もできる。4 スマホのカメラでQRコードを読み取り、出てきた表示をタップする。5 作品が開いたら、確認シートで確かめる。QRコードは写真に保存しておくと、次回も使える。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="28">1 PCで公開URLを開き、コピー</text>
+                <text class="t-sm" x="22" y="48">アドレスバーのURLを、全部</text>
+                <line class="line" x1="180" y1="62" x2="180" y2="70" marker-end="url(#mk-s)"/>
+                <rect class="box-blue" x="8" y="72" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="92">2 QRのサイトに貼って「作成する」</text>
+                <text class="t-sm" x="22" y="112">qr.quel.jp の入力欄に貼る</text>
+                <line class="line" x1="180" y1="126" x2="180" y2="134" marker-end="url(#mk-s)"/>
+                <rect class="box-blue" x="8" y="136" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="156">3 PCの画面にQRコードが出る</text>
+                <text class="t-sm" x="22" y="176">大きく出す（または、ダウンロード）</text>
+                <line class="line" x1="180" y1="190" x2="180" y2="198" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="200" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="220">4 スマホのカメラで読み取る</text>
+                <text class="t-sm" x="22" y="240">出てきた表示を、タップする</text>
+                <line class="line" x1="180" y1="254" x2="180" y2="262" marker-end="url(#mk-s)"/>
+                <rect class="box-blue" x="8" y="264" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="284">5 作品が開いたら、確認シートへ</text>
+                <text class="t-sm" x="22" y="304">QRは写真に保存。次回も使える</text>
+                <rect class="band" x="8" y="324" width="344" height="24" rx="8"/>
+                <text class="t-c t-sm" x="180" y="341">作ったら、必ず自分で読み取って確かめる</text>
+              </svg>
+              <figcaption>QRコードは、<strong>URLを、読み取れる絵にしたもの</strong>です。URLが同じなら、何度読み取っても、同じページが開きます。</figcaption>
+            </figure>
+            <ol>
+              <li><strong>URLをコピーする</strong>: PCで、自分の作品のページ（<code>game.html</code>／<code>shop.html</code>まで付けた公開URL）を開き、<strong>アドレスバーのURLを、<code>https://</code>から最後まで全部</strong>コピーする。ページの最後（<code>.html</code>）まで入っていないと、スマホで、作品ではなく<strong>別のページ</strong>が開く</li>
+              <li><strong>QRコードを作る</strong>（<strong>検索で探さず、このリンクから入る</strong>）: <a href="https://qr.quel.jp/" target="_blank" rel="noopener">qr.quel.jp（QRコード作成サイト／無料版。前期第5回と同じ）</a>を開き、「URLをQRコードにします」の入力欄に<strong>貼り付けて</strong>、「<strong>作成する</strong>」を押す。入力するのは、<strong>公開URLだけ</strong>（名前などは入れない）。サイトの案内にも、<code>https://</code>は省略せずに入力する、と書かれている</li>
+              <li><strong>画面にQRコードが出る</strong>: 「作成する」を押したあとの画面に、QRコードの画像が出る。「<strong>ダウンロードする</strong>」（形式はPNG）で、画像として保存もできる。<strong>PCの画面の、見やすい大きさ</strong>に出しておく</li>
+              <li><strong>スマホで読み取る</strong>: スマホの<strong>標準のカメラ</strong>をQRコードに向けると、URLの表示が出る。それを<strong>タップ</strong>して、作品のページを開く。縦持ち・横持ちの両方で見る</li>
+              <li><strong>写真に保存する</strong>: スマホの画面のスクリーンショット、またはダウンロードしたPNGを、スマホの<strong>写真</strong>に残しておく。次回（第13回）も、同じQRコードで開ける。<strong>URLが変わらない限り、QRコードに有効期限はない</strong>（サイトの説明）</li>
+            </ol>
+            <div class="lesson-tip">
+              <strong>必ず自分で読み取って確かめる:</strong> QRコードのサイトの注意事項にも、作ったあとは、<strong>読み取って、アクセスできるか</strong>を確かめるよう書かれている。<strong>開かない・古い表示・別のページが出る</strong>ときは、次を順に見る:
+              <ul>
+                <li><strong>読み取れない</strong> → PCの画面の<strong>明るさを上げ</strong>、QRコードを<strong>大きく</strong>する。スマホを、少し離して、まっすぐ向ける</li>
+                <li><strong>別のページが出る</strong> → ①のコピーで、<code>.html</code>まで入っていたか見る。入れ直して、QRコードを作り直す</li>
+                <li><strong>古い表示が出る</strong> → <code>push</code>の反映待ちのことがある（1〜数分）。少し待って、スマホのブラウザを更新する</li>
+                <li><strong>どうしても開かない</strong> → 講師に声をかける（学校のネットワークから開けるかは、未確認。スマホのモバイル通信に切り替えて試す方法もあるが、通信量に注意）</li>
+              </ul>
+            </div>
+            <ul>
+              <li>スマホを持っていない人・見られない人は、PCのChromeで<strong>DevToolsのレスポンシブモード</strong>（<code>F12</code> → 左上のスマホのアイコン → 幅を<code>375</code>にする）で代わりに確かめる（前期第5回と同じ。<a href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">Chrome DevToolsのデバイスモード（公式）</a>）</li>
+            </ul>
+
+            <p><strong>確認シートで、◎△✕を付ける（15分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-sheet">
+              <p class="vz-fig-title" id="cap-w12-sheet">スマホ確認シート（6項目）</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="w12-sheet-t w12-sheet-d">
+                <title id="w12-sheet-t">スマホ確認シートの6項目</title>
+                <desc id="w12-sheet-d">1 開いた瞬間に、画面の右や下が見切れていないか。2 文字が読めるか。3 ボタンを指で押せるか。4 ゲーム班はタイマー・スコア、EC班は検索・カートが動くか。5 縦持ちと横持ちの両方で使えるか。6 保存した記録が、スマホの公開URLでも残るか。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="28">1 見切れない</text>
+                <text class="t-sm" x="22" y="46">右や下がはみ出さない・横に動かない</text>
+                <rect class="box-blue" x="8" y="60" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="80">2 文字が読める</text>
+                <text class="t-sm" x="22" y="98">拡大しなくても読める</text>
+                <rect class="box-blue" x="8" y="112" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="132">3 指で押せる</text>
+                <text class="t-sm" x="22" y="150">隣のボタンを押し間違えない</text>
+                <rect class="box-blue" x="8" y="164" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="184">4 機能が動く</text>
+                <text class="t-sm" x="22" y="202">タイマー・スコア／検索・カート</text>
+                <rect class="box-blue" x="8" y="216" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="236">5 縦も横も使える</text>
+                <text class="t-sm" x="22" y="254">回して、表示が壊れない</text>
+                <rect class="box-white box-key" x="8" y="268" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="288">6 保存が残る（第10回の人）</text>
+                <text class="t-sm" x="22" y="306">閉じて開き直しても、残っている</text>
+              </svg>
+              <figcaption>授業用の整理です。1つずつ◎（問題なし）・△（気になる）・✕（使えない）を付けます。</figcaption>
+            </figure>
+            <ul>
+              <li>確認シートの6項目で、◎△✕を付ける。△✕は、<strong>どの画面の・どこが・どうなったか</strong>を1行ずつメモする（例:「ゲーム画面の右がはみ出して、横にスクロールする」「検索の入力欄が、指で押しにくい」）</li>
+              <li>6番（保存）は、第10回のコードが入っている人だけ。スマホの公開URLの保存は、<strong>PCやCodespacesのプレビューとは別の保管庫</strong>（アドレスが違うため。第10回）。<strong>最初は空から始まる</strong>のが、正しい</li>
+              <li>
+                <p>確認シートの記録の型</p>
+                <button class="copy-md-btn" data-md-source="sheet-w12">
+                  <span class="btn-icon"></span> 確認シートの型をコピー
+                </button>
+<pre id="sheet-w12" class="md-preview">【確認した端末】スマホ（機種：＿＿）／DevToolsのレスポンシブモード（幅：375）
+1 見切れない：◎△✕　メモ：
+2 文字が読める：◎△✕　メモ：
+3 指で押せる：◎△✕　メモ：
+4 機能が動く：◎△✕　メモ：
+5 縦も横も使える：◎△✕　メモ：
+6 保存が残る：◎△✕／なし　メモ：</pre>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>なぜ崩れるかを知り、症状→原因→直し方で1つ直す</h3>
+          <div class="timeline-body">
+            <p><strong>なぜPCとスマホで、見え方がちがうか（10分）</strong></p>
+            <ul>
+              <li>PCのブラウザの画面は幅が広く（<code>1280px</code>など）、スマホは狭い（<code>360〜414px</code>くらい）。同じCSSでも、<strong>画面の幅が変わると、収まらないものが出る</strong></li>
+              <li>前期第5回の復習: <code>&lt;head&gt;</code>に次の1行があると、スマホが<strong>端末の実際の幅</strong>で表示する（なければ、PC向けのページを縮めて見せようとして、文字が小さくなる）。第8回の骨組みには入っているので、<strong>自分の<code>game.html</code>（<code>shop.html</code>）の<code>&lt;head&gt;</code>にあるか</strong>を、まず見る（<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Guides/Viewport_meta_element" target="_blank" rel="noopener">MDN — meta name="viewport" 属性値</a>）</li>
+              <li>
+                <p>画面の幅に合わせる1行（<code>&lt;head&gt;</code>の中に、ある？）</p>
+<button class="copy-md-btn" data-md-source="css-w12-viewport">
+                  <span class="btn-icon"></span> viewportの1行をコピー
+                </button>
+<pre id="css-w12-viewport" class="md-preview">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+              </li>
+            </ul>
+
+            <p><strong>症状→原因→直し方（15分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-diag">
+              <p class="vz-fig-title" id="cap-w12-diag">症状から、直し方を探す</p>
+              <svg class="vz-svg" viewBox="0 0 360 342" role="img" aria-labelledby="w12-diag-t w12-diag-d">
+                <title id="w12-diag-t">症状から原因と直し方を探す表</title>
+                <desc id="w12-diag-d">1 文字が小さい。原因は、viewportの1行がない。直し方は、headにviewportを入れる。2 右にはみ出す・横に動く。原因は、画像や箱の幅が固定。直し方は、max-widthを100パーセントにする。3 ボタンが押しにくい。原因は、小さい。直し方は、min-heightを44pxにする。4 盤面や商品の並びが窮屈。原因は、列の数が多い。直し方は、メディアクエリで列を減らす。5 上の帯が崩れる。原因は、横並びが折り返さない。直し方は、flex-wrapで折り返す。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="28">1 文字が小さい</text>
+                <text class="t-sm" x="22" y="48">原因：viewportの1行がない</text>
+                <text class="t-sm" x="22" y="62">直し方：headに1行入れる</text>
+                <rect class="box-blue" x="8" y="72" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="92">2 右にはみ出す・横に動く</text>
+                <text class="t-sm" x="22" y="112">原因：画像や箱の幅が固定</text>
+                <text class="t-sm" x="22" y="126">直し方：max-width: 100%</text>
+                <rect class="box-blue" x="8" y="136" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="156">3 ボタンが押しにくい</text>
+                <text class="t-sm" x="22" y="176">原因：指より小さい</text>
+                <text class="t-sm" x="22" y="190">直し方：min-height: 44px</text>
+                <rect class="box-blue" x="8" y="200" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="220">4 並びが窮屈</text>
+                <text class="t-sm" x="22" y="240">原因：列の数が、画面に多い</text>
+                <text class="t-sm" x="22" y="254">直し方：@mediaで列を減らす</text>
+                <rect class="box-white box-key" x="8" y="264" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="284">5 上の帯が崩れる</text>
+                <text class="t-sm" x="22" y="304">原因：横並びが折り返さない</text>
+                <text class="t-sm" x="22" y="318">直し方：flex-wrap: wrap</text>
+              </svg>
+              <figcaption>授業用の整理です。<strong>自分の作品に出た症状だけ</strong>、選んで直します。全部を直そうとしない。</figcaption>
+            </figure>
+            <ul>
+              <li>確認シートの△✕のうち、<strong>一番困るものを1つだけ</strong>選ぶ。上の図の1〜5のどれに近いかを探す（どれにも当てはまらなければ、講師に声をかける）</li>
+              <li>各症状の直し方（<code>&lt;style&gt;</code>の<strong>末尾</strong>に足す。元のCSSは消さない。戻せるように）:</li>
+              <li>
+                <p>2（はみ出す）: 画像や、幅が決まっている箱に</p>
+<button class="copy-md-btn" data-md-source="css-w12-img">
+                  <span class="btn-icon"></span> はみ出しを防ぐCSSをコピー
+                </button>
+<pre id="css-w12-img" class="md-preview">img, .pic { max-width: 100%; height: auto; }
+* { box-sizing: border-box; }</pre>
+                <p>幅をpxで決めている箱は、<code>width: 600px;</code>を、<code>width: 100%; max-width: 600px;</code>に変える（<a href="https://developer.mozilla.org/ja/docs/Web/CSS/max-width" target="_blank" rel="noopener">MDN — max-width</a>）</p>
+              </li>
+              <li>
+                <p>3（押しにくい）: ボタンや、押す部品に</p>
+<button class="copy-md-btn" data-md-source="css-w12-btn">
+                  <span class="btn-icon"></span> ボタンを大きくするCSSをコピー
+                </button>
+<pre id="css-w12-btn" class="md-preview">button { min-height: 44px; min-width: 44px; }</pre>
+                <p>なぜ44px？ W3Cの<strong>WCAG 2.2</strong>は、押す部分の大きさの最低基準を<strong>24×24 CSSピクセル</strong>（<a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">達成基準2.5.8</a>）、余裕のある基準を<strong>44×44 CSSピクセル</strong>（<a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html" target="_blank" rel="noopener">達成基準2.5.5</a>）としている。授業では、<strong>44pxを目安</strong>にする（確認日 2026-12-07）</p>
+              </li>
+              <li>
+                <p>4（並びが窮屈）: 小さい画面のときだけ、列を減らす（<code>.holes</code>・<code>.shop</code>・<code>.bar</code>は、第8回の骨組みの名前。自分のクラス名に読み替える）</p>
+<button class="copy-md-btn" data-md-source="css-w12-media">
+                  <span class="btn-icon"></span> 列を減らすCSSをコピー
+                </button>
+<pre id="css-w12-media" class="md-preview">@media (max-width: 480px) {
+  .holes { grid-template-columns: repeat(2, 1fr); }
+  .shop  { grid-template-columns: 1fr; }
+}</pre>
+                <p><code>@media (max-width: 480px)</code>は「画面の幅が480px以下のときだけ、この中のCSSを使う」という意味（<a href="https://developer.mozilla.org/ja/docs/Web/CSS/CSS_media_queries/Using_media_queries" target="_blank" rel="noopener">MDN — メディアクエリーの使用</a>）。<code>{ }</code>の数が合っているかを、見る</p>
+              </li>
+              <li>
+                <p>5（上の帯が崩れる）: 横に並べている帯に</p>
+<button class="copy-md-btn" data-md-source="css-w12-bar">
+                  <span class="btn-icon"></span> 折り返すCSSをコピー
+                </button>
+<pre id="css-w12-bar" class="md-preview">.bar { flex-wrap: wrap; gap: 8px; }</pre>
+              </li>
+              <li>1つ足すたびに、<strong>DevToolsのレスポンシブモード（幅375）</strong>で見て、よければスマホでも確かめる。Codespacesのプレビューで<strong>強制再読み込み</strong>（<code>Ctrl</code>/<code>Cmd</code> + <code>Shift</code> + <code>R</code>）をしないと、古い表示のままのことがある</li>
+            </ul>
+
+            <p><strong>症状を1つ直す（25分）</strong></p>
+            <ul>
+              <li>選んだ1つを、上の直し方で直す。<strong>直す前に</strong>、<code>game.html</code>（<code>shop.html</code>）を、コピーして残しておくか、<code>commit</code>しておく（戻せるように）</li>
+              <li><strong>成功の目安</strong>（第8回の骨組みに、上のCSSを当てて、幅375pxの画面で測った結果）: 骨組みのままなら、盤面（<code>.holes</code>）は<strong>3列</strong>、商品一覧（<code>.shop</code>）は<strong>2列</strong>で、横にはみ出さない。そこに<code>width: 600px</code>の箱を置くと、横に<strong>616px</strong>まで広がって、横にスクロールする。<code>width: 100%; max-width: 600px;</code>にすると<strong>375pxに収まる</strong>。商品の「カートに入れる」ボタンは、そのままだと高さ<strong>約25px</strong>で、<code>min-height: 44px</code>を足すと<strong>44px</strong>になる。<strong>自分で変えた部分</strong>（画像・固定幅の箱・長い文字）が、崩れの原因になりやすい</li>
+              <li>AIに相談するときは、第11回の約束と同じ: <strong>崩れた画面の症状</strong>（どこが・どうなる）と、<strong>該当するCSS</strong>を渡し、<strong>直す箇所を1つだけ</strong>頼む。出てきたCSSは、<strong>自分で読み、意味を言ってから</strong>貼る</li>
+              <li>直せたら、確認シートの該当の項目を、◎に付け直す（まだ◎でなければ、2限前半に続ける）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分（授業時間に含めない）</span>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>続けて直し、公開前の点検をして、公開し直す</h3>
+          <div class="timeline-body">
+            <p><strong>2つ目の症状を直す（20分）</strong></p>
+            <ul>
+              <li>確認シートに、△✕が残っていれば、<strong>次に困るもの1つ</strong>を、同じ手順（症状→原因→直し方）で直す。◎だけの人は、次のどれかを足す:
+                <ul>
+                  <li>画面を<strong>横持ち</strong>にして、使えるか見る（5番）。崩れたら、<code>@media (max-width: 480px)</code>の前後を見直す</li>
+                  <li>ボタン・入力欄・商品カードの<strong>間隔</strong>を、指で押し間違えない大きさにする</li>
+                  <li>第10回の保存が入っていない人は、スマホで、機能が動くかを、もう一度見る</li>
+                </ul>
+              </li>
+              <li>1周に<strong>1つの直し</strong>だけ。2つ同時に変えると、どちらが効いたか分からなくなる（第11回の考え方と同じ）</li>
+            </ul>
+
+            <p><strong>公開前の4つの点検（10分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-check">
+              <p class="vz-fig-title" id="cap-w12-check">公開前の4つの点検</p>
+              <svg class="vz-svg" viewBox="0 0 360 280" role="img" aria-labelledby="w12-check-t w12-check-d">
+                <title id="w12-check-t">公開前の4つの点検</title>
+                <desc id="w12-check-d">1 名前・連絡先・学校名が、画面にも、コードにも、plan.mdにもないか。2 画像や音などの素材の出典と利用条件を、NOTES.mdに書いたか。3 パスワードやAPIキーなどの鍵が、コードに入っていないか。4 公開URLを、他の人に見せても困らない内容か。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="56" rx="10"/>
+                <text class="t-b" x="22" y="28">1 名前・連絡先</text>
+                <text class="t-sm" x="22" y="48">画面・コード・plan.mdに、ないか</text>
+                <rect class="box-blue" x="8" y="70" width="344" height="56" rx="10"/>
+                <text class="t-b" x="22" y="90">2 素材の出典</text>
+                <text class="t-sm" x="22" y="110">画像・音は、出典と条件をメモした</text>
+                <rect class="box-blue" x="8" y="132" width="344" height="56" rx="10"/>
+                <text class="t-b" x="22" y="152">3 鍵が入っていない</text>
+                <text class="t-sm" x="22" y="172">パスワード・APIキーが、ないか</text>
+                <rect class="box-white box-key" x="8" y="194" width="344" height="56" rx="10"/>
+                <text class="t-b" x="22" y="214">4 見せても困らない</text>
+                <text class="t-sm" x="22" y="234">誰が開いても、困らない内容か</text>
+                <rect class="band" x="8" y="256" width="344" height="20" rx="8"/>
+                <text class="t-c t-sm" x="180" y="270">公開リポジトリは、誰でも見られる</text>
+              </svg>
+              <figcaption>授業用の整理です。公開のリポジトリは、コードも、<code>plan.md</code>も、<strong>誰でも読めます</strong>。</figcaption>
+            </figure>
+            <ul>
+              <li>1つずつ、自分のファイルを開いて見る。見つけたら、書き換えるか、消す（本名・メール・学校名・実在の人の顔写真など）</li>
+              <li>2: 第8回の「広げる課題」で画像を使った人は、<code>NOTES.md</code>に出典と利用条件が書いてあるか見る。書いていなければ、今書く</li>
+              <li>3: <code>game.html</code>・<code>shop.html</code>の中に、<code>apiKey</code>・<code>password</code>・<code>secret</code>のような文字が<strong>ないか</strong>、検索（<code>Ctrl</code>/<code>Cmd</code> + <code>F</code>）で見る。あれば、講師を呼ぶ（<code>push</code>する前に）</li>
+            </ul>
+
+            <p><strong><code>commit</code>・<code>push</code>して、公開URLで確かめる（20分）</strong></p>
+            <ul>
+              <li>後期第4回と同じ手順で、変えたファイル（<code>game.html</code>／<code>shop.html</code>、<code>plan.md</code>、必要なら<code>NOTES.md</code>）を<code>commit</code>・<code>push</code>する（コミットメッセージ例: <code>スマホ表示を直す: ボタンの大きさと列の数</code>）</li>
+              <li>公開URLに反映されるまで、<strong>1〜数分</strong>待つ。<strong>スマホで、同じQRコードを読み直し</strong>、確認シートの◎△✕を、もう一度付ける（<strong>前に付けたものと、見比べる</strong>）。古い表示のままなら、少し待って、ブラウザを更新する</li>
+              <li><strong>反映されても崩れが残る</strong>ときは、慌てて直さない。どの項目が、どうなっているかを、メモして、第13回（デバッグ集中回）に回す</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>見せ合い（任意）と、<code>plan.md</code>への記録</h3>
+          <div class="timeline-body">
+            <p><strong>QRコードで見せ合う（10分。できる人だけ）</strong></p>
+            <ul>
+              <li>隣や近くの人に、<strong>自分のQRコード</strong>を見せて、<strong>相手のスマホで、自分の作品</strong>を動かしてもらう。ゲーム班は遊んでもらい、EC班は検索とカートを使ってもらう（公開URLは公開リポジトリなので、見られて困らない内容にしてある前提）</li>
+              <li>相手が、<strong>どこで迷ったか・押しにくかったか</strong>を、1つだけ聞く。聞いたことは、自分の<code>plan.md</code>に、1行書く。相手の作品にも、同じように<strong>1つだけ</strong>伝える（直し方の指示ではなく、<strong>見えた事実</strong>を言う）</li>
+              <li>したくない人は、しなくてよい。スマホの確認と、<code>plan.md</code>の記録を、進めてよい</li>
+            </ul>
+
+            <p><strong><code>plan.md</code>に記録する（10分）</strong></p>
+            <ul>
+              <li>
+                <p>第12回の欄を、<strong>実際にできたこと</strong>に書き換える（型）</p>
+                <button class="copy-md-btn" data-md-source="plan-w12">
+                  <span class="btn-icon"></span> plan.mdの記録の型をコピー
+                </button>
+<pre id="plan-w12" class="md-preview">## 第12回（公開＆スマホ確認）
+- 公開URL：（貼る）
+- 確認した端末：スマホ（機種＿＿）／DevToolsの幅375
+- 確認シート：1見切れない◎△✕ 2文字◎△✕ 3押せる◎△✕ 4機能◎△✕ 5縦横◎△✕ 6保存◎△✕／なし
+- 直したこと：（症状→原因→直し方を、1〜2つ）
+- 直せなかったこと（第13回に回す）：
+- 見せ合って聞いたこと（任意）：</pre>
+              </li>
+              <li>第13回（デバッグ集中回）の欄に、<strong>残っている崩れ・バグ</strong>を、<strong>1〜3個</strong>書く。第13回は、残課題を直す回で、AIの使い方は各自でルールを決めて取り組む。<strong>自分で原因を説明できそうなもの</strong>を、選んでおく</li>
+            </ul>
+
+            <p><strong>最終確認（10分）</strong></p>
+            <ul>
+              <li>公開URL（スマホでも）で、作品が<strong>動く状態</strong>になっているか、もう一度見る。PCとスマホの両方で動けば、🎯ミニ完成②</li>
+              <li><code>push</code>後、GitHub上で、<code>plan.md</code>の更新が見えることも確認する</li>
+              <li>終わった人は、自分の企画に<strong>もう1つ機能</strong>を足してよい（確認シートの◎が全部ついている人だけ。足したら、また、スマホで確かめる）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>次回予告と今日の振り返り</h3>
+          <div class="timeline-body">
+            <ul>
+              <!-- 親ページ program-basics-2.html Week 13 「デバッグ集中回／最終調整」と同期 -->
+              <li>次回（第13回）: <strong>デバッグ集中回／最終調整</strong>——残課題の解消。AIの使い方は、各自でルールを決めて取り組む。今日<code>plan.md</code>に書いた<strong>残っている崩れ・バグ</strong>が、出発点になる</li>
+              <li>今日のキーワード「<strong>公開URLをスマホで確かめる</strong>」「<strong>症状→原因→直し方</strong>」「<strong>公開前の4つの点検</strong>」を、口に出して言えるか確認して退出</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>直した作品と<code>plan.md</code>を<code>push</code>する</strong>
+            <p>授業内で終わらなかった人は、家で<code>push</code>まで済ませる。<code>push</code>後に、GitHub上でファイルが見えること、公開URLに反映されていることを確認する。公開前の4つの点検（名前・素材の出典・鍵・見せても困らない）を、<code>push</code>の前にもう一度見る。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>家で、別のスマホ・別のブラウザでも、開いてみる</strong>
+            <p>家族や友だちのスマホなど、自分のとは<strong>別の端末</strong>で、公開URLを開いてみる。見え方が変わる所があれば、<code>plan.md</code>の第13回の欄に、1行メモしておく（機種とブラウザの名前も）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/HTML/Guides/Viewport_meta_element" target="_blank" rel="noopener">MDN — &lt;meta name="viewport"&gt; 属性値</a> — スマホの画面の幅に合わせる1行（確認日 2026-12-07）</li>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/CSS_media_queries/Using_media_queries" target="_blank" rel="noopener">MDN — メディアクエリーの使用</a> — 画面の幅によってCSSを切り替える<code>@media</code></li>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/max-width" target="_blank" rel="noopener">MDN — max-width</a> — 幅の上限を決めて、はみ出しを防ぐ</li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">Understanding Success Criterion 2.5.8: Target Size (Minimum)（W3C）</a> — 押す部分の最低の大きさ（24×24 CSSピクセル、英語）</li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html" target="_blank" rel="noopener">Understanding Success Criterion 2.5.5: Target Size (Enhanced)（W3C）</a> — 余裕のある大きさ（44×44ピクセル、英語）</li>
+        <li><a href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">Simulate mobile devices with device mode（Chrome DevTools公式）</a> — PCでスマホの画面を再現する（英語）</li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week11.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第11回 個人制作③ 仕上げ機能</span>
+      </a>
+      <a href="../program-basics-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">プログラム基礎 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第13回（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
