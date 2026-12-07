@@ -146,7 +146,7 @@
     function maxRight(nodes) { var m = 0; for (var i = 0; i < nodes.length; i++) { var r = nodes[i].getBoundingClientRect().right; if (r > m) m = r; } return Math.round(m); }
     function minOf(nodes, f) { var m = Infinity; for (var i = 0; i < nodes.length; i++) { var v = f(nodes[i]); if (v < m) m = v; } return m === Infinity ? 0 : Math.round(m); }
     function minLeft(nodes) { var m = Infinity; for (var i = 0; i < nodes.length; i++) { var l = nodes[i].getBoundingClientRect().left; if (l < m) m = l; } return m === Infinity ? 0 : Math.round(m); }
-    function visible(nodes) { for (var i = 0; i < nodes.length; i++) { var b = nodes[i].getBoundingClientRect(); if (b.width < 1 || b.height < 1) return false; } return nodes.length > 0; }
+    function visible(nodes) { for (var i = 0; i < nodes.length; i++) { var b = nodes[i].getBoundingClientRect(); if (b.width < 1 || b.height < 1) return false; var cs = nodes[i].ownerDocument.defaultView.getComputedStyle(nodes[i]); if (cs.visibility !== 'visible' || cs.display === 'none' || parseFloat(cs.opacity) < 0.1) return false; } return nodes.length > 0; }
     function insideCheck(nodes, vw) { var l = minLeft(nodes), r = maxRight(nodes); var vis = visible(nodes); return { ok: vis && l >= 0 && r <= vw, text: (vis ? '' : '（見えていない）') +  '左端 ' + l + 'px・右端 ' + r + 'px（画面は 0〜' + vw + 'px）' }; }
     function checkScroll(doc, vw) { var sw = doc.documentElement.scrollWidth; return { ok: sw <= vw, text: '横の長さ ' + sw + 'px（画面は ' + vw + 'px）' }; }
 
@@ -243,6 +243,7 @@
           { label: '帯の中身が画面の内側に収まる', fn: function (d, vw) { return insideCheck(d.querySelectorAll('.bar > *'), vw); } },
           { label: 'バナーが見えていて、画面の内側に収まる', fn: function (d, vw) { return insideCheck(d.querySelectorAll('.banner'), vw); } },
           { label: 'ボタンの高さが44px以上', fn: function (d) { var h = minOf(d.querySelectorAll('button'), function (b) { return b.getBoundingClientRect().height; }); return { ok: h >= 44, text: '一番低いボタン ' + h + 'px' }; } },
+          { label: 'ボタンの幅が44px以上', fn: function (d) { var w = minOf(d.querySelectorAll('button'), function (b) { return b.getBoundingClientRect().width; }); return { ok: w >= 44, text: '一番細いボタン ' + w + 'px' }; } },
           { label: 'カードの幅が130px以上', fn: function (d) { var w = minOf(d.querySelectorAll('.item'), function (x) { return x.getBoundingClientRect().width; }); return { ok: w >= 130, text: '一番細いカード ' + w + 'px' }; } },
           { label: '帯の文字が小さすぎない（14px以上）', fn: function (d) { var f = minOf(d.querySelectorAll('.bar span, .bar button'), function (e) { return parseFloat(d.defaultView.getComputedStyle(e).fontSize); }); return { ok: f >= 14, text: '帯で一番小さい文字 ' + f + 'px' }; } }
         ],
@@ -283,11 +284,12 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function say(msg) { var l = $('rhLive'); l.textContent = ''; setTimeout(function () { l.textContent = msg; }, 30); }
 
+  var firstView = true;
   var S = { stage: 0, seed: 0, cleared: {}, points: {}, penalty: {}, tried: {}, hintsUsed: {}, picked: null, width: 375, lastCss: '' };
 
   function total() { var t = 0; Object.keys(S.points).forEach(function (k) { t += S.points[k]; }); return t; }
   function updateBar() { $('rhScore').textContent = total(); $('rhStage').textContent = S.stage ? S.stage + ' / ' + LOGIC.STAGES.length : '―'; }
-  function view(html) { var v = $('rhView'); v.innerHTML = html; v.classList.remove('rh-pop'); void v.offsetWidth; v.classList.add('rh-pop'); updateBar(); }
+  function view(html) { var v = $('rhView'); v.innerHTML = html; v.classList.remove('rh-pop'); void v.offsetWidth; v.classList.add('rh-pop'); updateBar(); var hd = v.querySelector('h2'); if (hd && !firstView) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); if (v.getBoundingClientRect().top < 0) v.scrollIntoView({ block: 'start' }); } firstView = false; }
 
   function home() {
     S.stage = 0;
