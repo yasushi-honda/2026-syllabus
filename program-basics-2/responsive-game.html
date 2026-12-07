@@ -32,7 +32,8 @@
     .rh-sym { background: #fff3f1; border: 1px solid #e3a59e; border-radius: 8px; padding: .55rem .8rem; line-height: 1.7; font-size: .93rem; margin: .4rem 0; }
     .rh-code { background: #1e2a36; color: #e8eef4; border-radius: 8px; padding: .6rem .8rem; font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; margin: .3rem 0; }
     .rh-stagewrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-    @media (min-width: 900px) { .rh-stagewrap--two { grid-template-columns: 420px minmax(0, 1fr); align-items: start; } }
+    @media (min-width: 900px) { .rh-stagewrap--two { grid-template-columns: 420px minmax(0, 1fr); align-items: start; } .rh-left { position: sticky; top: .5rem; } }
+    .rh-right { min-width: 0; }
     .rh-phone { border: 3px solid #2b3b4b; border-radius: 18px; background: #e9eef3; padding: .5rem .5rem .7rem; width: max-content; max-width: 100%; }
     .rh-phone-inner { overflow-x: auto; max-width: 100%; }
     .rh-frame { display: block; border: 0; background: #fff; box-shadow: inset 0 0 0 1px #c3ccd6; }
@@ -130,6 +131,7 @@
     var BASE_CSS =
       'body{font-family:sans-serif;margin:0;padding:16px;background:#fff;color:#222;font-size:16px}' +
       'h1{font-size:18px;margin:0 0 8px}' +
+      'button{font-family:inherit;font-size:16px}' +
       '.bar{display:flex;gap:16px;align-items:center;background:#3d5a73;color:#fff;padding:12px 16px;font-size:16px}' +
       '.board,.holes{margin:16px 0}' +
       '.hole{aspect-ratio:1/1;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:2rem}' +
@@ -144,7 +146,8 @@
     function maxRight(nodes) { var m = 0; for (var i = 0; i < nodes.length; i++) { var r = nodes[i].getBoundingClientRect().right; if (r > m) m = r; } return Math.round(m); }
     function minOf(nodes, f) { var m = Infinity; for (var i = 0; i < nodes.length; i++) { var v = f(nodes[i]); if (v < m) m = v; } return m === Infinity ? 0 : Math.round(m); }
     function minLeft(nodes) { var m = Infinity; for (var i = 0; i < nodes.length; i++) { var l = nodes[i].getBoundingClientRect().left; if (l < m) m = l; } return m === Infinity ? 0 : Math.round(m); }
-    function insideCheck(nodes, vw) { var l = minLeft(nodes), r = maxRight(nodes); return { ok: l >= 0 && r <= vw, text: '左端 ' + l + 'px・右端 ' + r + 'px（画面は 0〜' + vw + 'px）' }; }
+    function visible(nodes) { for (var i = 0; i < nodes.length; i++) { var b = nodes[i].getBoundingClientRect(); if (b.width < 1 || b.height < 1) return false; } return nodes.length > 0; }
+    function insideCheck(nodes, vw) { var l = minLeft(nodes), r = maxRight(nodes); var vis = visible(nodes); return { ok: vis && l >= 0 && r <= vw, text: (vis ? '' : '（見えていない）') +  '左端 ' + l + 'px・右端 ' + r + 'px（画面は 0〜' + vw + 'px）' }; }
     function checkScroll(doc, vw) { var sw = doc.documentElement.scrollWidth; return { ok: sw <= vw, text: '横の長さ ' + sw + 'px（画面は ' + vw + 'px）' }; }
 
     var STAGES = [
@@ -181,9 +184,9 @@
         ],
         options: [
           { label: 'ボタンの最小の高さ・幅を44pxにする', css: 'button{min-height:44px;min-width:44px}', why: '<strong>min-height: 44px</strong>は「これより低くしない」。中の文字が小さくても、<strong>押せる範囲</strong>は44pxになる。第12回の直し方の2番。' },
-          { label: '文字を大きくする', css: 'button{font-size:30px}', why: '文字は大きくなっても、ボタンの<strong>高さが44px</strong>に届かない（測定の×を見る）。<strong>見た目の大きさ</strong>ではなく、<strong>押せる範囲の大きさ</strong>を測る。しかも、文字を大きくしすぎると、横幅があふれやすい。' },
+          { label: '文字を大きくする（20px）', css: '.item button{font-size:20px}', why: '文字は大きくなっても、ボタンの<strong>高さが44px</strong>に届かない（測定の×を見る）。<strong>見た目の大きさ</strong>ではなく、<strong>押せる範囲の大きさ</strong>を測る。しかも、文字を大きくしすぎると、横幅があふれやすい。' },
           { label: '最小の高さを24pxにする', css: 'button{min-height:24px}', why: '24pxはWCAG 2.2の<strong>最低基準</strong>（達成基準2.5.8）。ただし、<strong>授業の目安は44px</strong>（余裕のある基準、2.5.5）。小さめの指だと、まだ押し間違える。' },
-          { label: '余白（padding）を8pxにする', css: 'button{padding:8px}', why: '前よりは大きいが、測ると<strong>44pxに届かない</strong>。「なんとなく大きくした」で止めず、<strong>測って確かめる</strong>。' },
+          { label: '余白（padding）を8pxにする', css: '.item button{padding:8px}', why: '前よりは大きいが、測ると<strong>44pxに届かない</strong>。「なんとなく大きくした」で止めず、<strong>測って確かめる</strong>。' },
           { label: '幅いっぱい、高さ44pxのボタンにする', css: '.item button{width:100%;min-height:44px}', why: '横いっぱいに広げ、高さを44pxにした。<strong>指で押しやすい</strong>形で、これも正しい直し方。' }
         ],
         hint: null
@@ -217,7 +220,7 @@
         checks: [
           { label: '帯の中身が画面の内側に収まる', fn: function (d, vw) { return insideCheck(d.querySelectorAll('.bar > *'), vw); } },
           { label: '横にスクロールしない', fn: function (d, vw) { return checkScroll(d, vw); } },
-          { label: '帯の文字が小さすぎない（14px以上）', fn: function (d) { var f = Math.round(parseFloat(d.defaultView.getComputedStyle(d.querySelector('.bar span')).fontSize)); return { ok: f >= 14, text: '帯の文字 ' + f + 'px' }; } }
+          { label: '帯の文字が小さすぎない（14px以上）', fn: function (d) { var f = minOf(d.querySelectorAll('.bar span, .bar button'), function (e) { return parseFloat(d.defaultView.getComputedStyle(e).fontSize); }); return { ok: f >= 14, text: '帯で一番小さい文字 ' + f + 'px' }; } }
         ],
         options: [
           { label: '帯の部品を、入りきらなければ折り返す', css: '.bar{flex-wrap:wrap;gap:8px 16px}', why: '<strong>flex-wrap: wrap</strong>は「入りきらない部品は、次の行に折り返す」。横並びはそのままで、<strong>はみ出す部品だけが2行目に行く</strong>。' },
@@ -238,15 +241,16 @@
         checks: [
           { label: '横にスクロールしない', fn: function (d, vw) { return checkScroll(d, vw); } },
           { label: '帯の中身が画面の内側に収まる', fn: function (d, vw) { return insideCheck(d.querySelectorAll('.bar > *'), vw); } },
+          { label: 'バナーが見えていて、画面の内側に収まる', fn: function (d, vw) { return insideCheck(d.querySelectorAll('.banner'), vw); } },
           { label: 'ボタンの高さが44px以上', fn: function (d) { var h = minOf(d.querySelectorAll('button'), function (b) { return b.getBoundingClientRect().height; }); return { ok: h >= 44, text: '一番低いボタン ' + h + 'px' }; } },
           { label: 'カードの幅が130px以上', fn: function (d) { var w = minOf(d.querySelectorAll('.item'), function (x) { return x.getBoundingClientRect().width; }); return { ok: w >= 130, text: '一番細いカード ' + w + 'px' }; } },
-          { label: '帯の文字が小さすぎない（14px以上）', fn: function (d) { var f = Math.round(parseFloat(d.defaultView.getComputedStyle(d.querySelector('.bar span')).fontSize)); return { ok: f >= 14, text: '帯の文字 ' + f + 'px' }; } }
+          { label: '帯の文字が小さすぎない（14px以上）', fn: function (d) { var f = minOf(d.querySelectorAll('.bar span, .bar button'), function (e) { return parseFloat(d.defaultView.getComputedStyle(e).fontSize); }); return { ok: f >= 14, text: '帯で一番小さい文字 ' + f + 'px' }; } }
         ],
         free: true,
         starter: '/* ここに、直すCSSを書く */\n',
         hints: [
           '測定の×の行を見る。「横にスクロール」→ステージ1、「ボタンの高さ」→ステージ2、「カードの幅」→ステージ3、「帯」→ステージ4の型。1つずつ直すと、×が減っていく。',
-          '4つの型: ①幅が固定の部品（<code>.banner</code>）→<code>max-width: 100%</code>（余白<code>padding</code>のある箱は、<code>box-sizing: border-box</code>も足さないと、数pxはみ出す。測定の数字を見る） ②小さいボタン→<code>min-height: 44px</code> ③列が多い→<code>@media (max-width:480px)</code>で<code>.shop</code>の列を2にする ④帯→<code>.bar</code>に<code>flex-wrap: wrap</code>。',
+          '4つの型: ①幅が固定の部品（<code>.banner</code>）→<code>max-width: 100%</code>（<code>display: none</code>で消すのは直し方ではない。余白<code>padding</code>のある箱は、<code>box-sizing: border-box</code>も足さないと、数pxはみ出す。測定の数字を見る） ②小さいボタン→<code>min-height: 44px</code> ③列が多い→<code>@media (max-width:480px)</code>で<code>.shop</code>の列を2にする ④帯→<code>.bar</code>に<code>flex-wrap: wrap</code>。',
           '答えの例:\n*{box-sizing:border-box}\n.banner{max-width:100%}\nbutton{min-height:44px;min-width:44px}\n.bar{flex-wrap:wrap;gap:8px 16px}\n@media (max-width:480px){.shop{grid-template-columns:repeat(2,1fr)}}'
         ],
         solution: '*{box-sizing:border-box}\n.banner{max-width:100%}\nbutton{min-height:44px;min-width:44px}\n.bar{flex-wrap:wrap;gap:8px 16px}\n@media (max-width:480px){.shop{grid-template-columns:repeat(2,1fr)}}',
@@ -304,7 +308,7 @@
 
   // ---- iframe（壊れた画面）----
   function pageHtml(st) {
-    return '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>' +
+    return '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>' +
       LOGIC.BASE_CSS + st.css + '</style><style id="fix"></style></head><body>' + st.body + '</body></html>';
   }
   function frameDoc() { var f = $('rhFrame'); return f && f.contentDocument; }
@@ -349,9 +353,9 @@
       '<div class="rh-sym"><strong>症状</strong>　' + st.symptom + '</div>' +
       '<p class="rh-label">いまのCSS（この中に、原因があります）</p><div class="rh-code">' + esc(st.css.replace(/\}/g, '}\n').trim()) + '</div>' +
       '<div class="rh-stagewrap rh-stagewrap--two">' +
-      '<div><p class="rh-label">スマホの画面</p><div class="rh-segs">見る幅：<button type="button" class="rh-seg" data-w="375" aria-pressed="true">375px</button><button type="button" class="rh-seg" data-w="320" aria-pressed="false">320px</button></div>' +
+      '<div class="rh-left"><p class="rh-label">スマホの画面</p><div class="rh-segs">見る幅：<button type="button" class="rh-seg" data-w="375" aria-pressed="true">375px</button><button type="button" class="rh-seg" data-w="320" aria-pressed="false">320px</button></div>' +
       '<div class="rh-phone"><div class="rh-phone-inner"><iframe id="rhFrame" class="rh-frame" title="スマホの画面（練習用）" sandbox="allow-same-origin" scrolling="no" style="width:375px;height:300px"></iframe></div></div></div>' +
-      '<div><p class="rh-label">測定（375pxと320pxの両方）</p><div id="rhMeas"></div><div id="rhFb"></div></div></div>';
+      '<div class="rh-right"><p class="rh-label">測定（375pxと320pxの両方）</p><div id="rhMeas"></div>';
 
     if (st.free) {
       h += '<p class="rh-label">自分のCSSを書く</p><textarea id="rhTa" class="rh-ta" spellcheck="false" aria-label="直すCSS">' + esc(S.lastCss || st.starter) + '</textarea>' +
@@ -365,7 +369,7 @@
       });
       h += '</div><div class="rh-row"><button type="button" class="rh-btn rh-btn--sub" id="rhReset">元に戻す</button></div>';
     }
-    h += '<div class="rh-row" id="rhNav"></div></div>';
+    h += '<div id="rhFb" aria-live="polite"></div><div class="rh-row" id="rhNav"></div></div></div></div>';
     view(h);
 
     var f = $('rhFrame');
@@ -409,6 +413,7 @@
     }
     $('rhFb').innerHTML = fb;
     renderNav(st);
+    var fbEl = $('rhFb'); if (fbEl.scrollIntoView) fbEl.scrollIntoView({ block: 'nearest' });
   }
 
   function renderNav(st) {
