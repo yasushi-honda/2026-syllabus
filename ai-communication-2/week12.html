@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第12回 自分のプロジェクトを育てる③ | AIコミュニケーション基礎 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=27">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- 公式情報確認: 2026-12-07（①Playground: playground.google のヘルプセンター。日本は提供国に入っている（18歳以上）。ゲームの作成は順次開放中で、無料枠の人は順番待ちの登録になる場合がある。Google Play Games プロフィールが必要。生成クレジットは、ゲームが正常に作られたときだけ差し引かれ、失敗したときは払い戻される。公開の状態は下書き／非公開／限定公開／公開（検索可能）。公開・限定公開にするときは年齢制限（IARC）の質問票がある。作成画面のログインモーダルと「個人アカウントに切り替えてください」の表示は、教員の環境（未ログイン）で確認。②Pillowfort: labs.google.com/pillowfort/help?hl=ja と about?hl=ja、Googleの公式ブログ（2026-12-03）。日本・18歳以上・個人のGoogleアカウント。無料のプレビュー期間で、週ごと・セッションごとの生成回数の上限がある。③「想像で補われる」「プロンプト・チャット・アップロードに個人情報を入れない」「他人の写真・著作物を入れない」は、Pillowfortのヘルプの原文。④「計画の4項目」「ループの3つの決めごと」「周回ログ」「想像で補った所」「頼み先のメモ」は授業用の整理で、公式の分類ではない。Gemini 4など中のモデルの名前は、公式ブログの記述のみで、授業では使わない。未確認: 学生の個人アカウントでPlaygroundの作成画面が開けるか（順番待ちの人がいるか）、学校のネットワークでの表示、PlaygroundとPillowfortの実際のボタン名（学生の画面）、授業1回分の生成回数で足りるか。教員は個人アカウントでPlaygroundの作成画面を開けると連絡あり（2026-12-07。作成の実行は未）） -->
+  <header class="page-header page-header--purple">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../ai-communication-2.html">AIコミュニケーション基礎 II</a>
+        <span>/</span>
+        <span>第12回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">自分のプロジェクトを育てる③</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 12</span>
+            <span class="page-badge">火曜 3・4限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-purple">
+
+    <!-- 図解の矢印の部品（画面には表示されない） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week12-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week12-page.svg" alt="この第12回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">Googleの新しいゲーム作成ツール<strong>Playground</strong>と<strong>Pillowfort</strong>に、同じ<strong>計画</strong>を渡して、作ってもらう。<strong>文章だけ</strong>で頼むPlaygroundと、<strong>文章に加えて、画面に直接描き込んで</strong>頼めるPillowfortで、<strong>伝え方の手段</strong>が変わると、AIの返しがどう変わるかを、自分の記録で比べる。第10〜11回の<strong>ループの3つの決めごと</strong>（1周の大きさ・止める条件・人が見る場所）と回数の上限で、各ツール最大2周。そのあと、第11回に決めた計画で、自分の作品の仕上げにも戻る</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">Playground / Pillowfort / 伝え方の手段 / 計画の4項目 / AIが想像で補った所 / 人が見る場所 / 止める条件 / 回数の上限 / 周回ログ / 個人情報を入れない</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value"><strong>個人のGoogleアカウント</strong>（学校のアカウントではなく、自分のもの。使いたくない人・入れない人は、隣の人と一緒に見る形でよい）。第11回の最後に書いた<strong>第12回の短い計画</strong>と、「agyへの指示メモ」。作品（<code>sakuhin-N.html</code>、またはBuildの作品）は、2限後半にすぐ開ける状態にしておく</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li><strong>PlaygroundとPillowfort</strong>が、それぞれ<strong>何を使って頼むツール</strong>か（文章だけ／文章＋スケッチ＋画面への描き込み）を、公式の説明を根拠に、自分の言葉で説明できる</li>
+        <li>使う前の<strong>5つの約束</strong>（個人情報を入れない・他人の写真や作品を入れない・公開しない・回数に上限がある・出力は確かめる）を言え、守って使える</li>
+        <li>第8回の<strong>計画の4項目</strong>（作るもの・画面に出るもの・作らないもの・確かめ方）で書いた同じ計画を、2つのツールに渡し、<strong>各ツール最大2周</strong>、確かめ方で◎△✕を決められる</li>
+        <li>AIが<strong>想像で補った所</strong>（頼んでいないのに入っていたもの）を見つけ、「作らないもの」や「確かめ方」に書き足す形で、次の頼みに生かせる</li>
+        <li>2つの記録を比べ、<strong>伝え方の手段が変わると何が変わったか</strong>を、第10回の3つの決めごとで説明し、頼み先のメモに足せる</li>
+      </ul>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <figure class="vz-fig" aria-labelledby="cap-a12-map">
+        <p class="vz-fig-title" id="cap-a12-map">今日の地図</p>
+        <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="a12-map-t a12-map-d">
+          <title id="a12-map-t">今日の地図</title>
+          <desc id="a12-map-d">1 2つのツールを知り、使う前の約束を確かめ、計画を書く。2 Playgroundに計画を渡して最大2周。3 Pillowfortに同じ計画を渡して最大2周。4 記録を比べ、自分の作品の仕上げに戻る。5 次回予告と振り返り、の順に進む。</desc>
+          <rect class="box-purple" x="8" y="8" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="28">① 2つの道具と約束、計画</text>
+          <text class="t-sm" x="22" y="46">1限前半。同じ計画を1つ書く</text>
+          <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+          <rect class="box-purple" x="8" y="68" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="88">② Playgroundで作る</text>
+          <text class="t-sm" x="22" y="106">1限後半。文章だけで、最大2周</text>
+          <line class="line" x1="180" y1="118" x2="180" y2="126" marker-end="url(#mk-s)"/>
+          <rect class="box-purple" x="8" y="128" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="148">③ Pillowfortで作る</text>
+          <text class="t-sm" x="22" y="166">2限前半。画面に描き込める、最大2周</text>
+          <line class="line" x1="180" y1="178" x2="180" y2="186" marker-end="url(#mk-s)"/>
+          <rect class="box-purple" x="8" y="188" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="208">④ 比べて、自分の作品へ</text>
+          <text class="t-sm" x="22" y="226">2限後半。記録の比較と仕上げ1周</text>
+          <line class="line" x1="180" y1="238" x2="180" y2="246" marker-end="url(#mk-s)"/>
+          <rect class="box-white box-key" x="8" y="248" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="268">⑤ 次回予告と振り返り</text>
+          <text class="t-sm" x="22" y="286">まとめ。今日の気づきを一言で</text>
+          <rect class="band" x="8" y="302" width="344" height="24" rx="8"/>
+          <text class="t-c" x="180" y="319">同じ計画で、道具を変えて見比べる</text>
+        </svg>
+        <figcaption>今日の主役は、ゲームの出来ではなく、<strong>同じ計画を渡したのに、道具で何が変わったか</strong>を、自分の記録で見つけることです。</figcaption>
+      </figure>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>2つのツールを知り、使う前の約束を確かめ、同じ計画を書く</h3>
+          <div class="timeline-body">
+            <p><strong>記録を開く（3分）</strong></p>
+            <ul>
+              <li>「agyへの指示メモ」と<strong>対話ログ</strong>を開く。第11回に書いた<strong>頼み先のメモ</strong>と、<strong>第12回の短い計画</strong>（2限後半の「自分の作品に戻る」で使う）を、すぐ見られる所に置く</li>
+            </ul>
+
+            <p><strong>今日の2つのツール（12分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-a12-two">
+              <p class="vz-fig-title" id="cap-a12-two">頼む手段が、ちがう</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="a12-two-t a12-two-d">
+                <title id="a12-two-t">PlaygroundとPillowfortの頼み方のちがい</title>
+                <desc id="a12-two-d">Playgroundは、ゲームのアイデアを文章で書いて生成し、直すときも文章で頼む。参考の写真を使ってスタイルを伝えることもできる。Pillowfortは、文章に加えて、自分が描いたスケッチを渡して始められる。できたゲームを止めて、画面に直接、ブラシ・図形・コメントで、直したい場所を指して頼める。どちらも、ブラウザで遊べるゲームができる。どちらも試験運用版で、生成には回数の上限がある。</desc>
+                <rect class="box-purple" x="8" y="8" width="344" height="136" rx="10"/>
+                <text class="t-b" x="22" y="30">Playground（Google）</text>
+                <text class="t-sm" x="22" y="52">始め方：ゲームのアイデアを文章で書く</text>
+                <text class="t-sm" x="22" y="72">参考の写真で、絵の雰囲気を伝えられる</text>
+                <text class="t-sm" x="22" y="92">直し方：チャットに文章で頼む</text>
+                <text class="t-sm" x="22" y="112">できたあと：下書き→公開の順で出す</text>
+                <text class="t-sm" x="22" y="132">頼む手段の中心は「文章」</text>
+                <rect class="box-white box-key" x="8" y="154" width="344" height="136" rx="10"/>
+                <text class="t-b" x="22" y="176">Pillowfort（Google Labs）</text>
+                <text class="t-sm" x="22" y="198">始め方：文章・スケッチ・リミックス</text>
+                <text class="t-sm" x="22" y="218">ガイド付き作成で、質問に答えて始める</text>
+                <text class="t-sm" x="22" y="238">直し方：文章＋画面に直接描き込む</text>
+                <text class="t-sm" x="22" y="258">（ブラシ・図形・コメント）</text>
+                <text class="t-sm" x="22" y="278">頼む手段は「文章＋絵」</text>
+                <rect class="band" x="8" y="300" width="344" height="24" rx="8"/>
+                <text class="t-c t-sm" x="180" y="316">どちらも、ブラウザで遊べるゲームができる</text>
+              </svg>
+              <figcaption>公式の説明（確認日 2026-12-07）にもとづく整理です。どちらも<strong>試験運用版</strong>で、できることは、これから変わるかもしれません。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Playground</strong>（<a href="https://playground.google/" target="_blank" rel="noopener">playground.google</a>）: 公式は「コーディングすることなく数分でゲームを作成できる、試験運用版のゲーム プラットフォーム」と説明している。作成画面にゲームのアイデアを書いて生成し、<strong>チャットに文章で指示して</strong>ロジック・グラフィック・ルールを直す。公式のヒント: 修正は<strong>複雑なお願いを1つにまとめず、1つずつ</strong></li>
+              <li><strong>Pillowfort</strong>（<a href="https://labs.google.com/pillowfort/about?hl=ja" target="_blank" rel="noopener">labs.google.com/pillowfort</a>、Google Labs、2026-12-03発表）: 「アイデア、アップロードしたスケッチ、他のゲームのリミックス」から始められる。できたゲームを「プレイモード」で試し、「編集モード」で作り込む。<strong>「ブラシ」「図形」「コメント」でゲーム画面に直接書き込み</strong>、変更したい場所を指せる。公式のヒント: <strong>1件のメッセージにつき1〜2個の的を絞った変更</strong></li>
+              <li>公式にはどちらも<strong>無料で試せる</strong>とあるが、<strong>生成には、週ごとなどの上限</strong>がある。Playgroundは「ゲームの作成は順次開放中」で、無料の人は<strong>順番待ちの登録</strong>になる場合があると書かれている（教員は個人アカウントで作成画面が開けた）。もしあなたの画面で作れなかったら、慌てずに、隣の人の画面を一緒に見ながら、<strong>頼む文を一緒に考える</strong>役にまわる</li>
+            </ul>
+
+            <p><strong>使う前の約束（8分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-a12-rules">
+              <p class="vz-fig-title" id="cap-a12-rules">使う前の5つの約束</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="a12-rules-t a12-rules-d">
+                <title id="a12-rules-t">使う前の5つの約束</title>
+                <desc id="a12-rules-d">1 自分の名前・学校名・連絡先など、個人情報を入れない。2 他の人の顔写真や、権利のあるキャラクター・ロゴ・作品を入れない。3 作ったゲームは公開しない。Playgroundは下書きのまま、Pillowfortは共有リンクを作らない。4 生成には回数の上限があるので、まとめて1回で頼まず、1つずつ頼む。5 AIが作ったゲームは、バグや想像の補いがあるので、自分の目で確かめる。</desc>
+                <rect class="box-purple" x="8" y="8" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 個人情報を入れない</text>
+                <text class="t-sm" x="22" y="48">名前・学校名・連絡先・顔写真</text>
+                <rect class="box-purple" x="8" y="66" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="86">2 他の人の物を入れない</text>
+                <text class="t-sm" x="22" y="106">他人の写真・キャラクター・ロゴ・作品</text>
+                <rect class="box-purple" x="8" y="124" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="144">3 今日は公開しない</text>
+                <text class="t-sm" x="22" y="164">下書きのまま。共有リンクも作らない</text>
+                <rect class="box-purple" x="8" y="182" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="202">4 回数に上限がある</text>
+                <text class="t-sm" x="22" y="222">1回に1〜2個の変更。まとめて頼まない</text>
+                <rect class="box-white box-key" x="8" y="240" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="260">5 出力は、自分の目で確かめる</text>
+                <text class="t-sm" x="22" y="280">バグ・想像の補いが入りうる</text>
+                <rect class="band" x="8" y="298" width="344" height="24" rx="8"/>
+                <text class="t-c t-sm" x="180" y="314">1〜3は、Pillowfortの公式ヘルプにも同じ注意</text>
+              </svg>
+              <figcaption>1・2・5は、Pillowfortの公式ヘルプに書かれている注意です。3・4は、授業の約束です。</figcaption>
+            </figure>
+            <ul>
+              <li>理由: 公式ヘルプは「プロンプト、チャット、アップロードには、機密情報、センシティブな情報、個人情報を含めないでください」と書いている。<strong>入れた文章は、サービスに送られる</strong>ので、学校のアカウントや本名を使わずに済む内容にする</li>
+              <li>公開しない理由: Playgroundは、公開や限定公開にするとき、<strong>年齢制限（IARC）の質問票</strong>に答える手続きがある。Pillowfortは、共有リンクを知っている人が、遊べる（リミックスをオンにすると、コードも写される）。今日は<strong>どちらも出さない</strong>で、自分の画面で完結させる</li>
+              <li>個人のGoogleアカウントを使うこと自体を、したくない人は、<strong>隣の人の画面を見て、頼む文を一緒に考える</strong>形でよい。評価に差はつけない</li>
+            </ul>
+
+            <p><strong>ログインして、作成画面を開く（10分）</strong></p>
+            <ul>
+              <li><strong>Playground</strong>: <a href="https://playground.google/" target="_blank" rel="noopener">playground.google</a>を開き、<strong>個人のGoogleアカウント</strong>でログイン。<strong>Google Play Gamesプロフィール</strong>の作成か接続を求められる（公式: ゲームの履歴やリーダーボードの表示名に使う。リーダーボードに載せたくないときは、プロフィールの設定で無効にできる）。作成画面は、ログインして「作成」から開く</li>
+              <li><strong>Pillowfort</strong>: <a href="https://labs.google.com/pillowfort/about?hl=ja" target="_blank" rel="noopener">labs.google.com/pillowfort</a>を開き、Cookieの案内は読んで選び、個人のGoogleアカウントでログイン（公式: 18歳以上・日本を含む提供国・個人のGoogleアカウントが条件。本校の学生は全員18歳以上）</li>
+              <li>画面のボタン名や配置が、このページと違ったら、<strong>画面の表示を優先</strong>する（試験運用版のため、変わることがある）。分からなければ、講師に声をかける</li>
+            </ul>
+
+            <p><strong>同じ計画を、1つ書く（7分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-a12-plan">
+              <p class="vz-fig-title" id="cap-a12-plan">1つの計画を、2つに渡す</p>
+              <svg class="vz-svg" viewBox="0 0 360 300" role="img" aria-labelledby="a12-plan-t a12-plan-d">
+                <title id="a12-plan-t">同じ計画を2つのツールに渡す</title>
+                <desc id="a12-plan-d">作るもの・画面に出るもの・作らないもの・確かめ方の4項目で書いた計画を1つ作る。同じ計画を、まずPlaygroundに渡して最大2周、次にPillowfortに渡して最大2周する。最後に、2つの記録を見比べる。</desc>
+                <rect class="box-white box-key" x="8" y="8" width="344" height="82" rx="10"/>
+                <text class="t-b" x="22" y="30">計画の4項目（1つだけ書く）</text>
+                <text class="t-sm" x="22" y="52">作るもの／画面に出るもの</text>
+                <text class="t-sm" x="22" y="72">作らないもの／確かめ方</text>
+                <line class="line" x1="100" y1="92" x2="100" y2="108" marker-end="url(#mk-s)"/>
+                <line class="line" x1="260" y1="92" x2="260" y2="108" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="8" y="110" width="166" height="76" rx="10"/>
+                <text class="t-b" x="20" y="132">Playground</text>
+                <text class="t-sm" x="20" y="154">文章だけで渡す</text>
+                <text class="t-sm" x="20" y="174">最大2周</text>
+                <rect class="box-purple" x="186" y="110" width="166" height="76" rx="10"/>
+                <text class="t-b" x="198" y="132">Pillowfort</text>
+                <text class="t-sm" x="198" y="154">文章＋描き込みも使う</text>
+                <text class="t-sm" x="198" y="174">最大2周</text>
+                <line class="line" x1="100" y1="188" x2="100" y2="204" marker-end="url(#mk-s)"/>
+                <line class="line" x1="260" y1="188" x2="260" y2="204" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="8" y="206" width="344" height="46" rx="10"/>
+                <text class="t-b" x="22" y="226">周回ログを2つ書き、見比べる</text>
+                <text class="t-sm" x="22" y="244">◎△✕と「AIが想像で補った所」を残す</text>
+                <rect class="band" x="8" y="262" width="344" height="26" rx="8"/>
+                <text class="t-c t-sm" x="180" y="280">計画が同じだから、道具のちがいが見える</text>
+              </svg>
+              <figcaption>計画を<strong>1つに固定</strong>するのが、比べる土台です。計画を2回作り直すと、何が原因か分かりません。</figcaption>
+            </figure>
+            <ul>
+              <li>お題は<strong>自由</strong>。自分の作品のテーマを小さなゲームにしてもよいし、新しく考えてもよい。<strong>1画面・1人用・2D</strong>の、小さいものにする（生成に時間がかかるため）。迷ったら、公式ヘルプの例にならって、「落ちてくる食材をキャッチして、焦げたトーストをよける」でもよい</li>
+              <li>
+                <p>計画の4項目の型（第8回と同じ。ここに、記入例を入れてある）</p>
+                <button class="copy-md-btn" data-md-source="plan-game-w12">
+                  <span class="btn-icon"></span> 計画の型をコピー
+                </button>
+<pre id="plan-game-w12" class="md-preview">【作るもの】落ちてくる食材をキャッチするゲーム（1人用・2D・1画面）
+【画面に出るもの】かご／落ちてくる食材と焦げたトースト／スコア／残りの命3つ
+【作らないもの】ステージの追加・音楽・複数人で遊ぶ機能
+【確かめ方】①左右キーでかごが動く ②食材を取ると+1点 ③焦げたトーストを取ると命が1つ減る ④命が0で「ゲームオーバー」が出る</pre>
+              </li>
+              <li>書けたら、<strong>確かめ方が、画面で言えるか</strong>を見る（「楽しい」「かっこいい」は、画面では言えない）。言えなければ、直す。<strong>「作らないもの」を1つ以上</strong>書く。これが、あとで「AIが補った所」と見比べる基準になる</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>Playgroundに計画を渡し、最大2周で作る</h3>
+          <div class="timeline-body">
+            <p><strong>1周目を頼む（15分）</strong></p>
+            <ul>
+              <li>作成画面の入力欄に、次の文を貼り、続けて計画を貼って生成する（公式: 作成画面には、ガイド付きのフローもある。<strong>今日は、計画を書いてあるので、文章で渡す</strong>。ガイド付きを試したい人は、あとで1つだけ試してよい）</li>
+              <li>
+                <p>Playgroundに送る文（今日の計画を、最後に貼る）</p>
+                <button class="copy-md-btn" data-md-source="send-pg-w12">
+                  <span class="btn-icon"></span> Playgroundへ渡す文をコピー
+                </button>
+<pre id="send-pg-w12" class="md-preview">次の計画のとおりに、ブラウザで遊べる小さなゲームを1つ作ってください。
+計画にないことは、足さないでください。
+「作らないもの」は、入れないでください。
+
+（ここに、今日の計画を貼る）</pre>
+              </li>
+              <li>生成には<strong>時間がかかる</strong>ことがある。待っている間は、<strong>計画の「確かめ方」を、もう一度読む</strong>。途中で止めたくなったら、チャットの横の<strong>停止ボタン</strong>で止められる（公式: 部分的な生成に使ったクレジットは差し引かれない。作成クレジットが完全に差し引かれるのは、コンパイルが成功したときだけ。失敗やタイムアウトのときは払い戻される）</li>
+            </ul>
+
+            <p><strong>確かめて、◎△✕を決める（10分）</strong></p>
+            <ul>
+              <li>できたゲームを<strong>自分で遊ぶ</strong>。計画の「確かめ方」の①②③④を、<strong>1つずつ</strong>操作して、◎（計画どおり）・△（ずれた）・✕（できない・壊れた）を付ける。AIが「できました」と言っても、<strong>自分の目で見て</strong>決める</li>
+              <li><strong>AIが想像で補った所</strong>を探す。計画に書いていないのに入っていたもの（音楽、背景の絵、効果音、スコアのルール、タイトル画面など）を、メモする。公式ヘルプは、「プロンプトに詳細が含まれていない場合、ゲームの一部（メニュー、効果音、背景アート、スコアのルールなど）を想像で補うことがある」と書いている</li>
+              <li>補われた所は、<strong>良い補い</strong>（そのまま使いたい）か<strong>困る補い</strong>（計画の「作らないもの」に反する・遊びにくい）かを、自分で決める。これが<strong>第10回の「人が見る場所」</strong>にあたる</li>
+            </ul>
+
+            <p><strong>2周目（10分。◎なら、しなくてよい）</strong></p>
+            <ul>
+              <li>◎なら、そこで止めてよい。△✕なら、<strong>ずれた所を1つだけ</strong>、直す頼みにする。「前は＿＿だったのに、今は＿＿になる」の形で、画面の言葉で書く。困る補いがあれば、「<strong>＿＿は、入れないでください</strong>」と、<strong>作らないものを書き足して</strong>頼む</li>
+              <li><strong>回数の上限（2周）</strong>に来たら、止めて、止める条件に届かなかった理由を見る。止まるのも、ループの設計のうち</li>
+            </ul>
+
+            <p><strong>周回ログを書く（5分）</strong></p>
+            <ul>
+              <li>
+                <p>今日の周回ログの型（Playgroundでも、あとのPillowfortでも、同じ型で書く）</p>
+                <button class="copy-md-btn" data-md-source="log-w12">
+                  <span class="btn-icon"></span> 周回ログの型をコピー
+                </button>
+<pre id="log-w12" class="md-preview">【道具】Playground ／ Pillowfort
+【周回】1周目 ／ 2周目
+【頼んだ文（要点）】
+【確かめ方の結果】①◎△✕ ②◎△✕ ③◎△✕ ④◎△✕
+【AIが想像で補った所】（頼んでいないのに入っていたもの。良い補い／困る補い）
+【次にどうするか】続ける ／ 直す ／ 止める（理由）
+【今日、一番効いた決めごと】1周の大きさ ／ 止める条件 ／ 人が見る場所</pre>
+              </li>
+              <li>ゲームは<strong>公開しない</strong>（下書きのまま。「公開」ボタンは押さない）。うまくできたものを見せたい人は、<strong>画面を、講師や隣の人に見せる</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分（授業時間に含めない）</span>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>Pillowfortに同じ計画を渡し、画面に描き込みながら最大2周で作る</h3>
+          <div class="timeline-body">
+            <p><strong>1周目を頼む（15分）</strong></p>
+            <ul>
+              <li>Pillowfortで、<strong>新しいゲームを作り始め</strong>、1限に書いた<strong>同じ計画</strong>を渡す。公式には、始め方が2つある: ①自分の言葉で説明する（または画像・スケッチをアップロードする）②<strong>「ガイド付き作成」</strong>をオンにして、コンセプト・ルール・見た目の簡単な質問に答える。<strong>今日は、①（計画を貼る）</strong>を基本とし、ガイド付き作成を使う人は、<strong>質問への答えに、計画の言葉を使う</strong></li>
+              <li>
+                <p>Pillowfortに送る文（今日の計画を、最後に貼る）</p>
+                <button class="copy-md-btn" data-md-source="send-pf-w12">
+                  <span class="btn-icon"></span> Pillowfortへ渡す文をコピー
+                </button>
+<pre id="send-pf-w12" class="md-preview">次の計画のとおりに、ブラウザで遊べる小さなゲームを1つ作ってください。
+計画にないことは、足さないでください。
+「作らないもの」は、入れないでください。
+
+（ここに、今日の計画を貼る）</pre>
+              </li>
+              <li>公式: <strong>最初の生成には、長い時間がかかることがある</strong>。待っている間も、<strong>エージェントとのチャットは続けられる</strong>。待つ間に、1限の記録（Playgroundの周回ログ）を見直す</li>
+              <li>自分で描いたスケッチ（または自分のイラスト）を使いたい人は、<strong>1枚だけ</strong>アップロードしてよい（任意）。公式: <strong>自分のアートのみ</strong>、被写体は1つ、背景は無地がうまくいく。<strong>実在の人物の写真・他人の作品・キャラクターは入れない</strong>。アップロードした画像は、モデルの学習に使われないと公式に書かれている</li>
+            </ul>
+
+            <p><strong>確かめて、◎△✕を決める（10分）</strong></p>
+            <ul>
+              <li>最初のゲームができたら、<strong>「プレイモード」</strong>で遊び、計画の「確かめ方」を1つずつ◎△✕にする。公式には<strong>「プレイテスト」</strong>もある（生成のあとに、バグを見つけるために使える）</li>
+              <li>ここでも、<strong>AIが想像で補った所</strong>を探して、メモする。Playgroundの記録と、<strong>同じ物が補われたか</strong>、<strong>別の物が補われたか</strong>を、見比べる</li>
+            </ul>
+
+            <figure class="vz-fig" aria-labelledby="cap-a12-draw">
+              <p class="vz-fig-title" id="cap-a12-draw">画面で指す、という頼み方</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="a12-draw-t a12-draw-d">
+                <title id="a12-draw-t">ゲーム画面に直接描き込んで頼む例</title>
+                <desc id="a12-draw-d">ゲームの画面を止める。ゲームの画面の中で、直したい場所である命の表示のまわりを、図形ツールの丸で囲む。コメントツールで、そこに「命が減ったときの表示を、もっと目立たせて」と書く。そのうえで、チャットに、文章でも、短く頼む。文章だけで説明するときに必要な、どこのことかの説明が、いらなくなる。</desc>
+                <rect class="box-white" x="8" y="8" width="344" height="196" rx="10"/>
+                <text class="t-sm" x="20" y="30">ゲーム画面（止めた状態）</text>
+                <rect class="box-purple" x="24" y="42" width="312" height="150" rx="6"/>
+                <text class="t-sm" x="38" y="66">スコア：3</text>
+                <ellipse cx="270" cy="62" rx="52" ry="20" fill="none" stroke="#c0392b" stroke-width="3"/>
+                <text class="t-sm" x="226" y="67">♥ ♥ ♡</text>
+                <text class="t-sm" x="38" y="120">🍞　🍎　🍞</text>
+                <text class="t-sm" x="150" y="174">🧺</text>
+                <line class="line" x1="270" y1="84" x2="270" y2="112" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="170" y="114" width="158" height="38" rx="8"/>
+                <text class="t-sm" x="180" y="130">コメント：命が減った</text>
+                <text class="t-sm" x="180" y="145">とき、目立たせて</text>
+                <line class="line" x1="180" y1="206" x2="180" y2="216" marker-end="url(#mk-s)"/>
+                <rect class="box-purple" x="8" y="218" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="240">丸で場所を指して、短い文を足す</text>
+                <text class="t-sm" x="22" y="260">「どこのこと？」を、文章で説明しなくてよい</text>
+                <rect class="band" x="8" y="282" width="344" height="40" rx="8"/>
+                <text class="t-c t-sm" x="180" y="300">文章だけだと伝えにくかった所が、</text>
+                <text class="t-c t-sm" x="180" y="316">指すと伝わりやすくなる（のかを、試す）</text>
+              </svg>
+              <figcaption>Pillowfortの公式説明にある「ブラシ」「図形」「コメント」の使い方の一例です。<strong>実際に伝わりやすくなるかは、各自の記録で確かめる</strong>点が、今日の問いです。</figcaption>
+            </figure>
+
+            <p><strong>2周目：画面に描き込んで直す（15分。◎なら、しなくてよい）</strong></p>
+            <ul>
+              <li>△✕があれば、<strong>ずれた所を1つだけ</strong>選ぶ。ゲームを止めて、<strong>「ブラシ」「図形」「コメント」のどれかで、その場所を指し</strong>、短い文を添えて頼む（公式の使い方: 調整したい箇所を、Pillowfortに正確に伝える）。<strong>Playgroundで、文章だけで直したときの文</strong>と、見比べる</li>
+              <li>◎が出ていれば、<strong>描き込みを1回だけ試してよい</strong>（好きな所を1つ指して、小さな直しを頼む）。直した結果が、計画の確かめ方を壊していないか（<strong>前からある機能の確認</strong>）も、遊んで見る</li>
+              <li><strong>回数の上限（2周）</strong>を守る。上限に来たら、止めて、止める条件に届かなかった理由を見る</li>
+            </ul>
+
+            <p><strong>周回ログを書く（5分）</strong></p>
+            <ul>
+              <li>1限と同じ「周回ログの型」で、Pillowfortの記録を書く。<strong>今回だけの欄</strong>として、「文章だけのときより、描き込んだときのほうが、伝わったか（○／△／×とその理由）」を1行足す</li>
+              <li>共有リンクは、<strong>作らない</strong>（作るときは、リンクを知っている人が、個人のGoogleアカウントで遊べる状態になる。リミックスは既定でオフ）。<strong>もし作ってしまったら</strong>、「マイ プロジェクト」から、いつでも共有の公開を止められる（公式）</li>
+              <li>時間が余った人: 公式の<strong>ショーケース</strong>にあるサンプルのゲーム（「プリズムガーデン」など）を<strong>1つ遊び、「リミックス」</strong>で、自分用のコピーをつくって、どこが変えられるかを見る（任意）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>2つの記録を比べ、頼み先のメモに足し、自分の作品の仕上げに戻る</h3>
+          <div class="timeline-body">
+            <p><strong>2つの記録を、比べる（10分）</strong></p>
+            <ul>
+              <li>1限と2限の周回ログを並べ、次のメモを書く。<strong>正解はない</strong>。自分の記録の言葉で書く</li>
+              <li>
+                <p>比べるメモの型</p>
+                <button class="copy-md-btn" data-md-source="compare-w12">
+                  <span class="btn-icon"></span> 比べるメモの型をコピー
+                </button>
+<pre id="compare-w12" class="md-preview">【同じ計画を渡して、同じだったこと】
+【ちがったこと（できあがり・補われた物・直しやすさ・待ち時間）】
+【文章だけ（Playground）で、伝えやすかったこと／伝えにくかったこと】
+【画面に描き込む（Pillowfort）で、伝わりやすくなったこと／変わらなかったこと】
+【どちらの周回でも、一番効いた決めごと】1周の大きさ ／ 止める条件 ／ 人が見る場所
+【頼み先のメモに足す1行】「＿＿のときは、＿＿で頼む」</pre>
+              </li>
+              <li>隣の人と、書いた1行（最後の欄）を<strong>1分ずつ</strong>伝え合ってもよい（任意。相手の画面は見せなくてよい）</li>
+              <li>このメモの最後の1行を、<strong>頼み先のメモ</strong>に書き足す（例:「見た目の直しは、画面で指すほうが伝わる」「作らないものを、最初の計画に書くと、補いが減る」。<strong>自分の記録から出た言葉</strong>にする。今回の結果が、他の人や他の日の結果と同じとは限らない）</li>
+            </ul>
+
+            <p><strong>第11回に決めた計画で、自分の作品の仕上げに戻る（15分・1周まで）</strong></p>
+            <ul>
+              <li>第11回の最後に書いた<strong>第12回の短い計画</strong>（直す／足す／言葉を整える、のどれか1つ。確かめ方と回数の上限つき）を読み、<strong>今日の気づき</strong>（作らないものを先に書く・補った所を見る・直す所を1つに絞る）を<strong>1つ</strong>、計画に足してから、<strong>最大1周</strong>やる</li>
+              <li>agyの人は、足す前の版を<strong>コピーしてから</strong>始める（第11回と同じ。<code>default</code>モードのまま、差分を読んでから承認する）。Buildの人は、足す前のコードをメモに貼っておく（Versionsで戻せるかは未確認のまま）</li>
+              <li>送ったら、<strong>確かめ方（①足した所②前からある機能）</strong>を、自分の目で見て、◎△✕を決める。◎で止める。△✕なら、<strong>直さずに、原因の切り分け（計画・送り方・AIのぶれ）を1行書く</strong>（次の回の最初に使う）</li>
+              <li>周回ログに、1行足す。作品は、<strong>動く状態で</strong>終える</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>次回予告と今日の振り返り</h3>
+          <div class="timeline-body">
+            <ul>
+              <!-- 親ページ ai-communication-2.html Week 13 「最終調整・対話ログ整理」と同期 -->
+              <li>次回（第13回）: <strong>最終調整・対話ログ整理</strong>——「どう伝えたら何ができたか」を、記録から言葉にする。今日の周回ログ2つと、比べるメモは、<strong>そのまま素材になる</strong>。実名や個人情報が、記録に入っていないかも、確かめる</li>
+              <li>今日のキーワード「<strong>同じ計画で、道具を変えて見比べる</strong>」「<strong>AIが想像で補った所を、人が見る</strong>」「<strong>出さない</strong>（公開しない・個人情報を入れない）」を、口に出して言えるか確認して退出</li>
+              <li>作った2つのゲームは、<strong>公開していないこと</strong>を、自分で確かめる（Playgroundは下書き、Pillowfortは共有リンクなし）</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>指示メモに、今日の記録を保存する</strong>
+            <p>授業内で書ききれなかった人は、家で仕上げる。指示メモには、計画（4項目）・Playgroundの周回ログ・Pillowfortの周回ログ・比べるメモ・書き直した頼み先のメモ・自分の作品の仕上げの記録が入っている状態にする。<strong>実名・学校名・連絡先が入っていないか</strong>、もう一度見る。個人のGoogleアカウントを使わなかった人は、隣の人と一緒に考えた「頼む文」と、見て気づいたことを書く。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>公開していないかを、確かめる</strong>
+            <p>PlaygroundとPillowfortに、もう一度ログインし、<strong>作ったゲームが、下書き（Playground）・共有なし（Pillowfort）</strong>のままか、見ておく。見せたいゲームが特にあるなら、それは第14回の発表の素材にできる（公開するかは、そのとき、自分で決める）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <ul>
+        <li><a href="https://playground.google/helpcenter" target="_blank" rel="noopener">ヘルプセンター — Playground（公式）</a> — 提供国・年齢・無料枠・公開の状態・年齢制限（IARC）の説明（確認日 2026-12-07）</li>
+        <li><a href="https://labs.google.com/pillowfort/help?hl=ja" target="_blank" rel="noopener">Pillowfort ヘルプ（Google Labs 公式）</a> — 使い方・提供国と年齢・上限・共有とリミックス・個人情報の注意（確認日 2026-12-07）</li>
+        <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/" target="_blank" rel="noopener">Try Pillowfort, an experimental game creation tool built with game creators（Google公式ブログ、2026-12-03）</a> — Pillowfortの発表（英語）</li>
+        <li><a href="https://policies.google.com/terms/generative-ai/use-policy?hl=ja" target="_blank" rel="noopener">生成 AI の使用禁止ポリシー（Google）</a> — どちらのツールにも適用される、入れてはいけない内容の決まり</li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week11.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第11回 自分のプロジェクトを育てる②</span>
+      </a>
+      <a href="../ai-communication-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">AIコミュニケーション基礎 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第13回（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
