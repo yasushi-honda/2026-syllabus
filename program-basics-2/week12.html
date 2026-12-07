@@ -13,7 +13,7 @@
 <body>
   <div class="grain-overlay"></div>
 
-  <!-- 公式情報確認: 2026-12-07（QRコード作成サイト qr.quel.jp の操作を、実画面で確認（入力欄「URLをQRコードにします」→「作成する」→作成後の画面にQRが出る→「ダウンロードする」（PNG））。サイトの案内の「作成後は必ず読み取って確認」「https://は省略せずに入力」「QRコードに有効期限はない」も原文で確認。GitHub Pagesの手順は、前期第5回・後期第4回と同じ内容の再掲。①スマホで押しやすいボタンの大きさ: W3C「WCAG 2.2 Understanding 2.5.8 Target Size (Minimum)」は24×24 CSSピクセル、「2.5.5 Target Size (Enhanced)」は44×44ピクセル（どちらも原文で確認）。授業では、余裕のある44pxを目安にする。②参考リンクのMDN 3ページ（メディアクエリーの使用／meta name=viewport 属性値／max-width）とChrome DevToolsのデバイスモードのページの生存とタイトルを確認。③教材のCSS（はみ出し・押しにくさ・列の数・折り返し）は、第8回の骨組み（game.html・shop.html）に当てたページを、幅375pxの画面で実行して確認した結果を、本文の「成功の目安」に書いた。④「確認シート6項目」「症状→原因→直し方」「公開前の4点検」は授業用の整理で、公式の分類ではない。未確認: 学生のスマホ（iPhone・Android）での実機の見え方、学校のネットワークからGitHub Pagesが開けるか。第6〜11回の授業結果は未反映） -->
+  <!-- 公式情報確認: 2026-12-07（QRコード作成サイト qr.quel.jp の操作を、実画面で確認（入力欄「URLをQRコードにします」→「作成する」→作成後の画面にQRが出る→「ダウンロードする」（PNG））。サイトの案内の「作成後は必ず読み取って確認」「https://は省略せずに入力」「QRコードに有効期限はない」も原文で確認。GitHub Pagesの手順は、前期第5回・後期第4回と同じ内容の再掲。①スマホで押しやすいボタンの大きさ: W3C「WCAG 2.2 Understanding 2.5.8 Target Size (Minimum)」は24×24 CSSピクセル、「2.5.5 Target Size (Enhanced)」は44×44ピクセル（どちらも原文で確認）。授業では、余裕のある44pxを目安にする。②参考リンクのMDN 3ページ（メディアクエリーの使用／meta name=viewport 属性値／max-width）とChrome DevToolsのデバイスモードのページの生存とタイトルを確認。③教材のCSS（はみ出し・押しにくさ・列の数・折り返し）は、第8回の骨組み（game.html・shop.html）に当てたページを、幅375pxの画面で実行して確認した結果を、本文の「成功の目安」に書いた。④「確認シート6項目」「症状→原因→直し方」「公開前の4点検」は授業用の整理で、公式の分類ではない。⑤練習ゲーム「レスポンシブ修理ハンター」（responsive-game.html、2026-12-08追加）は、全ステージ・全選択肢の合否を、ブラウザで実測して想定と一致を確認済み（幅375px・320px）。未確認: 学生のスマホ（iPhone・Android）での実機の見え方、学校のネットワークからGitHub Pagesが開けるか。第6〜11回の授業結果は未反映） -->
   <header class="page-header page-header--blue">
     <div class="container">
       <nav class="breadcrumb">
@@ -75,7 +75,7 @@
       <h2>この回のゴール</h2>
       <ul>
         <li>自分の作品の<strong>公開URL</strong>を、スマホで開き、<strong>確認シートの6項目</strong>で◎△✕を付けられる</li>
-        <li>崩れを見つけたとき、<strong>症状→原因→直し方</strong>の順にたどり、<strong>CSSを1つ書いて</strong>直せる</li>
+        <li>崩れを見つけたとき、<strong>症状→原因→直し方</strong>の順にたどり、<strong>CSSを1つ書いて</strong>直せる（ゲーム「レスポンシブ修理ハンター」で練習する）</li>
         <li>直した結果を、<strong>push → 公開URLの反映 → スマホで再確認</strong>まで、自分で回せる</li>
         <li>公開する前に、<strong>名前・素材の出典・鍵（パスワードやAPIキー）</strong>が入っていないかを、自分で点検できる</li>
         <li><code>plan.md</code>に、できたことと<strong>第13回に回す残り</strong>を書ける（🎯ミニ完成②）</li>
@@ -243,7 +243,7 @@
           </div>
           <h3>なぜ崩れるかを知り、症状→原因→直し方で1つ直す</h3>
           <div class="timeline-body">
-            <p><strong>なぜPCとスマホで、見え方がちがうか（10分）</strong></p>
+            <p><strong>なぜPCとスマホで、見え方がちがうか（7分）</strong></p>
             <ul>
               <li>PCのブラウザの画面は幅が広く（<code>1280px</code>など）、スマホは狭い（<code>360〜414px</code>くらい）。同じCSSでも、<strong>画面の幅が変わると、収まらないものが出る</strong></li>
               <li>前期第5回の復習: <code>&lt;head&gt;</code>に次の1行があると、スマホが<strong>端末の実際の幅</strong>で表示する（なければ、PC向けのページを縮めて見せようとして、文字が小さくなる）。第8回の骨組みには入っているので、<strong>自分の<code>game.html</code>（<code>shop.html</code>）の<code>&lt;head&gt;</code>にあるか</strong>を、まず見る（<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Guides/Viewport_meta_element" target="_blank" rel="noopener">MDN — meta name="viewport" 属性値</a>）</li>
@@ -256,7 +256,7 @@
               </li>
             </ul>
 
-            <p><strong>症状→原因→直し方（15分）</strong></p>
+            <p><strong>症状→原因→直し方を知り、ゲームで直す練習をする（25分）</strong></p>
             <figure class="vz-fig" aria-labelledby="cap-w12-diag">
               <p class="vz-fig-title" id="cap-w12-diag">症状から、直し方を探す</p>
               <svg class="vz-svg" viewBox="0 0 360 342" role="img" aria-labelledby="w12-diag-t w12-diag-d">
@@ -285,6 +285,18 @@
               </svg>
               <figcaption>授業用の整理です。<strong>自分の作品に出た症状だけ</strong>、選んで直します。全部を直そうとしない。</figcaption>
             </figure>
+            <p><strong>直し方を練習するゲーム「レスポンシブ修理ハンター」（上の25分のうち、約15分）</strong></p>
+            <div class="demo-cta demo-cta--blue">
+              <p class="demo-cta__heading">🎮 レスポンシブ修理ハンター（1人用の練習ゲーム）</p>
+              <p class="demo-cta__body"><strong>スマホで崩れた画面</strong>（幅375pxと320px）が出ます。<strong>直し方（CSS）を選ぶ</strong>と、その場で画面に当たり、<strong>はみ出し・ボタンの高さ・マスの幅</strong>を自動で測って、直ったかが分かります。<strong>ステージ1〜4</strong>は、上の図の型を1つずつ（はみ出す・押しにくい・並びが窮屈・帯が崩れる）。<strong>ステージ5</strong>は、4つ全部入りの画面を、<strong>自分でCSSを書いて</strong>直します。<strong>ステージ1から順に、1人で</strong>遊びます。入力した内容はどこにも送信・保存されません。</p>
+              <a href="responsive-game.html" class="demo-cta__link">→ ゲームを開く</a>
+            </div>
+            <ul>
+              <li>ゲームの目的は、<strong>測る → 原因を探す → 1つずつ直す → もう一度測る</strong>の順に慣れること。ステージ1〜3を全員、<strong>ステージ4・5は、早く終わった人</strong>から（時間が足りなければ、自分の作品の直しを優先してよい）</li>
+              <li>正解は<strong>1つとは限らない</strong>（ステージ3は、3列でも2列でもよい）。<strong>間違いの選択肢も押して</strong>、測定の×が何を教えてくれるかを見ると、理由が分かる（点数は、間違えた回数だけ減るが、学ぶ価値のほうが大きい）</li>
+              <li>遊んだあと、自分の作品の確認シートの△✕を、<strong>ゲームと同じ順</strong>で見る。下の「各症状の直し方」は、自分の作品に使うときの<strong>見本</strong></li>
+            </ul>
+            <p><strong>自分の作品に使う型（確認しながら）</strong></p>
             <ul>
               <li>確認シートの△✕のうち、<strong>一番困るものを1つだけ</strong>選ぶ。上の図の1〜5のどれに近いかを探す（どれにも当てはまらなければ、講師に声をかける）</li>
               <li>各症状の直し方（<code>&lt;style&gt;</code>の<strong>末尾</strong>に足す。元のCSSは消さない。戻せるように）:</li>
@@ -326,7 +338,7 @@
               <li>1つ足すたびに、<strong>DevToolsのレスポンシブモード（幅375）</strong>で見て、よければスマホでも確かめる。Codespacesのプレビューで<strong>強制再読み込み</strong>（<code>Ctrl</code>/<code>Cmd</code> + <code>Shift</code> + <code>R</code>）をしないと、古い表示のままのことがある</li>
             </ul>
 
-            <p><strong>症状を1つ直す（25分）</strong></p>
+            <p><strong>自分の作品の症状を、1つ直す（18分）</strong></p>
             <ul>
               <li>選んだ1つを、上の直し方で直す。<strong>直す前に</strong>、<code>game.html</code>（<code>shop.html</code>）を、コピーして残しておくか、<code>commit</code>しておく（戻せるように）</li>
               <li><strong>成功の目安</strong>（第8回の骨組みに、上のCSSを当てて、幅375pxの画面で測った結果）: 骨組みのままなら、盤面（<code>.holes</code>）は<strong>3列</strong>、商品一覧（<code>.shop</code>）は<strong>2列</strong>で、横にはみ出さない。そこに<code>width: 600px</code>の箱を置くと、横に<strong>616px</strong>まで広がって、横にスクロールする。<code>width: 100%; max-width: 600px;</code>にすると<strong>375pxに収まる</strong>。商品の「カートに入れる」ボタンは、そのままだと高さ<strong>約25px</strong>で、<code>min-height: 44px</code>を足すと<strong>44px</strong>になる。<strong>自分で変えた部分</strong>（画像・固定幅の箱・長い文字）が、崩れの原因になりやすい</li>
