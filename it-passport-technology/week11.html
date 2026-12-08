@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="../styles.css?v=26">
 </head>
 <body data-furigana="furigana/week11.json">
-  <!-- 公式情報確認: 2026-12-08 (IPA「ITパスポート試験シラバス Ver.6.5」の「離散数学」（2進数の表現・基数変換・2進数の加算や減算・表現可能な数値の範囲、論理演算、活用例のAND・OR・NOT・XORを使った条件検索）、「応用数学」の統計（用語例: 平均値・中央値・最頻値・標準偏差・分散ほか）、「情報に関する理論」の情報量の単位（ビット・バイト・接頭語）、「経営情報分析手法」（用語例: SWOT分析・PPM・VRIO分析・3C分析ほか）を、PDFからテキスト化して原文照合）。令和7年度 公開問題 問4（本文の例題）は、問題冊子（画像PDF）のページ画像を目視して原文転記し、解答例PDFで正答（エ）を照合。令和7年度・令和6年度の公開問題の全100問をページ画像から文字起こしして調べたが、2進数・16進数・論理演算・統計（平均・中央値）を直接問う問は見つからなかった（令和6年度の問83は確率、問69はRAID5で範囲外）。そのため、これらの例題は授業用の自作で、各例題に「自作」と書いてある。
+  <!-- 公式情報確認: 2026-12-08 (IPA「ITパスポート試験シラバス Ver.6.5」の「離散数学」（2進数の表現・基数変換・2進数の加算や減算・表現可能な数値の範囲、論理演算、活用例のAND・OR・NOT・XORを使った条件検索）、「応用数学」の統計（用語例: 平均値・中央値・最頻値・標準偏差・分散ほか）、「情報に関する理論」の情報量の単位（ビット・バイト・接頭語）、「経営情報分析手法」（用語例: SWOT分析・PPM・VRIO分析・3C分析ほか）を、PDFからテキスト化して原文照合）。令和7年度 公開問題 問4（本文の例題）は、問題冊子（画像PDF）のページ画像を目視して原文転記し、解答例PDFで正答（エ）を照合。令和7年度・令和6年度の公開問題（各100問、計200問）をページ画像から文字起こし（macOS Vision。誤認識を含む）して調べたが、2進数・16進数・論理演算・統計（平均・中央値）を直接問う問は見つからなかった（令和6年度の問83は確率、問69はRAID5で範囲外。令和6年度の問85は、2進数を整数に直す擬似言語のプログラムを読む問で、基数変換の知識は使うが基数変換そのものを問うものではなく、第12回で扱う）。そのため、これらの例題は授業用の自作で、各例題に「自作」と書いてある。
        本文のやさしい言い換え（公的資料の逐語引用ではない）: 2進数・16進数の位取りと変換の説明、ビットとバイトと表せる数、論理演算の真理値表、平均値・中央値・最頻値・標準偏差の説明、SWOT分析の4つの欄の説明、PPM・VRIO分析・3C分析の一言の説明（シラバスは用語例と活用例だけを書いており、定義文はほとんど書いていない）。確認テスト・練習クイズ・フォームの解説は、この言い換えのまま。
-       書かなかったこと: 2進数の引き算（補数）、負の数の表し方、小数の2進数表現、論理演算の集合・ベン図の詳しい説明（集合は名前だけ）、分散・標準偏差の計算（名前と意味だけ）、偏差値・相関係数・回帰分析（名前も出さない）、PPMの4つの区分の詳しい説明、プログラムの動きを追う問（第12回で扱う）。 -->
+       書かなかったこと: 2進数の引き算（補数）、負の数の表し方、小数の2進数表現、集合・ベン図（シラバスの離散数学の項目だが、今回は扱わない）、分散・標準偏差の計算（名前と意味だけ）、偏差値・相関係数・回帰分析（名前も出さない）、PPMの4つの区分の詳しい説明、プログラムの動きを追う問（第12回で扱う）。 -->
   <!-- 挿絵4枚（images/week11-story-1〜4.jpg）は、画像生成AI（Gemini 3.1 Flash Image）で作った架空の場面のイラスト（2026-12-08）。画像内に文字・実在の人物や企業のロゴは含めない。Aさん=第2〜9回と同じ設定の架空の人物（画風は毎回少し違う）。カフェも架空 -->
   <!-- 用語カードの13語は、フォーム「ITパスポート 第11回 今回覚えた用語」の選択肢と一致。ゲーム term-shooter.html の第11回データ（TERM_SETS[11]）は、stage1=2進数・16進数・ビット・バイト・論理積・論理和・否定、stage2=排他的論理和・平均値・中央値・最頻値・標準偏差・SWOT分析に、第10回の中間テストで正答率が低かった差分バックアップ・複合主キー・ITガバナンス・請負契約の復習を加えたもの -->
   <div class="grain-overlay"></div>
@@ -105,7 +105,7 @@
         <li><span translate="no">論理積（AND）</span>・<span translate="no">論理和（OR）</span>・<span translate="no">否定（NOT）</span>・<span translate="no">排他的論理和（XOR）</span>の結果を、<strong>真理値表</strong>で言える。<span translate="no">AND</span>・<span translate="no">OR</span>・<span translate="no">NOT</span>を使った<strong>条件検索</strong>が分かる</li>
         <li><span translate="no">平均値</span>・<span translate="no">中央値</span>・<span translate="no">最頻値</span>を、数字の集まりから求められる。極端な値があるとき、<strong>平均値と中央値がどう違うか</strong>を言える。<span translate="no">標準偏差</span>が「ばらつき」を表す数だと分かる</li>
         <li><span translate="no">SWOT分析</span>の4つの欄（強み・弱み・機会・脅威）を、<strong>内側か外側か、プラスかマイナスか</strong>で分けられる</li>
-        <li>前回の中間テストで正答率が低かった内容（<span translate="no">ITガバナンス</span>・生体認証・差分バックアップ・複合主キー・システム監査）を、別の聞き方で確かめる</li>
+        <li>前回の中間テストで正答率が低かった内容（<span translate="no">ITガバナンス</span>・バイオメトリクス認証（生体認証）・差分バックアップ・複合主キー・システム監査）を、別の聞き方で確かめる</li>
       </ul>
     </div>
 
@@ -342,7 +342,7 @@
               </svg>
               <figcaption><span translate="no">n</span>ビットで、2を<span translate="no">n</span>回かけた数だけ、違うものを区別できる。8ビットなら、0〜255の256通り。</figcaption>
             </figure>
-            <p><strong>接頭語</strong>（せっとうご）：大きな量を短く書くための記号。ふつう、<span translate="no">k</span>（キロ）＝1000倍、<span translate="no">M</span>（メガ）＝100万倍、<span translate="no">G</span>（ギガ）＝10億倍、<span translate="no">T</span>（テラ）＝1兆倍の意味で使う。問題文に断り書きがあるときは、そのとおりに計算する。</p>
+            <p><strong>接頭語</strong>（せっとうご）：大きな量を短く書くための記号。ふつう、<span translate="no">k</span>（キロ）＝1000倍、<span translate="no">M</span>（メガ）＝100万倍、<span translate="no">G</span>（ギガ）＝10億倍、<span translate="no">T</span>（テラ）＝1兆倍の意味で使う（主なものだけ。ほかに、<span translate="no">P</span>（ペタ）や、小さい量を表す<span translate="no">m</span>（ミリ）・<span translate="no">μ</span>（マイクロ）などもある）。問題文に断り書きがあるときは、そのとおりに計算する。</p>
             <div class="exam-q">
               <p class="exam-q-text">【例題④】1バイトは8ビットである。8ビットで表せる情報は、何通りか。</p>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span>8通り</span></div>
@@ -352,7 +352,7 @@
               <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない）</p>
               <details class="exam-q-answer">
                 <summary>自分で選んだあとに、答えと解説を見る</summary>
-                <p><strong>正解：エ</strong>（型：1ビットごとに、2通りずつ増える。2を8回かける）。2×2×2×2×2×2×2×2＝256。0から数えて、0〜255の256通り。ウの255は、いちばん大きい数（最大値）で、通りの数ではない。</p>
+                <p><strong>正解：エ</strong>（型：1ビット増えるごとに、通りの数が2倍になる。2を8回かける）。2×2×2×2×2×2×2×2＝256。0から数えて、0〜255の256通り。ウの255は、いちばん大きい数（最大値）で、通りの数ではない。</p>
               </details>
             </div>
 
@@ -434,7 +434,7 @@
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">A OR B</span>（論理和）</span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">A XOR B</span>（排他的論理和）</span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">NOT B</span>（Bの否定）</span></div>
-              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない。公開問題には、この形の問は見つからなかった）</p>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない。確認した公開問題（令和6・7年度）には、この形の問は見つからなかった）</p>
               <details class="exam-q-answer">
                 <summary>自分で選んだあとに、答えと解説を見る</summary>
                 <p><strong>正解：ア</strong>（型：Aに1、Bに0を入れて、1つずつ真理値表で確かめる）。<span translate="no">A AND B</span>＝1 と 0 → 0（両方が1ではない）。<span translate="no">A OR B</span>＝1 と 0 → 1。<span translate="no">A XOR B</span>＝1 と 0 → 1（違う）。<span translate="no">NOT B</span>＝0の逆で1。</p>
@@ -481,22 +481,22 @@
             <p>ふだんの売れ方を知りたいときは、極端な値に引っぱられにくい<strong>中央値</strong>のほうが、実感に近い。ただし、どれが「よい」と決まっているわけではない。目的によって、使い分ける。</p>
             <p><strong><span translate="no">標準偏差</span></strong>は、データの<strong>ばらつきの大きさ</strong>を表す数（今日は名前と意味だけ。計算は扱わない）。値が平均の近くに集まっていると小さく、平均から遠くに散らばっていると大きくなる。同じ平均でも、ばらつきが違うことがある。</p>
             <div class="exam-q">
-              <p class="exam-q-text">【例題⑥】ある店の、5日間の来店客数は 10、12、12、14、52 だった。この5日間の来店客数の、中央値と平均値の組合せはどれか。</p>
-              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span>中央値：12　平均値：12</span></div>
-              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span>中央値：12　平均値：20</span></div>
-              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span>中央値：14　平均値：20</span></div>
-              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span>中央値：14　平均値：12</span></div>
-              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない。公開問題には、この形の問は見つからなかった）</p>
+              <p class="exam-q-text">【例題⑥】ある店の、5日間の来店客数は 10、12、12、14、52 だった。この5日間の来店客数の、<span translate="no">中央値</span>と<span translate="no">平均値</span>の組合せはどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">中央値</span>：12　<span translate="no">平均値</span>：12</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">中央値</span>：12　<span translate="no">平均値</span>：20</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">中央値</span>：14　<span translate="no">平均値</span>：20</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">中央値</span>：14　<span translate="no">平均値</span>：12</span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない。確認した公開問題（令和6・7年度）には、この形の問は見つからなかった）</p>
               <details class="exam-q-answer">
                 <summary>自分で選んだあとに、答えと解説を見る</summary>
                 <p><strong>正解：イ</strong>（型：並べ替えて真ん中を探す。足して個数で割る）。10、12、12、14、52 はすでに小さい順。3番目の値は12なので、中央値は12。平均値は、（10＋12＋12＋14＋52）÷5＝100÷5＝20。52という極端な値があるので、平均値（20）が、中央値（12）より大きくなる。</p>
               </details>
             </div>
 
-            <p><strong>🎮 ゲーム②（約15分）</strong>：2限前半の用語（<span translate="no">排他的論理和・平均値・中央値・最頻値・標準偏差</span>）と、<span translate="no">SWOT分析</span>の名前、それに、第10回の中間テストで正答率が低かった用語（<span translate="no">差分バックアップ・複合主キー・ITガバナンス・請負契約</span>）の復習。合わせて10語。</p>
+            <p><strong>🎮 ゲーム②（約15分）</strong>：2限前半の用語（<span translate="no">排他的論理和・平均値・中央値・最頻値・標準偏差</span>）と、<span translate="no">SWOT分析</span>の名前、それに、第10回の中間テストで正答率が低かった用語（<span translate="no">差分バックアップ・複合主キー・ITガバナンス・請負契約</span>）の復習。合わせて10語。<strong>この4語は、このページの用語カードにはない</strong>。間違えたときは、ゲームの最後の画面に出る意味の説明で確かめる（<span translate="no">差分バックアップ・複合主キー</span>は復習テストの解説にも出る）。</p>
             <div class="demo-cta demo-cta--amber">
               <p class="demo-cta__heading">🎮 用語シューティング ステージ2</p>
-              <p class="demo-cta__body">ステージ1より、的の落ちる速さが速くなります。最後に出る「間違えた用語」の一覧を、用語カードで確かめます。</p>
+              <p class="demo-cta__body">ステージ1より、的の落ちる速さが速くなります。最後に出る「間違えた用語」の一覧（意味つき）で確かめます。一覧の用語は、用語カードでも確かめられます（用語カードにない4語は、一覧の意味で確かめます）。</p>
               <a href="term-shooter.html?w=11&amp;stage=2" class="demo-cta__link">→ ステージ2を開く</a>
               <div class="qr-box qr-box--inline qr-box--pc">
                 <a class="qr-box__zoom" href="qr/week11-game-stage2.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
@@ -550,9 +550,9 @@
                 <text class="t-sm" x="214" y="198">チェーン店ができる</text>
                 <text class="t-sm t-c" x="201" y="256">例は、この教材の説明用</text>
               </svg>
-              <figcaption><strong>強み・弱み</strong>は、自社の中のこと。<strong>機会・脅威</strong>は、自社の外のこと（景気・競合・法律・流行など）。自社で変えられるのは、内側。外側は、変えられないので、備える。</figcaption>
+              <figcaption><strong>強み・弱み</strong>は、自社の中のこと。<strong>機会・脅威</strong>は、自社の外のこと（景気・競合・法律・流行など）。自社で変えられるのは、内側。外側は、自社では変えにくいので、備える。</figcaption>
             </figure>
-            <p>4つの欄を埋めたら、組み合わせて考える。たとえば、「強み（ケーキの味）」を、「機会（新しいマンション）」に生かして、住民向けのケーキの予約販売を始める。「弱み（席が少ない）」と「脅威（大手チェーン店）」が重なる点（持ち帰りに力を入れる、など）を、どう避けるかも考える。<strong>「数字を読む（統計）」→「整理する（SWOT）」→「決める」</strong>が、データを活用する流れ。</p>
+            <p>4つの欄を埋めたら、組み合わせて考える。たとえば、「強み（ケーキの味）」を、「機会（新しいマンション）」に生かして、住民向けのケーキの予約販売を始める。「弱み（席が少ない）」と「脅威（大手チェーン店）」が重なると、いちばん危ない。その被害を小さくする方法（たとえば、席が少なくても売れる、持ち帰りの商品を増やす）も考える。<strong>「数字を読む（統計）」→「整理する（SWOT）」→「決める」</strong>が、データを活用する流れ。</p>
             <p><strong>ほかの分析手法（名前と一言だけ）</strong>：IPAのシラバスは、経営情報分析手法の用語例として、<span translate="no">SWOT分析</span>・<span translate="no">PPM</span>・<span translate="no">VRIO分析</span>・<span translate="no">3C分析</span>などを挙げている（確認日：2026-12-08）。次の過去問の選択肢にも出てくる。</p>
             <ul>
               <li><strong><span translate="no">PPM</span></strong>：事業や製品を、市場の成長率などで分類して、お金や人をどこに回すかを考える手法</li>
