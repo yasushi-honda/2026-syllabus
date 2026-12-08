@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第11回 コンピュータの数とデータの読み方 | ITパスポート テクノロジー系</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=26">
+</head>
+<body data-furigana="furigana/week11.json">
+  <!-- 公式情報確認: 2026-12-08 (IPA「ITパスポート試験シラバス Ver.6.5」の「離散数学」（2進数の表現・基数変換・2進数の加算や減算・表現可能な数値の範囲、論理演算、活用例のAND・OR・NOT・XORを使った条件検索）、「応用数学」の統計（用語例: 平均値・中央値・最頻値・標準偏差・分散ほか）、「情報に関する理論」の情報量の単位（ビット・バイト・接頭語）、「経営情報分析手法」（用語例: SWOT分析・PPM・VRIO分析・3C分析ほか）を、PDFからテキスト化して原文照合）。令和7年度 公開問題 問4（本文の例題）は、問題冊子（画像PDF）のページ画像を目視して原文転記し、解答例PDFで正答（エ）を照合。令和7年度・令和6年度の公開問題の全100問をページ画像から文字起こしして調べたが、2進数・16進数・論理演算・統計（平均・中央値）を直接問う問は見つからなかった（令和6年度の問83は確率、問69はRAID5で範囲外）。そのため、これらの例題は授業用の自作で、各例題に「自作」と書いてある。
+       本文のやさしい言い換え（公的資料の逐語引用ではない）: 2進数・16進数の位取りと変換の説明、ビットとバイトと表せる数、論理演算の真理値表、平均値・中央値・最頻値・標準偏差の説明、SWOT分析の4つの欄の説明、PPM・VRIO分析・3C分析の一言の説明（シラバスは用語例と活用例だけを書いており、定義文はほとんど書いていない）。確認テスト・練習クイズ・フォームの解説は、この言い換えのまま。
+       書かなかったこと: 2進数の引き算（補数）、負の数の表し方、小数の2進数表現、論理演算の集合・ベン図の詳しい説明（集合は名前だけ）、分散・標準偏差の計算（名前と意味だけ）、偏差値・相関係数・回帰分析（名前も出さない）、PPMの4つの区分の詳しい説明、プログラムの動きを追う問（第12回で扱う）。 -->
+  <!-- 挿絵4枚（images/week11-story-1〜4.jpg）は、画像生成AI（Gemini 3.1 Flash Image）で作った架空の場面のイラスト（2026-12-08）。画像内に文字・実在の人物や企業のロゴは含めない。Aさん=第2〜9回と同じ設定の架空の人物（画風は毎回少し違う）。カフェも架空 -->
+  <!-- 用語カードの13語は、フォーム「ITパスポート 第11回 今回覚えた用語」の選択肢と一致。ゲーム term-shooter.html の第11回データ（TERM_SETS[11]）は、stage1=2進数・16進数・ビット・バイト・論理積・論理和・否定、stage2=排他的論理和・平均値・中央値・最頻値・標準偏差・SWOT分析に、第10回の中間テストで正答率が低かった差分バックアップ・複合主キー・ITガバナンス・請負契約の復習を加えたもの -->
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--amber">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../it-passport-technology.html">ITパスポート テクノロジー系</a>
+        <span>/</span>
+        <span>第11回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">コンピュータの数と<wbr>データの読み方</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 11</span>
+            <span class="page-badge">水曜 1・2限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-amber">
+
+    <div class="message-box">このページはブラウザの翻訳機能で母語に翻訳できます。ただし、試験に出る主な専門用語（例: <span translate="no">2進数</span>、<span translate="no">論理積</span>、<span translate="no">中央値</span>）は翻訳されないように設定しています。<strong>本番のITパスポート試験は日本語で行われる</strong>ので、専門用語は日本語のまま覚えてください。第10回の中間テストでは翻訳を使ってよいことにしましたが、今回の確認テストは、本番に近づけるため、翻訳なしで受けてみてください（使っても、点数には関係ありません）。</div>
+
+    <!-- 図解の矢印の部品（画面には表示されない） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week11-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week11-page.svg" alt="この第11回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+        <p class="qr-box__text">スマートフォンでも、ブラウザの翻訳が使えます。ゲームも、スマートフォンで遊べます。</p>
+      </div>
+    </div>
+
+    <div class="demo-cta demo-cta--amber">
+      <p class="demo-cta__heading">🎮 用語シューティング（1人用のゲーム）</p>
+      <p class="demo-cta__body">画面に出る<strong>「意味」に合う用語</strong>の的を撃つゲームです。授業の中で2回（ステージ1・ステージ2）遊びます。点数は記録されません。試験の点数とも関係なく、用語を覚えるための練習です。ゲームの画面も、ブラウザの翻訳で意味を母語にできます（用語は日本語のまま表示されます）。音は初めは出ません。</p>
+      <a href="term-shooter.html?w=11" class="demo-cta__link">→ ゲームを開く</a>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">カフェのAさんと一緒に、コンピュータが使う<strong>数の表し方</strong>（<span translate="no">2進数</span>・<span translate="no">16進数</span>・<span translate="no">ビット</span>・<span translate="no">バイト</span>）と、条件を組み合わせる<strong><span translate="no">論理演算</span></strong>（<span translate="no">AND</span>・<span translate="no">OR</span>・<span translate="no">NOT</span>・<span translate="no">XOR</span>）、数字の集まりから<strong>データの傾向を読む統計</strong>（<span translate="no">平均値</span>・<span translate="no">中央値</span>・<span translate="no">最頻値</span>）を学ぶ。最後に、データを読んだあとに戦略を考える<strong>経営戦略の分析手法</strong>（<span translate="no">SWOT分析</span>など）につなげる</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value"><span translate="no">2進数</span> / <span translate="no">16進数</span> / <span translate="no">ビット</span> / <span translate="no">バイト</span> / <span translate="no">論理積</span> / <span translate="no">論理和</span> / <span translate="no">否定</span> / <span translate="no">排他的論理和</span> / <span translate="no">平均値</span> / <span translate="no">中央値</span> / <span translate="no">最頻値</span> / <span translate="no">標準偏差</span> / <span translate="no">SWOT分析</span></div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">教科書（学研「ITパスポートをひとつひとつわかりやすく。」）のテクノロジ系 p.196-210 を読んでおく（ストラテジ系 p.068-070 も少し使う）。2限後半で、教科書の章末確認問題（p.211）を使うので、教科書を持ってくる。授業の最初に復習テスト、2限後半に確認テスト（1回目と、任意の2回目）、最後に用語カードのフォームを使う（学校のGoogleアカウント）。ゲームは、スマートフォンでもパソコンでも遊べる</div>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="このページの目次">
+      <ul class="vz-jump">
+        <li><a class="vz-chip" href="#sec-flow">授業の流れ</a></li>
+        <li><a class="vz-chip" href="#sec-terms">用語カード</a></li>
+        <li><a class="vz-chip" href="#sec-quiz">練習クイズ</a></li>
+        <li><a class="vz-chip" href="#sec-optional">任意の取り組み</a></li>
+        <li><a class="vz-chip" href="#sec-tip">就活ワンポイント</a></li>
+        <li><a class="vz-chip" href="#sec-tasks">課題</a></li>
+        <li><a class="vz-chip" href="#sec-refs">参考リンク</a></li>
+        <li><a class="vz-chip vz-chip--cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfYgerVZaUV_onhDq_oDKHzJWgv1EAetW8Fp6KKVWG_gApHMw/viewform" target="_blank" rel="noopener">第11回 今回覚えた用語を提出する ↗</a></li>
+        <li><a class="vz-chip vz-chip--cta" href="https://script.google.com/a/macros/i-seifu.jp/s/AKfycbwquVX4xkXNy47RkGjCUz6Xmc4GFaPLpPkSVuW6z--m5Yth88yilipCYUSanlTpQF9P/exec" target="_blank" rel="noopener">自分の成績を見る ↗</a></li>
+      </ul>
+    </nav>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li><span translate="no">2進数</span>と<span translate="no">16進数</span>を、<span translate="no">10進数</span>に直せる。<span translate="no">ビット</span>と<span translate="no">バイト</span>の関係（1バイト＝8ビット）と、<span translate="no">n</span>ビットで表せる数の数（2のn乗）が分かる</li>
+        <li><span translate="no">論理積（AND）</span>・<span translate="no">論理和（OR）</span>・<span translate="no">否定（NOT）</span>・<span translate="no">排他的論理和（XOR）</span>の結果を、<strong>真理値表</strong>で言える。<span translate="no">AND</span>・<span translate="no">OR</span>・<span translate="no">NOT</span>を使った<strong>条件検索</strong>が分かる</li>
+        <li><span translate="no">平均値</span>・<span translate="no">中央値</span>・<span translate="no">最頻値</span>を、数字の集まりから求められる。極端な値があるとき、<strong>平均値と中央値がどう違うか</strong>を言える。<span translate="no">標準偏差</span>が「ばらつき」を表す数だと分かる</li>
+        <li><span translate="no">SWOT分析</span>の4つの欄（強み・弱み・機会・脅威）を、<strong>内側か外側か、プラスかマイナスか</strong>で分けられる</li>
+        <li>前回の中間テストで正答率が低かった内容（<span translate="no">ITガバナンス</span>・生体認証・差分バックアップ・複合主キー・システム監査）を、別の聞き方で確かめる</li>
+      </ul>
+    </div>
+
+    <div class="syllabus-section" id="sec-flow">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。休憩10分は授業時間に含めません。🎮のブロックは、ゲームで遊ぶ時間です。</p>
+
+      <div class="vz-timebar">
+        <p class="vz-fig-title">180分の流れ（ブロックを押すと、その内容へ移動）</p>
+        <ol class="vz-timebar-track">
+          <li style="--w:40"><a class="vz-seg" href="#blk-1"><span class="vz-seg-time">40分</span><span class="vz-seg-name">復習テスト<br>2進数</span></a></li>
+          <li style="--w:50"><a class="vz-seg" href="#blk-2"><span class="vz-seg-time">50分</span><span class="vz-seg-name">16進数・ビット<br>🎮ゲーム①</span></a></li>
+          <li style="--w:10"><a class="vz-seg vz-seg--break"><span class="vz-seg-time">休憩</span><span class="vz-seg-name">10分</span></a></li>
+          <li style="--w:50"><a class="vz-seg" href="#blk-3"><span class="vz-seg-time">50分</span><span class="vz-seg-name">論理演算・統計<br>🎮ゲーム②</span></a></li>
+          <li style="--w:30"><a class="vz-seg" href="#blk-4"><span class="vz-seg-time">30分</span><span class="vz-seg-name">SWOT・p.211<br>確認テスト1回目</span></a></li>
+          <li style="--w:10"><a class="vz-seg" href="#blk-5"><span class="vz-seg-time">10分</span><span class="vz-seg-name">まとめ</span></a></li>
+        </ol>
+        <p class="vz-timebar-note">授業時間の合計は 40 + 50 + 50 + 30 + 10 = 180分（休憩を除く）</p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- ================= 1限 前半 ================= -->
+        <div class="timeline-block" id="blk-1">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>前回の復習テスト → 数とデータのストーリー → 今日の地図 → <span translate="no">2進数</span>（テクノロジ系：基礎理論 教科書 p.196-）</h3>
+          <div class="timeline-body">
+
+            <p><strong>前回の復習テスト（約10分：テスト約5分＋解説の確認約5分）</strong></p>
+            <p>前回（第10回）は中間テストで、確認テストはなかった。そのため、<strong>中間テストで正答率が低かった内容</strong>から、別の聞き方で5問出す（<span translate="no">ITガバナンス</span>・バイオメトリクス認証・差分バックアップ・複合主キー・システム監査）。中間テストの問題を、そのまま出すのではない。<strong>点数を競うものではない</strong>。覚えていることと、忘れていることを、自分で知るためのテスト。送信すると、点数と、正解・解説が表示される。そのあと、間違えた問題の解説を読む。分からないところは、隣の人か先生に聞く。</p>
+            <div class="vz-cta">
+              <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLScwi02VpVi8yAz3GbunpABe1gHDaekNiFPo4SkelmurG-6orQ/viewform" target="_blank" rel="noopener">第11回 復習テスト（前回分）を受ける（Googleフォーム）</a>
+            </div>
+
+            <p><strong>今日のストーリー：数とデータを、読む（約6分）</strong></p>
+            <p>駅前のカフェを開いたAさん（架空の話）は、これまでレジ、ネットワーク、名簿を、パソコンで整えてきた。今回は、パソコンの中の「数」と、お店の「数字」を、読めるようになりたい。</p>
+            <ol class="vz-steps">
+              <li class="vz-step"><img class="vz-step-img" src="images/week11-story-1.jpg" alt="カフェの事務室で、Aさんがノートパソコンの画面を見ている。画面には、点灯したランプと消えたランプが一列に並んでいる。机の上の小さなロボットが、指を2本立てて見守っている。" width="800" height="597" loading="lazy"><b>1. パソコンの中は、ランプの点灯と消灯</b>パソコンの中では、すべての情報が、「ついている／消えている」の2つの状態で表されている。その数の表し方が、<strong><span translate="no">2進数</span></strong>。</li>
+              <li class="vz-step"><img class="vz-step-img" src="images/week11-story-2.jpg" alt="Aさんが、タブレットを持って、笑顔で画面を指している。画面には、2つの円が重なった図があり、重なった部分が黄色くなっている。" width="800" height="597" loading="lazy"><b>2. 名簿を、2つの条件で絞る</b>お客さんの名簿から、「駅前に住んでいて、かつ、先月来た人」だけを探したい。条件をつなぐ<strong><span translate="no">論理演算</span></strong>の話。</li>
+              <li class="vz-step"><img class="vz-step-img" src="images/week11-story-3.jpg" alt="Aさんが、壁の画面の棒グラフを見て、不思議そうな顔をしている。5本の棒のうち、4本は低く、1本だけがとても高い。手前のトレーにはケーキが並んでいる。" width="800" height="597" loading="lazy"><b>3. ケーキの売上の「平均」が、変</b>5日間のケーキの売上を見ると、1日だけ、ものすごく売れた日がある。平均を見ても、ふだんの売れ方が分からない。<strong>統計</strong>（<span translate="no">平均値</span>・<span translate="no">中央値</span>・<span translate="no">最頻値</span>）の話。</li>
+              <li class="vz-step"><img class="vz-step-img" src="images/week11-story-4.jpg" alt="Aさんが、4つに区切られた白い板の前に立っている。4つの区画には、力こぶ、割れたカップ、朝日、雨雲の絵が描かれている。Aさんは、考えながら、笑顔でそれを見ている。" width="800" height="597" loading="lazy"><b>4. データを読んだら、次の一手を考える</b>数字を読んだあとは、お店をどうするかを決めたい。強みと弱み、まわりの追い風と向かい風を整理する<strong><span translate="no">SWOT分析</span></strong>の話。</li>
+            </ol>
+            <p class="lesson-note">1は1限前半と1限後半、2・3は2限前半、4は2限後半で学ぶ。順番に、Aさんの困りごとを解決していく。</p>
+
+            <p><strong>今日の地図（約3分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-map">
+              <p class="vz-fig-title" id="cap-w11-map">数の表し方から、戦略まで</p>
+              <svg class="vz-svg" viewBox="0 0 360 288" role="img" aria-labelledby="w11-map-t w11-map-d">
+                <title id="w11-map-t">今日の地図：数の表し方から、戦略まで</title>
+                <desc id="w11-map-d">上から順に、1 2進数とビット・バイト、2 16進数、3 論理演算（AND・OR・NOT・XOR）、4 統計（平均値・中央値・最頻値・標準偏差）、5 SWOT分析。最後に確認テスト。</desc>
+                <line class="line" x1="22" y1="30" x2="22" y2="258"/>
+                <rect class="box-white" x="2" y="6" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="30" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="35">1</text>
+                <text class="t-b" x="44" y="27">コンピュータの数の表し方</text>
+                <text class="t-sm" x="44" y="45" translate="no">2進数・ビット・バイト</text>
+                <rect class="box-white" x="2" y="62" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="86" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="91">2</text>
+                <text class="t-b" x="44" y="83">短く書く数の表し方</text>
+                <text class="t-sm" x="44" y="101" translate="no">16進数</text>
+                <rect class="box-white" x="2" y="118" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="142" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="147">3</text>
+                <text class="t-b" x="44" y="139">条件をつなぐ</text>
+                <text class="t-sm" x="44" y="157" translate="no">論理演算（AND・OR・NOT・XOR）</text>
+                <rect class="box-white" x="2" y="174" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="198" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="203">4</text>
+                <text class="t-b" x="44" y="195">数字の集まりから傾向を読む</text>
+                <text class="t-sm" x="44" y="213" translate="no">平均値・中央値・最頻値・標準偏差</text>
+                <rect class="box-white" x="2" y="230" width="356" height="48" rx="8"/>
+                <circle class="dot-orange" cx="22" cy="254" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="259">5</text>
+                <text class="t-b" x="44" y="251">読んだあとに、戦略を考える</text>
+                <text class="t-sm" x="44" y="269" translate="no">SWOT分析</text>
+              </svg>
+              <figcaption>1は1限、2〜3は1限後半と2限前半、4は2限前半、5は2限後半で学ぶ。2限後半は、確認テストもある。</figcaption>
+            </figure>
+
+            <p><strong>① <span translate="no">2進数</span>：0と1だけで数を表す（約21分、教科書 p.196-）</strong></p>
+            <p>私たちがふだん使う数は、0〜9の10種類の数字を使う<strong><span translate="no">10進数</span></strong>。10になると、位が1つ上がる。ところが、コンピュータの中の部品は、「電気が流れている／流れていない」の2つの状態しか区別できない。そこで、<strong>0と1の2種類の数字だけ</strong>で数を表す。これが<strong><span translate="no">2進数</span></strong>。2になると、位が1つ上がる。IPAのシラバスは、2進数の表現・基数変換の方法・2進数の加算や減算・表現可能な数値の範囲を、この分野の範囲にしている（確認日：2026-12-08）。</p>
+            <p>2進数は、右から順に、<strong>1・2・4・8</strong>（2を何回かかけた数）の位をもつ。10進数は、右から順に、1・10・100の位。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-bin">
+              <p class="vz-fig-title" id="cap-w11-bin"><span translate="no">2進数</span>の位取り：1011 は、10進数の 11</p>
+              <svg class="vz-svg" viewBox="0 0 360 214" role="img" aria-labelledby="w11-bin-t w11-bin-d">
+                <title id="w11-bin-t">2進数の位取り：1011は10進数の11</title>
+                <desc id="w11-bin-d">4つの箱が横に並ぶ。上の段は位の重みで、左から8、4、2、1。下の段は2進数の数字で、左から1、0、1、1。1がついている位の重みを足すと、8足す2足す1で、11になる。</desc>
+                <text class="t-b" x="180" y="22" text-anchor="middle">位の重み（右から 1・2・4・8）</text>
+                <rect class="box-blue" x="16" y="34" width="76" height="40" rx="6"/>
+                <rect class="box-blue" x="100" y="34" width="76" height="40" rx="6"/>
+                <rect class="box-blue" x="184" y="34" width="76" height="40" rx="6"/>
+                <rect class="box-blue" x="268" y="34" width="76" height="40" rx="6"/>
+                <text class="t-b t-c" x="54" y="60">8</text>
+                <text class="t-b t-c" x="138" y="60">4</text>
+                <text class="t-b t-c" x="222" y="60">2</text>
+                <text class="t-b t-c" x="306" y="60">1</text>
+                <text class="t-sm" x="180" y="96" text-anchor="middle" translate="no">2進数の数字（0か1）</text>
+                <rect class="box-orange" x="16" y="106" width="76" height="40" rx="6"/>
+                <rect class="box-white" x="100" y="106" width="76" height="40" rx="6"/>
+                <rect class="box-orange" x="184" y="106" width="76" height="40" rx="6"/>
+                <rect class="box-orange" x="268" y="106" width="76" height="40" rx="6"/>
+                <text class="t-b t-c" x="54" y="132">1</text>
+                <text class="t-b t-c" x="138" y="132">0</text>
+                <text class="t-b t-c" x="222" y="132">1</text>
+                <text class="t-b t-c" x="306" y="132">1</text>
+                <text class="t-b" x="180" y="176" text-anchor="middle">1の位だけ足す：8 ＋ 2 ＋ 1</text>
+                <text class="t-b" x="180" y="202" text-anchor="middle">＝ 11（10進数）</text>
+              </svg>
+              <figcaption>1がついている位の「重み」を足す。0の位は、足さない。</figcaption>
+            </figure>
+            <p><strong>2進数 → 10進数</strong>：1がついている位の重みを足す（上の図）。<strong>10進数 → 2進数</strong>：大きい位から順に、「その重みを引けるか」を考える。引けたら1、引けなければ0。たとえば13は、8を引ける（1）→残り5。4を引ける（1）→残り1。2は引けない（0）。1を引ける（1）。だから、<strong>1101</strong>。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題①】10進数の13を、2進数で表したものはどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">1011</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">1100</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">1101</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">1110</span></span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない。公開問題には、この形の問は見つからなかった）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：ウ</strong>（型：選択肢の2進数を、10進数に直して確かめる）。13 ＝ 8 ＋ 4 ＋ 1。8の位が1、4の位が1、2の位が0、1の位が1なので、<span translate="no">1101</span>。確かめ：<span translate="no">1101</span> を10進数に直すと、8＋4＋0＋1＝13。アは11、イは12、エは14。</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 1限 後半 ================= -->
+        <div class="timeline-block" id="blk-2">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>2進数の足し算 → <span translate="no">16進数</span> → <span translate="no">ビット</span>と<span translate="no">バイト</span> → 🎮ゲーム①（テクノロジ系：基礎理論・情報量の単位 教科書 p.196-）</h3>
+          <div class="timeline-body">
+
+            <p><strong>② 2進数の足し算（約8分）</strong></p>
+            <p>2進数の足し算は、10進数と同じやり方で、位ごとに足す。ちがうのは、<strong>1＋1 ＝ 10（2進数）</strong>になること。10進数で、5＋5が「10」になって、位が1つ上がるのと、同じ。位が上がることを<strong>繰り上がり</strong>という。</p>
+            <ul>
+              <li>0 ＋ 0 ＝ 0、 0 ＋ 1 ＝ 1、 1 ＋ 0 ＝ 1</li>
+              <li><strong>1 ＋ 1 ＝ 10</strong>（その位は0で、1つ上の位に1を繰り上げる）</li>
+            </ul>
+            <p>たとえば、<span translate="no">0110</span>（10進数の6）＋ <span translate="no">0011</span>（10進数の3）。右の位から順に、0＋1＝1。次の位は、1＋1＝10 なので、0を書いて、1を繰り上げる。その次の位は、1（繰り上がり）＋1＋0＝10 なので、0を書いて、1を繰り上げる。いちばん左の位は、1（繰り上がり）＋0＋0＝1。答えは <span translate="no">1001</span>（10進数の9）。6＋3＝9 と合う。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題②】2進数の <span translate="no">0101</span> と <span translate="no">0011</span> を足した結果を、2進数で表したものはどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">0110</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">0111</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">1000</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">1001</span></span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：ウ</strong>（型：10進数に直して計算し、答えを2進数に戻して確かめる）。<span translate="no">0101</span> は5、<span translate="no">0011</span> は3。5＋3＝8。8を2進数で書くと、8の位が1で、あとは0なので <span translate="no">1000</span>。位ごとに足しても同じ：1の位は1＋1＝10（0を書いて繰り上げ）、2の位は0＋1＋繰り上がり1＝10（0を書いて繰り上げ）、4の位は1＋0＋繰り上がり1＝10（0を書いて繰り上げ）、8の位は繰り上がりの1。</p>
+              </details>
+            </div>
+
+            <p><strong>③ <span translate="no">16進数</span>：2進数を、短く書く（約12分、教科書 p.196-）</strong></p>
+            <p>2進数は、桁（けた）が長くなる。たとえば、10進数の 172 は、2進数で <span translate="no">10101100</span>（8けた）。長いと、読み間違えやすい。そこで、<strong>2進数の4けたを、1文字にまとめて</strong>書く方法が、<strong><span translate="no">16進数</span></strong>。16になると、位が1つ上がる。数字が16種類ほしいので、<strong>0〜9のあとに、<span translate="no">A</span>〜<span translate="no">F</span></strong>（Aが10、Bが11、…、Fが15）を使う。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-hex">
+              <p class="vz-fig-title" id="cap-w11-hex"><span translate="no">2進数</span>の4けた ＝ <span translate="no">16進数</span>の1文字</p>
+              <svg class="vz-svg" viewBox="0 0 360 252" role="img" aria-labelledby="w11-hex-t w11-hex-d">
+                <title id="w11-hex-t">2進数の4けたは、16進数の1文字</title>
+                <desc id="w11-hex-d">上に、16進数の文字と10進数の対応：Aは10、Bは11、Cは12、Dは13、Eは14、Fは15。下に、2進数の 10101100 を4けたずつに区切ると、1010 と 1100。1010は10なのでA、1100は12なのでC。だから16進数ではAC。</desc>
+                <text class="t-b" x="180" y="22" text-anchor="middle">0〜9のあとは A〜F</text>
+                <rect class="box-blue" x="6" y="32" width="54" height="52" rx="6"/>
+                <rect class="box-blue" x="66" y="32" width="54" height="52" rx="6"/>
+                <rect class="box-blue" x="126" y="32" width="54" height="52" rx="6"/>
+                <rect class="box-blue" x="186" y="32" width="54" height="52" rx="6"/>
+                <rect class="box-blue" x="246" y="32" width="54" height="52" rx="6"/>
+                <rect class="box-blue" x="306" y="32" width="48" height="52" rx="6"/>
+                <text class="t-b t-c" x="33" y="56" translate="no">A</text><text class="t-sm t-c" x="33" y="75">＝10</text>
+                <text class="t-b t-c" x="93" y="56" translate="no">B</text><text class="t-sm t-c" x="93" y="75">＝11</text>
+                <text class="t-b t-c" x="153" y="56" translate="no">C</text><text class="t-sm t-c" x="153" y="75">＝12</text>
+                <text class="t-b t-c" x="213" y="56" translate="no">D</text><text class="t-sm t-c" x="213" y="75">＝13</text>
+                <text class="t-b t-c" x="273" y="56" translate="no">E</text><text class="t-sm t-c" x="273" y="75">＝14</text>
+                <text class="t-b t-c" x="330" y="56" translate="no">F</text><text class="t-sm t-c" x="330" y="75">＝15</text>
+                <text class="t-b" x="180" y="116" text-anchor="middle">2進数を、4けたずつに区切る</text>
+                <rect class="box-white" x="16" y="128" width="148" height="44" rx="6"/>
+                <rect class="box-white" x="196" y="128" width="148" height="44" rx="6"/>
+                <text class="t-b t-c" x="90" y="156" translate="no">1010</text>
+                <text class="t-b t-c" x="270" y="156" translate="no">1100</text>
+                <line class="line-orange" x1="90" y1="172" x2="90" y2="192" marker-end="url(#mk-sm)"/>
+                <line class="line-orange" x1="270" y1="172" x2="270" y2="192" marker-end="url(#mk-sm)"/>
+                <rect class="box-orange" x="16" y="196" width="148" height="44" rx="6"/>
+                <rect class="box-orange" x="196" y="196" width="148" height="44" rx="6"/>
+                <text class="t-b t-c" x="90" y="224" translate="no">A（＝10）</text>
+                <text class="t-b t-c" x="270" y="224" translate="no">C（＝12）</text>
+              </svg>
+              <figcaption>2進数の <span translate="no">10101100</span> は、4けたずつに区切って、16進数の <span translate="no">AC</span>。16進数は、2進数を短く書く方法。</figcaption>
+            </figure>
+            <p><strong>16進数 → 10進数</strong>：右から順に、1・16 の位。たとえば <span translate="no">2F</span> は、16が2つ、1が15個（Fは15）なので、2×16＋15＝47。<strong>10進数の172</strong>は、16が10個（A）で160、残りが12（C）なので、<span translate="no">AC</span>。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題③】2進数の <span translate="no">11110000</span> を、16進数で表したものはどれか。ただし、16進数のFは10進数の15を表す。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">0F</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">F0</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">FF</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">00</span></span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：イ</strong>（型：4けたずつに区切って、1文字ずつ直す）。<span translate="no">1111 0000</span> と区切る。<span translate="no">1111</span> は 8＋4＋2＋1＝15 なのでF。<span translate="no">0000</span> は0。だから <span translate="no">F0</span>。左の4けたが先、右の4けたが後。アは左右が逆。</p>
+              </details>
+            </div>
+
+            <p><strong>④ <span translate="no">ビット</span>と<span translate="no">バイト</span>：情報の量を表す（約10分、教科書 p.196-）</strong></p>
+            <p>2進数の1けた（0か1）が、情報の最小の単位で、<strong>1<span translate="no">ビット</span></strong>。8ビットまとめたものが、<strong>1<span translate="no">バイト</span></strong>。文字や数字の量は、バイトで表すことが多い。IPAのシラバスは、ビット・バイトなどの情報量と、接頭語（k・M・G・Tなど）を使った表し方を、範囲にしている（確認日：2026-12-08）。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-bit">
+              <p class="vz-fig-title" id="cap-w11-bit"><span translate="no">ビット</span>が増えると、表せる数が2倍になる</p>
+              <svg class="vz-svg" viewBox="0 0 360 236" role="img" aria-labelledby="w11-bit-t w11-bit-d">
+                <title id="w11-bit-t">ビットが増えると、表せる数が2倍になる</title>
+                <desc id="w11-bit-d">上に、8つの小さな箱が並び、全部で1バイトで8ビット。下の表は、1ビットで2通り、2ビットで4通り、3ビットで8通り、8ビットで256通り（0から255）。</desc>
+                <text class="t-b" x="180" y="22" text-anchor="middle">1バイト ＝ 8ビット</text>
+                <rect class="box-orange" x="12" y="32" width="36" height="36" rx="4"/>
+                <rect class="box-orange" x="55" y="32" width="36" height="36" rx="4"/>
+                <rect class="box-orange" x="98" y="32" width="36" height="36" rx="4"/>
+                <rect class="box-orange" x="141" y="32" width="36" height="36" rx="4"/>
+                <rect class="box-orange" x="184" y="32" width="36" height="36" rx="4"/>
+                <rect class="box-orange" x="227" y="32" width="36" height="36" rx="4"/>
+                <rect class="box-orange" x="270" y="32" width="36" height="36" rx="4"/>
+                <rect class="box-orange" x="313" y="32" width="36" height="36" rx="4"/>
+                <text class="t-sm t-c" x="180" y="92">1つの箱が、1ビット（0か1）</text>
+                <rect class="box-white" x="6" y="108" width="348" height="122" rx="8"/>
+                <text class="t-b" x="24" y="132">1ビット</text><text class="t-b" x="230" y="132" text-anchor="end">2通り</text>
+                <text class="t-b" x="24" y="158">2ビット</text><text class="t-b" x="230" y="158" text-anchor="end">4通り</text>
+                <text class="t-b" x="24" y="184">3ビット</text><text class="t-b" x="230" y="184" text-anchor="end">8通り</text>
+                <text class="t-b" x="24" y="214">8ビット</text><text class="t-b" x="230" y="214" text-anchor="end">256通り</text>
+                <text class="t-sm" x="246" y="132">2の1乗</text>
+                <text class="t-sm" x="246" y="158">2の2乗</text>
+                <text class="t-sm" x="246" y="184">2の3乗</text>
+                <text class="t-sm" x="246" y="214">2の8乗</text>
+              </svg>
+              <figcaption><span translate="no">n</span>ビットで、2を<span translate="no">n</span>回かけた数だけ、違うものを区別できる。8ビットなら、0〜255の256通り。</figcaption>
+            </figure>
+            <p><strong>接頭語</strong>（せっとうご）：大きな量を短く書くための記号。ふつう、<span translate="no">k</span>（キロ）＝1000倍、<span translate="no">M</span>（メガ）＝100万倍、<span translate="no">G</span>（ギガ）＝10億倍、<span translate="no">T</span>（テラ）＝1兆倍の意味で使う。問題文に断り書きがあるときは、そのとおりに計算する。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題④】1バイトは8ビットである。8ビットで表せる情報は、何通りか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span>8通り</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span>64通り</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span>255通り</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span>256通り</span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：エ</strong>（型：1ビットごとに、2通りずつ増える。2を8回かける）。2×2×2×2×2×2×2×2＝256。0から数えて、0〜255の256通り。ウの255は、いちばん大きい数（最大値）で、通りの数ではない。</p>
+              </details>
+            </div>
+
+            <p><strong>🎮 ゲーム①（約15分）</strong>：ここまでの7語（<span translate="no">2進数・16進数・ビット・バイト・論理積・論理和・否定</span>）を、ゲームで確かめる。論理積・論理和・否定は、次の2限前半で学ぶ。先に名前だけ覚えておくと、あとで楽になる。</p>
+            <div class="demo-cta demo-cta--amber">
+              <p class="demo-cta__heading">🎮 用語シューティング ステージ1</p>
+              <p class="demo-cta__body">スマートフォンでも遊べます。最後に出る「間違えた用語」の一覧を、用語カードで確かめます。</p>
+              <a href="term-shooter.html?w=11&amp;stage=1" class="demo-cta__link">→ ステージ1を開く</a>
+              <div class="qr-box qr-box--inline qr-box--pc">
+                <a class="qr-box__zoom" href="qr/week11-game-stage1.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+                  <img class="qr-box__img" src="qr/week11-game-stage1.svg" alt="ゲームのステージ1を、スマートフォンで開くQRコード。" width="140" height="140">
+                </a>
+                <div class="qr-box__body">
+                  <p class="qr-box__text">スマートフォンのカメラで読み取ると、ステージ1が開きます。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 休憩 ================= -->
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+        </div>
+
+        <!-- ================= 2限 前半 ================= -->
+        <div class="timeline-block" id="blk-3">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3><span translate="no">論理演算</span> → 統計（<span translate="no">平均値</span>・<span translate="no">中央値</span>・<span translate="no">最頻値</span>） → 🎮ゲーム②（テクノロジ系：基礎理論 教科書 p.196-210）</h3>
+          <div class="timeline-body">
+
+            <p><strong>⑤ <span translate="no">論理演算</span>：条件を組み合わせる（約18分、教科書 p.196-）</strong></p>
+            <p>Aさんの困りごと2。名簿から「駅前に住んでいる<strong>かつ</strong>、先月来た人」を探したい。このように、<strong>「真（1）」か「偽（0）」かの2つの値</strong>を組み合わせて、新しい「真」か「偽」を作る計算が、<strong><span translate="no">論理演算</span></strong>。結果を、すべての組み合わせについて表にしたものが、<strong>真理値表</strong>（しんりちひょう）。IPAのシラバスは、<span translate="no">AND</span>・<span translate="no">OR</span>・<span translate="no">NOT</span>・<span translate="no">XOR</span>（排他的論理和）を使った条件検索を、活用例にしている（確認日：2026-12-08）。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-logic">
+              <p class="vz-fig-title" id="cap-w11-logic">4つの論理演算の真理値表</p>
+              <svg class="vz-svg" viewBox="0 0 360 292" role="img" aria-labelledby="w11-logic-t w11-logic-d">
+                <title id="w11-logic-t">4つの論理演算の真理値表</title>
+                <desc id="w11-logic-d">AND（論理積）：0と0は0、0と1は0、1と0は0、1と1は1。OR（論理和）：0と0は0、0と1は1、1と0は1、1と1は1。XOR（排他的論理和）：0と0は0、0と1は1、1と0は1、1と1は0。NOT（否定）：0は1、1は0。</desc>
+                <rect class="box-white" x="4" y="4" width="172" height="130" rx="8"/>
+                <text class="t-b" x="14" y="26" translate="no">AND（論理積）</text>
+                <text class="t-sm" x="14" y="48" translate="no">0 と 0 → 0</text>
+                <text class="t-sm" x="14" y="68" translate="no">0 と 1 → 0</text>
+                <text class="t-sm" x="14" y="88" translate="no">1 と 0 → 0</text>
+                <text class="t-b" x="14" y="110" translate="no">1 と 1 → 1</text>
+                <text class="t-sm" x="14" y="127">両方が1のときだけ1</text>
+                <rect class="box-white" x="184" y="4" width="172" height="130" rx="8"/>
+                <text class="t-b" x="194" y="26" translate="no">OR（論理和）</text>
+                <text class="t-sm" x="194" y="48" translate="no">0 と 0 → 0</text>
+                <text class="t-b" x="194" y="68" translate="no">0 と 1 → 1</text>
+                <text class="t-b" x="194" y="88" translate="no">1 と 0 → 1</text>
+                <text class="t-b" x="194" y="110" translate="no">1 と 1 → 1</text>
+                <text class="t-sm" x="194" y="127">どちらか1つでも1なら1</text>
+                <rect class="box-white" x="4" y="144" width="172" height="142" rx="8"/>
+                <text class="t-b" x="14" y="166" translate="no">XOR（排他的論理和）</text>
+                <text class="t-sm" x="14" y="188" translate="no">0 と 0 → 0</text>
+                <text class="t-b" x="14" y="208" translate="no">0 と 1 → 1</text>
+                <text class="t-b" x="14" y="228" translate="no">1 と 0 → 1</text>
+                <text class="t-sm" x="14" y="250" translate="no">1 と 1 → 0</text>
+                <text class="t-sm" x="14" y="272">違うときだけ1</text>
+                <rect class="box-orange" x="184" y="144" width="172" height="142" rx="8"/>
+                <text class="t-b" x="194" y="166" translate="no">NOT（否定）</text>
+                <text class="t-b" x="194" y="196" translate="no">0 → 1</text>
+                <text class="t-b" x="194" y="222" translate="no">1 → 0</text>
+                <text class="t-sm" x="194" y="256">0と1を、逆にする</text>
+                <text class="t-sm" x="194" y="274">（入るのは1つだけ）</text>
+              </svg>
+              <figcaption>ANDは「かつ」、ORは「または」、XORは「どちらか一方だけ」、NOTは「ではない」と読むと、覚えやすい。</figcaption>
+            </figure>
+            <p><strong>条件検索</strong>：検索の言葉にも、論理演算を使う。「<span translate="no">カフェ AND 駅前</span>」は、<strong>両方</strong>の言葉を含むものだけ。「<span translate="no">コーヒー OR 紅茶</span>」は、<strong>どちらか</strong>を含むもの。「<span translate="no">カフェ NOT 喫煙</span>」は、カフェを含み、<strong>喫煙は含まない</strong>もの。ANDで絞ると結果は少なくなり、ORで広げると結果は多くなる。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題⑤】2つの値AとBがあり、Aは1、Bは0である。次の論理演算のうち、結果が0になるものはどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">A AND B</span>（論理積）</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">A OR B</span>（論理和）</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">A XOR B</span>（排他的論理和）</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">NOT B</span>（Bの否定）</span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない。公開問題には、この形の問は見つからなかった）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：ア</strong>（型：Aに1、Bに0を入れて、1つずつ真理値表で確かめる）。<span translate="no">A AND B</span>＝1 と 0 → 0（両方が1ではない）。<span translate="no">A OR B</span>＝1 と 0 → 1。<span translate="no">A XOR B</span>＝1 と 0 → 1（違う）。<span translate="no">NOT B</span>＝0の逆で1。</p>
+              </details>
+            </div>
+
+            <p><strong>⑥ 統計：数字の集まりから、傾向を読む（約17分、教科書 p.196-210）</strong></p>
+            <p>Aさんの困りごと3。ケーキの5日間の売上個数が、<strong>3、5、5、7、20</strong>だった。「ふだん、1日にどれくらい売れるか」を、1つの数字で言いたい。そのための数字（<strong>代表値</strong>）が、3つある。IPAのシラバスは、統計の用語例として、平均値・中央値・最頻値・標準偏差などを挙げている（確認日：2026-12-08）。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-stat">
+              <p class="vz-fig-title" id="cap-w11-stat">5日間のケーキの売上：平均値と中央値</p>
+              <svg class="vz-svg" viewBox="0 0 360 268" role="img" aria-labelledby="w11-stat-t w11-stat-d">
+                <title id="w11-stat-t">5日間のケーキの売上：平均値と中央値</title>
+                <desc id="w11-stat-d">棒グラフ。5日間の売上個数は、3、5、5、7、20。20だけが極端に高い。平均値は8で、中央値の5より、大きい方へ引っぱられている。最頻値は、2回出てくる5。</desc>
+                <line class="line" x1="20" y1="196" x2="350" y2="196"/>
+                <rect class="box-blue" x="96" y="175" width="36" height="21" rx="3"/>
+                <rect class="box-blue" x="148" y="161" width="36" height="35" rx="3"/>
+                <rect class="box-blue" x="200" y="161" width="36" height="35" rx="3"/>
+                <rect class="box-blue" x="252" y="147" width="36" height="49" rx="3"/>
+                <rect class="box-orange" x="304" y="56" width="36" height="140" rx="3"/>
+                <text class="t-sm t-c" x="322" y="49">20</text>
+                <line class="line-orange" x1="20" y1="140" x2="350" y2="140" stroke-dasharray="6 4"/>
+                <text class="t-b" x="24" y="132">平均値 8</text>
+                <line class="line-blue" x1="20" y1="161" x2="350" y2="161" stroke-dasharray="2 4"/>
+                <text class="t-b" x="24" y="154">中央値 5</text>
+                <text class="t-sm t-c" x="114" y="214">1日目</text><text class="t-sm t-c" x="114" y="231">3個</text>
+                <text class="t-sm t-c" x="166" y="214">2日目</text><text class="t-sm t-c" x="166" y="231">5個</text>
+                <text class="t-sm t-c" x="218" y="214">3日目</text><text class="t-sm t-c" x="218" y="231">5個</text>
+                <text class="t-sm t-c" x="270" y="214">4日目</text><text class="t-sm t-c" x="270" y="231">7個</text>
+                <text class="t-sm t-c" x="322" y="214">5日目</text><text class="t-sm t-c" x="322" y="231">20個</text>
+                <text class="t-b" x="180" y="258" text-anchor="middle">20個の日が、平均を引っぱり上げている</text>
+              </svg>
+              <figcaption>極端に大きい日が1日あるだけで、平均値は、ふだんの売れ方より大きくなる。中央値は、あまり動かない。</figcaption>
+            </figure>
+            <div class="table-wrap">
+              <table class="schedule-table">
+                <thead><tr><th>代表値</th><th>どんな値か</th><th>3、5、5、7、20 のとき</th></tr></thead>
+                <tbody>
+                  <tr><td><span translate="no">平均値</span></td><td>全部足して、個数で割る</td><td>（3＋5＋5＋7＋20）÷5 ＝ <strong>8</strong></td></tr>
+                  <tr><td><span translate="no">中央値</span>（メジアン）</td><td>小さい順に並べて、真ん中の値。個数が偶数のときは、真ん中2つの平均</td><td>3番目の値で <strong>5</strong></td></tr>
+                  <tr><td><span translate="no">最頻値</span>（モード）</td><td>いちばん多く出てくる値</td><td>2回出てくる <strong>5</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>ふだんの売れ方を知りたいときは、極端な値に引っぱられにくい<strong>中央値</strong>のほうが、実感に近い。ただし、どれが「よい」と決まっているわけではない。目的によって、使い分ける。</p>
+            <p><strong><span translate="no">標準偏差</span></strong>は、データの<strong>ばらつきの大きさ</strong>を表す数（今日は名前と意味だけ。計算は扱わない）。値が平均の近くに集まっていると小さく、平均から遠くに散らばっていると大きくなる。同じ平均でも、ばらつきが違うことがある。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題⑥】ある店の、5日間の来店客数は 10、12、12、14、52 だった。この5日間の来店客数の、中央値と平均値の組合せはどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span>中央値：12　平均値：12</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span>中央値：12　平均値：20</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span>中央値：14　平均値：20</span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span>中央値：14　平均値：12</span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない。公開問題には、この形の問は見つからなかった）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：イ</strong>（型：並べ替えて真ん中を探す。足して個数で割る）。10、12、12、14、52 はすでに小さい順。3番目の値は12なので、中央値は12。平均値は、（10＋12＋12＋14＋52）÷5＝100÷5＝20。52という極端な値があるので、平均値（20）が、中央値（12）より大きくなる。</p>
+              </details>
+            </div>
+
+            <p><strong>🎮 ゲーム②（約15分）</strong>：2限前半の用語（<span translate="no">排他的論理和・平均値・中央値・最頻値・標準偏差</span>）と、<span translate="no">SWOT分析</span>の名前、それに、第10回の中間テストで正答率が低かった用語（<span translate="no">差分バックアップ・複合主キー・ITガバナンス・請負契約</span>）の復習。合わせて10語。</p>
+            <div class="demo-cta demo-cta--amber">
+              <p class="demo-cta__heading">🎮 用語シューティング ステージ2</p>
+              <p class="demo-cta__body">ステージ1より、的の落ちる速さが速くなります。最後に出る「間違えた用語」の一覧を、用語カードで確かめます。</p>
+              <a href="term-shooter.html?w=11&amp;stage=2" class="demo-cta__link">→ ステージ2を開く</a>
+              <div class="qr-box qr-box--inline qr-box--pc">
+                <a class="qr-box__zoom" href="qr/week11-game-stage2.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+                  <img class="qr-box__img" src="qr/week11-game-stage2.svg" alt="ゲームのステージ2を、スマートフォンで開くQRコード。" width="140" height="140">
+                </a>
+                <div class="qr-box__body">
+                  <p class="qr-box__text">スマートフォンのカメラで読み取ると、ステージ2が開きます。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 2限 後半 ================= -->
+        <div class="timeline-block" id="blk-4">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3><span translate="no">SWOT分析</span>（約12分） → 教科書 p.211 の章末確認問題（約8分） → 確認テスト（1回目）（約5分） → 予備（約5分）</h3>
+          <div class="timeline-body">
+
+            <p><strong>⑦ <span translate="no">SWOT分析</span>：データを読んだあと、戦略を考える（約12分、教科書 ストラテジ系 p.068-070）</strong></p>
+            <p>Aさんの困りごと4。ケーキの売上の数字は読めた。では、お店を<strong>これからどうするか</strong>。会社の状況を整理して、戦略を考える手法が、<strong><span translate="no">SWOT分析</span></strong>。「<strong>内側か外側か</strong>」と「<strong>プラスかマイナスか</strong>」の2つの軸で、4つの欄に分ける。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w11-swot">
+              <p class="vz-fig-title" id="cap-w11-swot"><span translate="no">SWOT分析</span>の4つの欄：Aさんのカフェの例</p>
+              <svg class="vz-svg" viewBox="0 0 360 262" role="img" aria-labelledby="w11-swot-t w11-swot-d">
+                <title id="w11-swot-t">SWOT分析の4つの欄：Aさんのカフェの例</title>
+                <desc id="w11-swot-d">2行2列の表。上の行は、自社の内側。左が強み（手作りケーキの味）、右が弱み（席が少ない）。下の行は、まわりの外側。左が機会（駅前に新しいマンションができる）、右が脅威（近くに大手チェーン店ができる）。左の列は、プラスに働くもの。右の列は、マイナスに働くもの。</desc>
+                <text class="t-sm t-c" x="153" y="18">プラスに働く</text>
+                <text class="t-sm t-c" x="285" y="18">マイナスに働く</text>
+                <text class="t-b t-c" x="30" y="76">内側</text>
+                <text class="t-sm t-c" x="30" y="94">（自社）</text>
+                <text class="t-b t-c" x="30" y="186">外側</text>
+                <text class="t-sm t-c" x="30" y="204">（まわり）</text>
+                <rect class="box-orange" x="66" y="26" width="132" height="102" rx="8"/>
+                <text class="t-b" x="76" y="48">強み <tspan translate="no">S</tspan></text>
+                <text class="t-sm" x="76" y="70">手作りケーキの</text>
+                <text class="t-sm" x="76" y="88">味が、評判</text>
+                <rect class="box-white" x="204" y="26" width="132" height="102" rx="8"/>
+                <text class="t-b" x="214" y="48">弱み <tspan translate="no">W</tspan></text>
+                <text class="t-sm" x="214" y="70">席が少なくて、</text>
+                <text class="t-sm" x="214" y="88">混むと入れない</text>
+                <rect class="box-blue" x="66" y="136" width="132" height="102" rx="8"/>
+                <text class="t-b" x="76" y="158">機会 <tspan translate="no">O</tspan></text>
+                <text class="t-sm" x="76" y="180">駅前に新しい</text>
+                <text class="t-sm" x="76" y="198">マンションができる</text>
+                <rect class="box-white" x="204" y="136" width="132" height="102" rx="8"/>
+                <text class="t-b" x="214" y="158">脅威 <tspan translate="no">T</tspan></text>
+                <text class="t-sm" x="214" y="180">近くに大手の</text>
+                <text class="t-sm" x="214" y="198">チェーン店ができる</text>
+                <text class="t-sm t-c" x="201" y="256">例は、この教材の説明用</text>
+              </svg>
+              <figcaption><strong>強み・弱み</strong>は、自社の中のこと。<strong>機会・脅威</strong>は、自社の外のこと（景気・競合・法律・流行など）。自社で変えられるのは、内側。外側は、変えられないので、備える。</figcaption>
+            </figure>
+            <p>4つの欄を埋めたら、組み合わせて考える。たとえば、「強み（ケーキの味）」を、「機会（新しいマンション）」に生かして、住民向けのケーキの予約販売を始める。「弱み（席が少ない）」と「脅威（大手チェーン店）」が重なる点（持ち帰りに力を入れる、など）を、どう避けるかも考える。<strong>「数字を読む（統計）」→「整理する（SWOT）」→「決める」</strong>が、データを活用する流れ。</p>
+            <p><strong>ほかの分析手法（名前と一言だけ）</strong>：IPAのシラバスは、経営情報分析手法の用語例として、<span translate="no">SWOT分析</span>・<span translate="no">PPM</span>・<span translate="no">VRIO分析</span>・<span translate="no">3C分析</span>などを挙げている（確認日：2026-12-08）。次の過去問の選択肢にも出てくる。</p>
+            <ul>
+              <li><strong><span translate="no">PPM</span></strong>：事業や製品を、市場の成長率などで分類して、お金や人をどこに回すかを考える手法</li>
+              <li><strong><span translate="no">VRIO分析</span></strong>：自社がもつ資源を、経済価値・希少性・模倣困難性・組織の4つの要素で評価する手法</li>
+              <li><strong><span translate="no">3C分析</span></strong>：顧客・競合・自社の3つの視点で、環境を分析する手法</li>
+            </ul>
+            <p class="lesson-note">上の一言説明は、この教材のやさしい言い換え。VRIO分析の4つの要素は、次の過去問の問題文に書かれている。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題⑦】問4　投資の優先度などの経営の戦略を策定するために，経済価値，希少性，模倣困難性及び組織の四つの要素で評価することによって，自社のもつ資源を分析する手法として，最も適切なものはどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">4P</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">PPM</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">SWOT分析</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">VRIO分析</span></span></div>
+              <p class="exam-q-source">出典：令和7年度 ITパスポート試験 公開問題 問4（<span translate="no">ストラテジ系</span>。問題文・選択肢は原文のまま）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：エ</strong>（型：問題文の手がかりの言葉を、選択肢の名前につなぐ。「経済価値・希少性・模倣困難性・組織」の4つの要素）。<span translate="no">VRIO</span>は、価値（<span translate="no">Value</span>）・希少性（<span translate="no">Rarity</span>）・模倣困難性（<span translate="no">Imitability</span>）・組織（<span translate="no">Organization</span>）の頭文字。<span translate="no">SWOT分析</span>は、強み・弱み・機会・脅威の整理。<span translate="no">PPM</span>は、事業を分類して資源の配分を考える。<span translate="no">4P</span>は、マーケティングで、製品・価格・流通・販売促進の4つを考える枠組み。</p>
+              </details>
+            </div>
+
+            <p><strong>教科書 p.211 の章末確認問題（約8分）</strong>：教科書（テクノロジ系 p.211）の章末確認問題から、<strong>2〜3問を自分で解く</strong>。今日の範囲（2進数・論理演算・統計など）に近い問題を選ぶ。分からない問題は、今日のページの図とゲームで確かめる。答え合わせは、教科書の解答で行う。<strong>答えを、ほかの人に聞いてもよい</strong>（点数は記録されない）。</p>
+
+            <p><strong>確認テスト（1回目）（約5分）</strong></p>
+            <p>今日の内容の5問（<span translate="no">2進数</span>・<span translate="no">16進数</span>・<span translate="no">論理演算</span>・<span translate="no">中央値</span>・<span translate="no">SWOT分析</span>）。<strong>点数を競うものではない</strong>。今、どこまで分かっているかを、自分で知るためのテスト。分からない問題は、思い出せる範囲で答える。送信すると、点数と、正解・解説が表示される。</p>
+            <div class="vz-cta">
+              <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLSetNXtFbcg4kuCiWHwZcOZZ_RDDkAYJqGr2EkjI4O7LCE9NWg/viewform" target="_blank" rel="noopener">第11回 確認テスト（1回目）を受ける（Googleフォーム）</a>
+            </div>
+            <p><strong>予備（約5分）</strong>：確認テストの結果の画面で、間違えた問題の解説を読む。早く終わった人は、練習クイズ・ゲーム・教科書の続きの問題で、確かめる。授業が予定より遅れたときは、この時間を、前のブロックに使う。</p>
+          </div>
+        </div>
+
+        <!-- ================= まとめ ================= -->
+        <div class="timeline-block" id="blk-5">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>振り返り → 用語カードの提出・次回（アルゴリズム）の予告</h3>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>振り返り</strong>（約3分）：1回目の結果の画面で、<strong>点数を覚えて</strong>、<strong>間違えた問題の解説</strong>を読む。分からないところは、隣の人に聞く、または、このページの<a href="#sec-terms">用語カード</a>・<a href="#sec-quiz">練習クイズ</a>・<a href="term-shooter.html?w=11">ゲーム</a>で確かめる</li>
+              <li><strong>確認テスト（2回目）は任意</strong>（約3分）：時間がある人、確かめたい人は、<a href="#sec-optional">下の「任意の取り組み」</a>から受ける。点数が上がったか、自分で比べる</li>
+              <li><strong>用語カード</strong>：今回覚えた用語にチェックを入れて、フォームで提出する（約3分）</li>
+              <li>質問と、次回までの課題の確認（約1分）。読むだけの<a href="#sec-tip">「就活ワンポイント」</a>もある。自分の点数の推移は、<a href="#sec-optional">「任意の取り組み」</a>の「自分の成績を見る」から、いつでも見られる</li>
+              <li>次回（第12回）：<strong>手順を作る：アルゴリズムと開発</strong>——データ構造（配列・スタック・キュー）・フローチャート・擬似言語の読み方。プログラムの動きを、順番に追う練習をする。ここで、<span translate="no">テクノロジ系</span>の全範囲が完走する</li>
+            </ul>
+            <div class="vz-cta">
+              <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLSfYgerVZaUV_onhDq_oDKHzJWgv1EAetW8Fp6KKVWG_gApHMw/viewform" target="_blank" rel="noopener">第11回 今回覚えた用語を提出する（Googleフォーム）</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-terms">
+      <h2>用語カード（今日の用語）</h2>
+      <p class="lesson-note">用語カードは、今日の授業で出る用語と、その意味のリスト。授業の最後に、フォームで<strong>今回覚えた用語</strong>にチェックを入れて提出する。用語は日本語のまま覚える。試験は日本語で行われる。</p>
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>用語</th><th>意味</th></tr></thead>
+          <tbody>
+            <tr><td><span translate="no">2進数</span></td><td>0と1の2つの数字だけで数を表す方法。2になると位が上がる。右から順に、1・2・4・8…の位をもつ</td></tr>
+            <tr><td><span translate="no">16進数</span></td><td>0〜9とA〜F（Aが10、…、Fが15）の16種類の文字で数を表す方法。2進数の4けたを、1文字で書ける</td></tr>
+            <tr><td><span translate="no">ビット</span></td><td>情報の最小の単位。0か1の、1けた分。nビットで、2のn乗通りを区別できる</td></tr>
+            <tr><td><span translate="no">バイト</span></td><td>情報の量の単位。1バイトは、8ビット（256通り）</td></tr>
+            <tr><td><span translate="no">論理積</span>（<span translate="no">AND</span>）</td><td>2つの値が、両方とも1（真）のときだけ、結果が1になる論理演算。「かつ」</td></tr>
+            <tr><td><span translate="no">論理和</span>（<span translate="no">OR</span>）</td><td>2つの値の、どちらか一方でも1（真）なら、結果が1になる論理演算。「または」</td></tr>
+            <tr><td><span translate="no">否定</span>（<span translate="no">NOT</span>）</td><td>1つの値の、0と1を逆にする論理演算。「ではない」</td></tr>
+            <tr><td><span translate="no">排他的論理和</span>（<span translate="no">XOR</span>）</td><td>2つの値が「違う」ときだけ、結果が1になる論理演算。どちらか一方だけが1のとき</td></tr>
+            <tr><td><span translate="no">平均値</span></td><td>全部の値を足して、個数で割った値。極端に大きい（小さい）値があると、引っぱられる</td></tr>
+            <tr><td><span translate="no">中央値</span></td><td>値を小さい順に並べたとき、真ん中にくる値（メジアン）。極端な値に、引っぱられにくい</td></tr>
+            <tr><td><span translate="no">最頻値</span></td><td>いちばん多く出てくる値（モード）</td></tr>
+            <tr><td><span translate="no">標準偏差</span></td><td>データのばらつきの大きさを表す数。大きいほど、値が平均から離れて散らばっている</td></tr>
+            <tr><td><span translate="no">SWOT分析</span></td><td>会社の内側の強み・弱みと、外側の機会・脅威を整理して、戦略を考える手法</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-quiz">
+      <h2>練習クイズ（サイト内・記録なし）</h2>
+      <p class="lesson-note">確認テストの内容を、自分のペースで練習するためのクイズ（確認テストと同じ内容）。回答はこのページの中で判定されるだけで、どこにも送信・保存されず、成績にも含まれない。何度でも試せる。</p>
+
+        <div class="quiz-set">
+          <div class="quiz" aria-live="polite" data-answer="ウ">
+            <p class="quiz-q"><span class="quiz-q-num">Q1</span><span translate="no">2進数</span>の 1011 を10進数で表したものはどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">9</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">10</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">11</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">13</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">2進数</span>は、右から順に 1・2・4・8 の位。1011 は、8が1つ、4が0、2が1つ、1が1つなので、8＋2＋1＝11。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="イ">
+            <p class="quiz-q"><span class="quiz-q-num">Q2</span><span translate="no">16進数</span>の 2F を10進数で表したものはどれか。ただし、<span translate="no">16進数</span>のFは10進数の15を表す。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">31</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">47</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">57</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">63</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">16進数</span>は、右から順に 1・16 の位。2Fは、16が2つ、1が15個なので、2×16＋15＝47。（<span translate="no">16進数</span>では、10〜15をA〜Fで表す。）</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="エ">
+            <p class="quiz-q"><span class="quiz-q-num">Q3</span>2つの値A、Bについて、AとBが「違う」ときだけ1になる<span translate="no">論理演算</span>はどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">論理積（AND）</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">論理和（OR）</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">否定（NOT）</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">排他的論理和（XOR）</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">排他的論理和</span>（<span translate="no">XOR</span>）は、2つの値が違うときだけ1になる（0と1、1と0のとき1。同じときは0）。<span translate="no">論理積</span>（<span translate="no">AND</span>）は、両方が1のときだけ1。<span translate="no">論理和</span>（<span translate="no">OR</span>）は、どちらか一方でも1なら1。<span translate="no">否定</span>（<span translate="no">NOT</span>）は、0と1を逆にする。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="ア">
+            <p class="quiz-q"><span class="quiz-q-num">Q4</span>ある店の、5日間のケーキの売上個数は 3、5、5、7、20 だった。この5日間の売上個数の<span translate="no">中央値</span>はどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">5</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">7</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">8</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">20</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">中央値</span>は、小さい順に並べたときの真ん中の値。3、5、5、7、20 の真ん中（3番目）は5。8は、<span translate="no">平均値</span>（40÷5）。7は、4番目の値。20は、最大値。1つだけ極端に大きい値（20）があると、<span translate="no">平均値</span>は引っぱられて大きくなるが、<span translate="no">中央値</span>は変わりにくい。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="エ">
+            <p class="quiz-q"><span class="quiz-q-num">Q5</span><span translate="no">SWOT分析</span>で、「競合店の出店」や「景気の悪化」のように、自社の外側にある、不利に働く要因を分類する項目はどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">強み（Strengths）</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">弱み（Weaknesses）</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">機会（Opportunities）</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">脅威（Threats）</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">SWOT分析</span>は、自社の内側の「強み」「弱み」と、外側の「機会」「脅威」を整理する手法。外側にあって不利に働くものは「脅威」。外側で有利に働くものは「機会」。自社の内側の、有利な点は「強み」、不利な点は「弱み」。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-optional">
+      <h2>任意の取り組み</h2>
+      <p class="lesson-note">必須ではありません。時間があるとき、確かめたいときに使います。</p>
+      <h3>用語シューティング（ゲーム）</h3>
+      <p>授業で遊んだゲームを、何度でも遊べます。間違えた用語の一覧を見て、用語カードで確かめると、覚えやすくなります。</p>
+      <div class="vz-cta">
+        <a class="vz-btn" href="term-shooter.html?w=11">用語シューティングを遊ぶ</a>
+      </div>
+      <h3>確認テスト（2回目）</h3>
+      <p>1回目と同じ5問です（問題の順番は違います）。受けたら、結果の画面の点数を、1回目の点数と自分で比べます。1回目の点数を、覚えておきます。</p>
+      <div class="vz-cta">
+        <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLSeVB47y5FkrSv31fBeVh_TWU7unT4BMfvOadQM2M07ZiVpgsA/viewform" target="_blank" rel="noopener">第11回 確認テスト（2回目・任意）を受ける（Googleフォーム）</a>
+      </div>
+      <h3>自分の成績を見る</h3>
+      <p>診断テスト・復習テスト・確認テストの点数の推移と、次に復習するとよい用語を見られます。学校のGoogleアカウントでログインすると、自分の分だけが表示されます。</p>
+      <div class="vz-cta">
+        <a class="vz-btn vz-btn--ext" href="https://script.google.com/a/macros/i-seifu.jp/s/AKfycbwquVX4xkXNy47RkGjCUz6Xmc4GFaPLpPkSVuW6z--m5Yth88yilipCYUSanlTpQF9P/exec" target="_blank" rel="noopener">自分の成績を見る（学校のGoogleアカウント）</a>
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-tip">
+      <h2>就活ワンポイント（任意）</h2>
+      <p class="lesson-note">授業時間には含めない、読むだけのコラム。成績にも含まれない。今日の言葉を、面接で使う練習。</p>
+      <h3>面接で「数字を見て判断した経験はありますか」と聞かれたら</h3>
+      <p>アルバイトや授業で、売上や点数などの数字を見て、何かを決めた経験を、短く説明する練習になる。答えは、<strong>3つの順番</strong>で話すと、分かりやすくなる（一つの考え方）。下の吹き出しが、順に現れる。</p>
+      <div><button type="button" class="tip-ctl" data-target="tip-chat-1" aria-pressed="false">動きを止めて、全部を表示する</button></div>
+      <div class="tip-chat" id="tip-chat-1" role="group" aria-label="面接の会話の例。面接官の質問のあと、結論、理由、まとめの順に答える">
+        <div class="tip-b tip-b--q"><span class="tip-tag">面接官</span>数字やデータを見て、何かを判断した経験はありますか。</div>
+        <div class="tip-b"><span class="tip-tag">① 結論</span>はい。1つの数字だけで決めずに、いくつかの見方で確かめるようにしています。</div>
+        <div class="tip-b"><span class="tip-tag">② 理由</span>授業で、平均値だけでなく、中央値も見ることを学びました。極端に大きい値が1つあると、平均値が、ふだんの様子より大きく見えるからです。</div>
+        <div class="tip-b"><span class="tip-tag">③ まとめ</span>これからも、数字の意味を考えて、結果を人に分かりやすく説明できるようになりたいです。</div>
+      </div>
+      <ul>
+        <li><strong>例文は一例</strong>。自分が実際に学んだこと、したことを話す。していないことは、言わない。</li>
+        <li>「<span translate="no">平均値</span>」「<span translate="no">中央値</span>」のような用語を、日本語のまま使えて、しかも「極端な値に引っぱられにくい」のような<strong>やさしい言い方</strong>で言い換えられると、<span translate="no">IT</span>に詳しくない人にも伝わる。</li>
+        <li>「いくつかの見方で確かめる」のように、<strong>自分の行動</strong>を言えると、説得力が出る。</li>
+      </ul>
+      <p class="lesson-note">答え方の順番（結論・理由・まとめ）は、この教材の一つの考え方で、公式のルールではない。面接の慣習については、ここでは書かない。</p>
+    </div>
+
+    <div class="syllabus-section" id="sec-tasks">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>第12回の準備：確認テストの間違いを確かめる</strong>
+            <p>今日の確認テストで間違えた問題を、結果の画面の解説と、このページの<a href="#sec-terms">用語カード</a>で確かめる。次回（第12回）は、データ構造・フローチャート・擬似言語（テクノロジ系 p.216-236）。教科書を、先に読んでおく。授業の最後に、覚えた用語をフォームで提出する。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>練習クイズとゲームで、間違えた用語を確かめる</strong>
+            <p>練習クイズは、全問正解になるまで繰り返す。ゲームは、最後の画面の「間違えた用語」の一覧を見て、用語カードで確かめる。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">任意</span>
+          <div>
+            <strong>教科書の章末確認問題</strong>
+            <p>今日の範囲（テクノロジ系 p.196-210、章末確認問題は p.211）の、残りの問題を、自分のペースで解く。ストラテジ系 p.068-070 の分析手法も、読んでおく。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>身の回りの数字で、平均値と中央値を出してみる</strong>
+            <p>たとえば、1週間の、自分の勉強時間（または歩数）を、5〜7日分メモして、平均値と中央値を出す。2つが違うときは、どうして違うのかを、考えてみる。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-refs">
+      <h2>参考リンク</h2>
+      <ul class="vz-links">
+        <li><a class="vz-link" href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf" target="_blank" rel="noopener"><b>ITパスポート試験シラバス（PDF、Ver.6.5）</b><span><span translate="no">IPA</span>。「離散数学」「応用数学」「情報に関する理論」「経営情報分析手法」の用語例・活用例で、試験での用語の書き方を確かめる（確認日：2026-12-08）</span></a></li>
+        <li><a class="vz-link" href="https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html" target="_blank" rel="noopener"><b>過去問題 | 試験情報 | IPA</b><span>公開問題と解答例の一覧。法令に特別の定めがある場合を除き、許諾・使用料は不要（IPA公式）。この授業では、年度と問番号を出典として書く</span></a></li>
+        <li><a class="vz-link" href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf" target="_blank" rel="noopener"><b>令和7年度 ITパスポート試験 公開問題（PDF）</b><span>例題⑦の出典（問4）</span></a></li>
+        <li><a class="vz-link" href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf" target="_blank" rel="noopener"><b>令和7年度 ITパスポート試験 公開問題 解答例（PDF）</b><span>例題⑦の正答の確認</span></a></li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week10.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第10回 中間テスト＋本番の予行演習①</span>
+      </a>
+      <a href="../it-passport-technology.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">ITパスポート テクノロジー系</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第12回（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
