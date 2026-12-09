@@ -142,7 +142,7 @@ it-passport-technology/       # ITパスポート テクノロジー系 の各�
   qr/                   #   QRコードのSVG（week05-page.svg=このページ、week05-game-stage1/2.svg=ゲームのステージ直行。tools/qr/make_qr.py で生成。コミットする）
   furigana/             #   ふりがなの辞書（ページごとのJSON。tools/furigana/build_dict.py で生成し、レビュー済みの状態でコミット）
 system-dev-practice-a2.html   # システム開発実習AⅡ（水3・4限／後期。授業内容確定済み、週ページ未作成）
-ai-programming-2.html   # AI活用プログラミング基礎Ⅱ（木1・2限／後期。授業内容確定済み、週ページ順次作成中）
+ai-programming-2.html   # AI活用プログラミング基礎Ⅱ（木1・2限／後期。授業内容確定済み、週ページ順次作成中。**2026-12-10の先生の連絡で全14回→全16回**: 第14回=最終審査リハーサル3回目、第15回=発表準備、第16回=最終発表会＆総括。第14回以降の週ページは未作成で、内容は先生が授業後に見直す）
 ai-programming-2/       # AI活用プログラミング基礎Ⅱ の各回詳細ページ
   week01.html           #   第1回 前期振り返り＆後期オリエンテーション
   week02.html           #   第2回 GitHubを始めよう＋Codespacesを使ってみよう
