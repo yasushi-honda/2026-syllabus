@@ -323,7 +323,29 @@
               <figcaption>出典: 第12回ページ（先生の実機確認 2026-12-03）と Render の公式ドキュメント（<a href="https://render.com/docs/free" target="_blank" rel="noopener">Free</a>・<a href="https://render.com/docs/web-services" target="_blank" rel="noopener">Web Services</a>・<a href="https://render.com/docs/deploys" target="_blank" rel="noopener">Deploys</a>）。「Failed のとき Language が Ruby だった」のは、先生が見た別のサービスの様子で、<strong>ログは読んでいないため、原因は断定していません</strong>。</figcaption>
             </figure>
             <ul>
-              <li><strong>Cannot GET /</strong> の実例（先生の作品で原因を特定し、直して確認した）は、<a href="week12.html">第12回</a>の折りたたみ「「Cannot GET /」と出たとき（Express の作品。実例）」に、直し方つきで載っている。<strong>画面を持たない作品（APIやWebSocketだけ）なら、/ が Cannot GET / でも正常</strong>なので、作品が実際に使う接続先で確かめる</li>
+              <li><strong>Cannot GET /</strong> の実例と直し方は、すぐ下の折りたたみに載せた（先生の作品で原因を特定し、直して確認した。詳しくは<a href="week12.html">第12回</a>）。<strong>画面を持たない作品（APIやWebSocketだけ）なら、/ が Cannot GET / でも正常</strong>なので、作品が実際に使う接続先で確かめる</li>
+            </ul>
+            <details class="vz-more" open>
+              <summary>「Cannot GET /」と出たときの直し方（Express の作品。実例）</summary>
+              <ul>
+                <li><strong>症状</strong>: Deploy は成功（Live）しているのに、公開URLを開くと <code>Cannot GET /</code> と出る。<strong>サーバーは動いている</strong>ので、<code>PORT</code> や <code>0.0.0.0</code> の問題ではない</li>
+                <li><strong>原因</strong>（先生の作品）: <code>server.js</code> に <code>express.static("public")</code> と書いてあり、元の構成は <code>public/index.html</code>・<code>public/game.js</code>・<code>public/style.css</code>。ところが GitHub には <code>public</code> フォルダがなく、3つのファイルが<strong>一番上の階層</strong>にあった。<strong>ファイルを1つずつ画面から上げたときに、フォルダの階層が失われた</strong>とみられる。配るフォルダが無いので、<code>/</code> で返すファイルが無く、<code>Cannot GET /</code> になった（直す前は、<code>/</code>・<code>/index.html</code>・<code>/game.js</code> が 404 で、<code>/health</code> だけ 200 だった）</li>
+                <li><strong>見分け方</strong>: GitHub のリポジトリで、①<code>server.js</code> の <code>express.static(…)</code> の中のフォルダ名 ②そのフォルダが<strong>実在するか</strong> ③中に <code>index.html</code> があるか、を見る</li>
+                <li><strong>直し方</strong>（GitHub の画面。公式の手順は <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a>）:
+                  <ol>
+                    <li>ファイルを開いて、鉛筆（Edit）を押す</li>
+                    <li>ファイル名の欄の先頭に、<strong>フォルダ名と <code>/</code></strong> を足す（例: <code>index.html</code> → <code>public/index.html</code>）</li>
+                    <li><strong>Commit changes</strong> を押す。残りのファイルも、同じように移す</li>
+                    <li>Render の画面で、<strong>Manual Deploy → Deploy latest commit</strong>（自動デプロイの設定なら、コミットで自動で動く）</li>
+                    <li>公開URLを開き直して、画面が出ることを確かめる</li>
+                  </ol>
+                  先生の作品では、この直し方で、<code>/</code> に画面が出て、<strong>WebSocket もつながった</strong>（画面の表示は「ONLINE」）</li>
+                <li><strong>勧めない直し方</strong>: <code>server.js</code> を、一番上の階層をそのまま配る形（<code>express.static(__dirname)</code> など）に変える。<code>server.js</code> や <code>package.json</code> まで、<strong>外から読める</strong>ようになる</li>
+                <li><strong>予防</strong>: GitHub の画面で1つずつ上げると、フォルダが崩れやすい。<strong>Codespaces から commit と push で上げる</strong>と、構成は変わらない。上げたあと、<strong>GitHub 上のフォルダ構成が手元と同じか</strong>、目で確かめる</li>
+                <li><strong>うまくいかないとき</strong>: ログの最後の文と、GitHub のフォルダ構成の画面を先生に見せる。AIエージェントに聞くときは、関係するエラーの数行だけを貼り、<strong>APIキー・パスワード・個人情報</strong>が入っていないか目で確かめる</li>
+              </ul>
+            </details>
+            <ul>
               <li>失敗したときに、AIエージェントへ聞く場合は、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・個人情報</strong>が入っていないか目で確かめる</li>
               <li>Renderは<strong>任意</strong>。大事な発表の本番用に、<strong>無料プランを当てにしない</strong>（公式: 「Do not use them for production applications.」）</li>
             </ul>
