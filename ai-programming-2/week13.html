@@ -153,7 +153,7 @@
             <p><strong>① 今日の流れと順番</strong>（約5分）</p>
             <ul>
               <li>5チームの<strong>順番と持ち時間</strong>を、<strong>先生が知らせる</strong>。発表のあと、<strong>3年生（システム専攻）</strong>が<strong>一言アドバイス</strong>をする。<strong>来られないときは、先生が代わりに一言</strong>伝える</li>
-              <li>リハーサルは、<strong>今回を含め3回目まで毎週</strong>ある（第14回も予定。内容は先生が知らせる）</li>
+              <li>リハーサルは、<strong>今回を含め3回目まで毎週</strong>ある（次回の第14回が3回目。全体は全17回に延びました）</li>
             </ul>
 
             <p><strong>② 準備</strong>（約10分）</p>
@@ -323,7 +323,29 @@
               <figcaption>出典: 第12回ページ（先生の実機確認 2026-12-03）と Render の公式ドキュメント（<a href="https://render.com/docs/free" target="_blank" rel="noopener">Free</a>・<a href="https://render.com/docs/web-services" target="_blank" rel="noopener">Web Services</a>・<a href="https://render.com/docs/deploys" target="_blank" rel="noopener">Deploys</a>）。「Failed のとき Language が Ruby だった」のは、先生が見た別のサービスの様子で、<strong>ログは読んでいないため、原因は断定していません</strong>。</figcaption>
             </figure>
             <ul>
-              <li><strong>Cannot GET /</strong> の実例（先生の作品で原因を特定し、直して確認した）は、<a href="week12.html">第12回</a>の折りたたみ「「Cannot GET /」と出たとき（Express の作品。実例）」に、直し方つきで載っている。<strong>画面を持たない作品（APIやWebSocketだけ）なら、/ が Cannot GET / でも正常</strong>なので、作品が実際に使う接続先で確かめる</li>
+              <li><strong>Cannot GET /</strong> の実例と直し方は、すぐ下の折りたたみに載せた（先生の作品で原因を特定し、直して確認した。詳しくは<a href="week12.html">第12回</a>）。<strong>画面を持たない作品（APIやWebSocketだけ）なら、/ が Cannot GET / でも正常</strong>なので、作品が実際に使う接続先で確かめる</li>
+            </ul>
+            <details class="vz-more" open>
+              <summary>「Cannot GET /」と出たときの直し方（Express の作品。実例）</summary>
+              <ul>
+                <li><strong>症状</strong>: Deploy は成功（Live）しているのに、公開URLを開くと <code>Cannot GET /</code> と出る。<strong>サーバーは動いている</strong>ので、<code>PORT</code> や <code>0.0.0.0</code> の問題ではない</li>
+                <li><strong>原因</strong>（先生の作品）: <code>server.js</code> に <code>express.static("public")</code> と書いてあり、元の構成は <code>public/index.html</code>・<code>public/game.js</code>・<code>public/style.css</code>。ところが GitHub には <code>public</code> フォルダがなく、3つのファイルが<strong>一番上の階層</strong>にあった。<strong>ファイルを1つずつ画面から上げたときに、フォルダの階層が失われた</strong>とみられる。配るフォルダが無いので、<code>/</code> で返すファイルが無く、<code>Cannot GET /</code> になった（直す前は、<code>/</code>・<code>/index.html</code>・<code>/game.js</code> が 404 で、<code>/health</code> だけ 200 だった）</li>
+                <li><strong>見分け方</strong>: GitHub のリポジトリで、①<code>server.js</code> の <code>express.static(…)</code> の中のフォルダ名 ②そのフォルダが<strong>実在するか</strong> ③中に <code>index.html</code> があるか、を見る</li>
+                <li><strong>直し方</strong>（GitHub の画面。公式の手順は <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a>）:
+                  <ol>
+                    <li>ファイルを開いて、鉛筆（Edit）を押す</li>
+                    <li>ファイル名の欄の先頭に、<strong>フォルダ名と <code>/</code></strong> を足す（例: <code>index.html</code> → <code>public/index.html</code>）</li>
+                    <li><strong>Commit changes</strong> を押す。残りのファイルも、同じように移す</li>
+                    <li>Render の画面で、<strong>Manual Deploy → Deploy latest commit</strong>（自動デプロイの設定なら、コミットで自動で動く）</li>
+                    <li>公開URLを開き直して、画面が出ることを確かめる</li>
+                  </ol>
+                  先生の作品では、この直し方で、<code>/</code> に画面が出て、<strong>WebSocket もつながった</strong>（画面の表示は「ONLINE」）</li>
+                <li><strong>勧めない直し方</strong>: <code>server.js</code> を、一番上の階層をそのまま配る形（<code>express.static(__dirname)</code> など）に変える。<code>server.js</code> や <code>package.json</code> まで、<strong>外から読める</strong>ようになる</li>
+                <li><strong>予防</strong>: GitHub の画面で1つずつ上げると、フォルダが崩れやすい。<strong>Codespaces から commit と push で上げる</strong>と、構成は変わらない。上げたあと、<strong>GitHub 上のフォルダ構成が手元と同じか</strong>、目で確かめる</li>
+                <li><strong>うまくいかないとき</strong>: ログの最後の文と、GitHub のフォルダ構成の画面を先生に見せる。AIエージェントに聞くときは、関係するエラーの数行だけを貼り、<strong>APIキー・パスワード・個人情報</strong>が入っていないか目で確かめる</li>
+              </ul>
+            </details>
+            <ul>
               <li>失敗したときに、AIエージェントへ聞く場合は、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・個人情報</strong>が入っていないか目で確かめる</li>
               <li>Renderは<strong>任意</strong>。大事な発表の本番用に、<strong>無料プランを当てにしない</strong>（公式: 「Do not use them for production applications.」）</li>
             </ul>
@@ -384,7 +406,7 @@
               <li><strong>Renderの状況</strong>（約1分）: 全員が<strong>「できた／途中／試していない」</strong>のどれか1つで、手を挙げる（先生が人数を数える。記録は残さない）。そのうち、<strong>うまくいかなかった人だけ</strong>、<strong>症状</strong>（上の図のどれか）を先生に伝える</li>
               <li><strong>一言メモ</strong>（約3分）: <strong>直す点（または聞いて気づいたこと）</strong>、<strong>今日直した1つ</strong>、<strong>最終審査までにやること</strong>を、一言ずつ。個人情報・パスワードは書かない</li>
               <li><strong>コミット・プッシュ</strong>（約2分）: 進んだ分を<strong>コミットして、プッシュ</strong>する。やり方が分からない人は、先生へ</li>
-              <li>次回（第14回、約1分）：<a href="../ai-programming-2.html">授業計画一覧</a>を見てください。<strong>最終審査のリハーサルは、次回も続く予定です</strong>（受けるチームは日程で変わります。内容は先生が知らせます）</li>
+              <li>次回（第14回、約1分）：<a href="../ai-programming-2.html">授業計画一覧</a>を見てください。<strong>次回の第14回が、3回目のリハーサル</strong>です（受けるチームは日程で変わります。内容は先生が知らせます）。授業は<strong>全17回</strong>に延びました（第15回=リハーサルの直しと最終調整、第16回=発表準備、第17回=最終発表会＆総括）</li>
               <li>メモが残っているか、最後に確かめて退出（約1分）</li>
             </ul>
           </div>
@@ -445,7 +467,7 @@
       </a>
       <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
         <span class="lesson-nav-label">次の回</span>
-        <span class="lesson-nav-title">第14回（内容は授業後に先生が見直します。準備中）</span>
+        <span class="lesson-nav-title">第14回 仕上げ③：最終審査のリハーサル（3回目）と、気づきを直す（準備中）</span>
       </div>
     </nav>
 
