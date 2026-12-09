@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第13回 Googleの新しいゲーム作成ツール Playground と Pillowfort を知ろう | 自然言語開発 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=26">
+  <!-- 第13回（2026-12-10作成、授業当日。先生の指示「3・4限では、Googleの新しいゲーム作成ツールPlaygroundとPillowfortについて共有したい。Google Workspaceのアカウント（学校アカウント）ではゲームを作ることが無理なので、個人のGmailアカウントでやらないとできないことは書いておいて」）。親ページの第13回「検証と改善」を先に差し替えた（旧「検証と改善」は第14回以降で先生が見直す）。授業の大半は、卒業進級制作（または個人制作）の制作時間。学生は課金・公開をしない。 -->
+  <!-- 公式情報の確認: ①Pillowfort: 2026-12-10に labs.google.com/pillowfort/help?hl=ja をPlaywrightで実レンダリングして本文を取得し、2026-12-07の記述と同じことを確認（18歳以上・サポート対象の国に日本・個人用のGoogleアカウントでログイン、プロンプト・チャット・アップロードに機密情報・個人情報を含めない、他人の写真・著作物をアップロードしない、プロンプトにない細部は想像で補われる、1件のメッセージにつき1〜2個の的を絞った変更、ブラシ・図形・コメントで画面に書き込める、共有リンクを知る人がプレイ・リミックスできる、試験運用版でバグがありうる）。②Playground: playground.google/helpcenter を2026-12-10に実レンダリングしたが、質問は折りたたみで本文は取れず、見出しだけ確認（ゲームの作成とバイブコーディング・Google One AIのプランとゲーム生成クレジット・生成に失敗した場合の料金・ゲームの公開設定のステータスなど）。本文の事実は、2026-12-07に取得し、教員が2026-12-08に確かめた内容（ai-communication-2/week12.html のコメント）による: 日本は提供国（18歳以上）、ゲームの作成は順次開放中で無料の人は順番待ちになる場合がある、Google Play Gamesプロフィールが必要、公開の状態は下書き・非公開・限定公開・公開（検索可能）。見出しに「Google One AIのプランとゲーム生成クレジット」があるが、本文は未確認のため、料金・クレジットの数字はページに書かない。③教員の確認（2026-12-08）: Google Workspaceのアカウント（学校など組織が管理するもの）ではPlaygroundもPillowfortも使えず、個人のGoogleアカウントなら無料でも作成できた。未確認: 学生の個人アカウントでも同じく作成できるか（順番待ちの人が出るか）、学校ネットワークでの表示、両ツールの実際のボタン名、授業1回分の生成回数で足りるか。④「6つの箱」は第7回の授業用の整理、「計画の4項目」は第8回（AIコミュ基礎Ⅱ）の授業用の整理で、公式の分類ではない。 -->
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--green">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../natural-language-dev-2.html">自然言語開発 II</a>
+        <span>/</span>
+        <span>第13回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">Googleの新しいゲーム作成ツール <wbr>Playground と Pillowfort を知ろう</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 13</span>
+            <span class="page-badge">木曜 3・4限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-green">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week13-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week13-page.svg" alt="この第13回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">Googleが公開した、文章（と絵）でゲームを作れる試験運用版のツール<strong>Playground</strong>と<strong>Pillowfort</strong>を知る。<strong>文章が中心</strong>のPlaygroundと、<strong>文章に加えて画面に直接描き込める</strong>Pillowfortで、頼み方がどう違うかを、第7回の<strong>6つの箱</strong>の見方で読む。<strong>学校のアカウント（Google Workspace）ではゲームを作れず、個人のGoogleアカウントが必要</strong>なことを、先に確かめる。試すのは<strong>任意</strong>で、授業の後半は<strong>制作の時間</strong></div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">Playground / Pillowfort / 個人のGoogleアカウント / Google Workspaceでは使えない / 頼む手段（文章・描き込み）/ 6つの箱 / AIが想像で補う / 個人情報を入れない / 公開しない</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">試す人: <strong>個人のGoogleアカウント</strong>（<strong>学校のアカウントではなく、自分のもの</strong>。Gmailのアドレスでなくてもよい）。持っていない人・使いたくない人は、<strong>隣の人の画面を一緒に見る</strong>形でよい（評価に差はつけない）。制作の時間のために、<strong>卒業進級制作（または個人制作）のリポジトリ</strong>を開けること。<strong>登録・課金はしません</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li>PlaygroundとPillowfortが、それぞれ<strong>何を使って頼むツール</strong>か（文章が中心／文章＋画面への描き込み）を、公式の説明を根拠に、1文で言える</li>
+        <li><strong>学校のアカウントでは作れず、個人のGoogleアカウントが必要</strong>なことと、<strong>使う前の5つの約束</strong>を言える</li>
+        <li>ゲーム作成ツールの頼み方を、第7回の<strong>6つの箱</strong>（入力・状態・ルール・データ・出力・保存）で読み、<strong>AIが想像で補った所</strong>を見つけられる</li>
+        <li>（試した人）小さな計画を渡し、<strong>最大2周</strong>で、確かめ方で◎△✕を決められる</li>
+      </ul>
+      <div class="lesson-tip">
+        <strong>今日の優先順位:</strong> 授業の大半は、<strong>制作の時間</strong>です。2つのツールは、<strong>「こういう道具が出てきた」を知り、自分の制作に使える見方を1つ持ち帰る</strong>のが目標です。ゲームの出来は、評価しません。
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>2つのツールを知り、アカウントの条件と使う前の約束を確かめる</h3>
+          <div class="timeline-body">
+            <p><strong>① 先に、アカウントの条件</strong>（約8分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n13-acct">
+              <p class="vz-fig-title" id="cap-n13-acct">どのアカウントで作れるか</p>
+              <svg class="vz-svg" viewBox="0 0 360 262" role="img" aria-labelledby="n13-acct-t n13-acct-d">
+                <title id="n13-acct-t">どのアカウントで作れるか</title>
+                <desc id="n13-acct-d">学校など組織が管理するGoogle Workspaceのアカウントでは、PlaygroundもPillowfortもゲームを作れない。教員が確認した。個人のGoogleアカウント（Gmailなど）なら、無料でも作成できた。教員が確認した。ただし学生の個人アカウントで同じになるかは未確認。どちらも18歳以上が対象で、本校の学生は全員18歳以上。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="74" rx="10"/>
+                <text class="t-b" x="22" y="30">学校のアカウント（Google Workspace）</text>
+                <text class="t-sm" x="22" y="52">学校など、組織が管理するアカウント</text>
+                <text class="t-b" x="22" y="72">✕ ゲームを作れない（教員が確認）</text>
+                <line class="line" x1="180" y1="82" x2="180" y2="92" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="94" width="344" height="74" rx="10"/>
+                <text class="t-b" x="22" y="118">個人のGoogleアカウント</text>
+                <text class="t-sm" x="22" y="140">自分のもの。Gmailのアドレスでなくてもよい</text>
+                <text class="t-b" x="22" y="160">◎ 無料でも作成できた（教員が確認）</text>
+                <rect class="band" x="8" y="178" width="344" height="76" rx="10"/>
+                <text class="t-sm" x="22" y="198">教員の確認は 2026-12-08。</text>
+                <text class="t-sm" x="22" y="216">学生の個人アカウントで同じになるか、</text>
+                <text class="t-sm" x="22" y="234">順番待ちの人が出るかは、未確認</text>
+              </svg>
+              <figcaption>Playgroundは、公式ヘルプに、ゲームの作成は<strong>順次開放中で、無料の人は順番待ちになる場合がある</strong>とあります（確認日 2026-12-07）。作れなくても慌てず、隣の人の画面を一緒に見ます。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>ログインの前に</strong>、画面の右上のアカウントが<strong>学校のアカウントになっていないか</strong>を見る。なっていたら、ログアウトするか、個人のアカウントに切り替える</li>
+              <li>Pillowfortの公式ヘルプ: 「18 歳以上で、サポート対象の国（米国、インド、日本、…）に居住し、<strong>個人用の Google アカウント</strong>にログインしている必要があります」（確認日 2026-12-10）。本校の学生は全員18歳以上</li>
+              <li><strong>個人のアカウントを使いたくない人は、使わなくてよい</strong>。評価に差はつけない</li>
+            </ul>
+
+            <p><strong>② 2つのツール</strong>（約10分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n13-two">
+              <p class="vz-fig-title" id="cap-n13-two">頼む手段が、ちがう</p>
+              <svg class="vz-svg" viewBox="0 0 360 326" role="img" aria-labelledby="n13-two-t n13-two-d">
+                <title id="n13-two-t">PlaygroundとPillowfortの頼み方のちがい</title>
+                <desc id="n13-two-d">Playgroundは、ゲームのアイデアを文章で書いて生成し、直すときもチャットに文章で頼む。Pillowfortは、文章に加えて、自分が描いたスケッチを渡して始められる。できたゲームを止めて、画面に直接、ブラシ・図形・コメントで、直したい場所を指して頼める。どちらも、ブラウザで遊べるゲームができる。どちらも試験運用版で、生成には回数の上限がある。</desc>
+                <rect class="box-orange box-key" x="8" y="8" width="344" height="136" rx="10"/>
+                <text class="t-b" x="22" y="30">Playground（Google）</text>
+                <text class="t-sm" x="22" y="52">始め方：ゲームのアイデアを文章で書く</text>
+                <text class="t-sm" x="22" y="72">直し方：チャットに文章で頼む</text>
+                <text class="t-sm" x="22" y="92">できたあと：下書きから、公開も選べる</text>
+                <text class="t-sm" x="22" y="112">（今日は公開しない）</text>
+                <text class="t-b" x="22" y="134">頼む手段の中心は「文章」</text>
+                <rect class="box-white" x="8" y="154" width="344" height="136" rx="10"/>
+                <text class="t-b" x="22" y="176">Pillowfort（Google Labs）</text>
+                <text class="t-sm" x="22" y="198">始め方：文章・スケッチ・リミックス</text>
+                <text class="t-sm" x="22" y="218">直し方：文章＋画面に直接描き込む</text>
+                <text class="t-sm" x="22" y="238">（ブラシ・図形・コメント）</text>
+                <text class="t-sm" x="22" y="258">プレイモードで試し、編集モードで作り込む</text>
+                <text class="t-b" x="22" y="280">頼む手段は「文章＋絵」</text>
+                <rect class="band" x="8" y="298" width="344" height="24" rx="8"/>
+                <text class="t-c t-sm" x="180" y="315">どちらも、ブラウザで遊べるゲームができる</text>
+              </svg>
+              <figcaption>公式の説明（Pillowfort＝確認日 2026-12-10、Playground＝確認日 2026-12-07）にもとづく整理です。どちらも<strong>試験運用版</strong>で、できることは、これから変わるかもしれません。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Playground</strong>（<a href="https://playground.google/" target="_blank" rel="noopener">playground.google</a>）: 公式は「コーディングすることなく数分でゲームを作成できる、試験運用版のゲーム プラットフォーム」と説明（2026-12-07確認）。作成画面にアイデアを書いて生成し、チャットに文章で指示して直す</li>
+              <li><strong>Pillowfort</strong>（<a href="https://labs.google.com/pillowfort/about?hl=ja" target="_blank" rel="noopener">labs.google.com/pillowfort</a>、Google Labs、2026-12-03発表）: 「ゲームのアイデアを自分の言葉で説明するか、自分の画像やスケッチをアップロード」して始め、<strong>「ブラシ」「図形」「コメント」</strong>でゲーム画面に直接書き込んで、変更したい箇所を指定できる（公式ヘルプ）</li>
+              <li>公式にはどちらも<strong>無料で試せる</strong>とあるが、<strong>生成には回数の上限</strong>がある。Playgroundの見出しには「Google One AI のプランとゲーム生成クレジット」があるが、<strong>本文は確認できていないので、料金やクレジットの数字は、このページに書かない</strong>。Pillowfortは、需要が高い間は<strong>順番待ちやアクセスの一時的な制限</strong>がありうる（公式ヘルプ。教室で全員が同時に使うと、待たされることがある）</li>
+            </ul>
+
+            <p><strong>③ 使う前の5つの約束</strong>（約8分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n13-rules">
+              <p class="vz-fig-title" id="cap-n13-rules">使う前の5つの約束</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="n13-rules-t n13-rules-d">
+                <title id="n13-rules-t">使う前の5つの約束</title>
+                <desc id="n13-rules-d">1 自分の名前・学校名・連絡先など、個人情報を入れない。2 他の人の顔写真や、権利のあるキャラクター・ロゴ・作品を入れない。3 作ったゲームは公開しない。Playgroundは下書きのまま、Pillowfortは共有リンクを作らない。4 生成には回数の上限があるので、まとめて1回で頼まず、1つずつ頼む。5 AIが作ったゲームは、バグや想像の補いがあるので、自分の目で確かめる。</desc>
+                <rect class="box-orange box-key" x="8" y="8" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 個人情報を入れない</text>
+                <text class="t-sm" x="22" y="48">名前・学校名・連絡先・顔写真</text>
+                <rect class="box-white" x="8" y="66" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="86">2 他の人の物を入れない</text>
+                <text class="t-sm" x="22" y="106">他人の写真・キャラクター・ロゴ・作品</text>
+                <rect class="box-white" x="8" y="124" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="144">3 今日は公開しない</text>
+                <text class="t-sm" x="22" y="164">下書きのまま。共有リンクも作らない</text>
+                <rect class="box-white" x="8" y="182" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="202">4 回数に上限がある</text>
+                <text class="t-sm" x="22" y="222">1回に1〜2個の変更。まとめて頼まない</text>
+                <rect class="box-white" x="8" y="240" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="260">5 出力は、自分の目で確かめる</text>
+                <text class="t-sm" x="22" y="280">バグ・想像の補いが入りうる</text>
+                <rect class="band" x="8" y="298" width="344" height="24" rx="8"/>
+                <text class="t-c t-sm" x="180" y="315">1・2・5は、Pillowfortの公式ヘルプにも同じ注意</text>
+              </svg>
+              <figcaption>1・2・5は、Pillowfortの公式ヘルプに書かれている注意です（確認日 2026-12-10）。3・4は、授業の約束です。</figcaption>
+            </figure>
+            <ul>
+              <li>理由: 公式ヘルプは「プロンプト、チャット、アップロードには、機密情報、センシティブな情報、個人情報を含めないでください」と書いている。<strong>入れた文章は、サービスに送られる</strong></li>
+              <li>公開しない理由: Pillowfortは、<strong>共有リンクを知っている人が、遊べる・リミックスできる</strong>（公式ヘルプ）。Playgroundは、公開の状態に<strong>下書き・非公開・限定公開・公開（検索可能）</strong>があり、公開・限定公開では<strong>年齢制限（IARC）の質問票</strong>に答える手続きがある（2026-12-07確認）。今日は<strong>どちらも出さない</strong></li>
+            </ul>
+
+            <p><strong>④ 「6つの箱」で読む</strong>（約14分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n13-six">
+              <p class="vz-fig-title" id="cap-n13-six">ゲームを、6つの箱に分けて読む</p>
+              <svg class="vz-svg" viewBox="0 0 360 282" role="img" aria-labelledby="n13-six-t n13-six-d">
+                <title id="n13-six-t">ゲームを6つの箱に分けて読む</title>
+                <desc id="n13-six-d">第7回の6つの箱。入力（キー操作・クリック）、状態（スコア・残りの命）、ルール（点が入る条件・ゲームオーバーの条件）、データ（食材の種類・ステージ）、出力（画面・音）、保存（ハイスコアを残すか）。頼むときは、6つの箱のうち、どれを決めて渡すかを、先に決める。決めていない箱は、AIが想像で補うことがある。</desc>
+                <rect class="box-white" x="8" y="6" width="168" height="56" rx="10"/>
+                <text class="t-b" x="18" y="28">入力</text>
+                <text class="t-sm" x="18" y="48">キー・クリック</text>
+                <rect class="box-white" x="184" y="6" width="168" height="56" rx="10"/>
+                <text class="t-b" x="194" y="28">状態</text>
+                <text class="t-sm" x="194" y="48">スコア・命</text>
+                <rect class="box-orange box-key" x="8" y="70" width="168" height="56" rx="10"/>
+                <text class="t-b" x="18" y="92">ルール</text>
+                <text class="t-sm" x="18" y="112">点・ゲームオーバー</text>
+                <rect class="box-white" x="184" y="70" width="168" height="56" rx="10"/>
+                <text class="t-b" x="194" y="92">データ</text>
+                <text class="t-sm" x="194" y="112">食材の種類・ステージ</text>
+                <rect class="box-white" x="8" y="134" width="168" height="56" rx="10"/>
+                <text class="t-b" x="18" y="156">出力</text>
+                <text class="t-sm" x="18" y="176">画面・音</text>
+                <rect class="box-white" x="184" y="134" width="168" height="56" rx="10"/>
+                <text class="t-b" x="194" y="156">保存</text>
+                <text class="t-sm" x="194" y="176">ハイスコアを残すか</text>
+                <rect class="band" x="8" y="200" width="344" height="74" rx="10"/>
+                <text class="t-b" x="22" y="222">決めて渡した箱は、思いどおりになる。</text>
+                <text class="t-b" x="22" y="242">決めていない箱は、AIが想像で補う。</text>
+                <text class="t-sm" x="22" y="262">「作らないもの」も、先に書く</text>
+              </svg>
+              <figcaption><strong>6つの箱は、<a href="week07.html">第7回</a>の授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
+            </figure>
+            <ul>
+              <li>ゲームの頼みを、<strong>6つの箱のどれを決めて渡すか</strong>で書く。<strong>決めていない箱</strong>は、公式ヘルプのとおり、AIが<strong>想像で補う</strong>（「メニュー、効果音、背景アート、スコアのルールなど」と、公式が例を挙げている）</li>
+              <li>文章だけのPlaygroundと、画面に描き込めるPillowfortでは、<strong>どの箱を伝えやすいか</strong>が変わるか、試した人は考えてみる（例: 画面に直接指す＝「出力」の直し）</li>
+              <li><strong>制作との接点</strong>: 自分の進級制作も、頼み先のAIに、6つの箱の<strong>決めた所と決めていない所</strong>を渡せているか、見直す</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>個人のアカウントで試す（任意）／試さない人は制作</h3>
+          <div class="timeline-body">
+            <p><strong>ログインして、作成画面を開く</strong>（約10分）</p>
+            <ul>
+              <li><strong>Playground</strong>: <a href="https://playground.google/" target="_blank" rel="noopener">playground.google</a>を開き、<strong>個人のGoogleアカウント</strong>でログインする（<strong>Google Workspaceのアカウントでは作れない</strong>。教員が確認）。<strong>Google Play Gamesプロフィール</strong>の作成か接続を求められる（公式: ゲームの履歴やリーダーボードの表示名に使う）。作成画面への入口の名前は、ログイン後の画面の表示に従う</li>
+              <li><strong>Pillowfort</strong>: <a href="https://labs.google.com/pillowfort/about?hl=ja" target="_blank" rel="noopener">labs.google.com/pillowfort</a>を開き、Cookieの案内は読んで選び、個人のGoogleアカウントでログインする</li>
+              <li>画面のボタン名や配置が、このページと違ったら、<strong>画面の表示を優先</strong>する（試験運用版のため、変わることがある）。作れなかった人は、<strong>隣の人の画面を一緒に見る</strong>か、制作に戻ってよい</li>
+            </ul>
+
+            <p><strong>小さな計画を1つ渡して、最大2周</strong>（約40分。生成の待ち時間を含む）</p>
+            <ul>
+              <li>お題は<strong>自由</strong>。<strong>1画面・1人用・2D</strong>の、小さいものにする（生成に時間がかかるため）。迷ったら、Pillowfortの公式ヘルプの例にならって、「落ちてくる食材をキャッチして、焦げたトーストをよける」でもよい</li>
+              <li>計画の型（4項目。授業用の整理）の記入例:
+<pre class="md-preview">【作るもの】落ちてくる食材をキャッチするゲーム（1人用・2D・1画面）
+【画面に出るもの】かご／落ちてくる食材と焦げたトースト／スコア／残りの命3つ
+【作らないもの】ステージの追加・音楽・複数人で遊ぶ機能
+【確かめ方】①左右キーでかごが動く ②食材を取ると+1点 ③焦げたトーストを取ると命が1つ減る ④命が0で「ゲームオーバー」が出る</pre>
+              </li>
+              <li><strong>1周</strong>: 計画を渡して生成 → <strong>確かめ方で、人が実際に動かして</strong>◎△✕ → 直す点があれば<strong>1〜2個だけ</strong>頼む。<strong>最大2周</strong>で止める（回数の上限があるため）</li>
+              <li>AIが<strong>想像で補った所</strong>（頼んでいないのに入っていたもの）を、メモする。<strong>6つの箱のどれか</strong>も書く</li>
+              <li>試さない人は、<strong>卒業進級制作（または個人制作）の制作時間</strong>にしてよい</li>
+            </ul>
+            <div class="lesson-tip">
+              <strong>個人情報は入れません。公開もしません。</strong>Playgroundは下書きのまま、Pillowfortは共有リンクを作りません。
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+          <p>授業時間には含めません。</p>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>制作の時間：卒業進級制作／個人制作</h3>
+          <div class="timeline-body">
+            <ul>
+              <li>卒業進級制作（または個人制作）を進める。<strong>1限後半の続きを試したい人は、続けてよい</strong>（最大2周は変えない）</li>
+              <li>AIエージェントには、<a href="week08.html">第8回</a>の型で、<strong>小さく頼み、出てきたものは人が実際に動かして確かめる</strong></li>
+              <li>先生が席をまわる。分からないことは、声をかける</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>制作の時間＋任意の見せ合い</h3>
+          <div class="timeline-body">
+            <ul>
+              <li>制作を進める（約25分）。コミット・プッシュまで</li>
+              <li><strong>任意の見せ合い</strong>（約5分、できる人だけ）: 試した人が、隣の人に<strong>何を頼み、AIが何を想像で補ったか</strong>を、画面を見せながら一言で話す。<strong>ゲームの出来を比べない</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>今日の気づきを残し、次回を知る</h3>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>先生のひとこと</strong>（約2分）: 2つのツールを、自分の制作にどう生かすか</li>
+              <li><strong>一言メモ</strong>（約4分）: ①2つのツールで、<strong>なるほど・疑問に思ったこと</strong>、②（試した人）<strong>AIが想像で補った所</strong>と、6つの箱のどれか、③制作の<strong>次の一歩</strong>。個人情報・パスワードは書かない</li>
+              <li><strong>コミット・プッシュ</strong>（約2分）</li>
+              <li>次回（第14回、約1分）：<a href="../natural-language-dev-2.html">授業計画一覧</a>を見てください。授業計画の第14回以降は、授業後に先生が見直します</li>
+              <li>メモが残っているか、最後に確かめて退出（約1分）</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>今日の一言メモ（2つのツールで思ったこと、想像で補われた所、制作の次の一歩）を、メモに残す</strong>
+            <p>次の回の最初に開きます。<strong>個人情報とパスワードは書かない</strong>。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>試した人は、作ったゲームを公開していないか、確かめる</strong>
+            <p>Playgroundは<strong>下書き</strong>のまま、Pillowfortは<strong>共有リンクを作っていない</strong>ことを見る。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <p class="lesson-note">すべて<strong>公式のページ</strong>です（Pillowfortの確認日は 2026-12-10、Playgroundの本文の確認日は 2026-12-07。リンクの生存は 2026-12-10 に確認）。試験運用版のため、内容と画面は、変わることがあります。</p>
+      <ul>
+        <li><a href="https://playground.google/" target="_blank" rel="noopener">Playground（Google）</a></li>
+        <li><a href="https://playground.google/helpcenter" target="_blank" rel="noopener">ヘルプセンター（Playground）</a> — アカウント・公開の設定・生成クレジット</li>
+        <li><a href="https://labs.google.com/pillowfort/about?hl=ja" target="_blank" rel="noopener">Pillowfort（Google Labs）</a></li>
+        <li><a href="https://labs.google.com/pillowfort/help?hl=ja" target="_blank" rel="noopener">Pillowfort ヘルプ</a> — 使い方・約束・想像で補われる要素</li>
+        <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/" target="_blank" rel="noopener">Pillowfort の発表（Google公式ブログ、2026-12-03）</a></li>
+        <li><a href="https://policies.google.com/terms/generative-ai/use-policy?hl=ja" target="_blank" rel="noopener">生成 AI の使用禁止ポリシー（Google）</a></li>
+        <li><a href="week07.html">第7回 話題のAI製ゲームを、自然言語で再現しよう（本サイト）</a> — 6つの箱</li>
+        <li><a href="week12.html">第12回 FDEという仕事を知ろう＋無料枠と課金を可視化しよう（本サイト）</a></li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week12.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第12回 FDEという仕事を知ろう＋無料枠と課金を可視化しよう</span>
+      </a>
+      <a href="../natural-language-dev-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">自然言語開発 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第14回 責任あるAI開発（クラウド版）（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
