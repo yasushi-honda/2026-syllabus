@@ -228,7 +228,7 @@
           <div class="timeline-body">
             <p><strong>症状を言葉にして、再現する（10分）</strong></p>
             <ul>
-              <li>①に並べた残課題から<strong>1つ</strong>選ぶ。<code>plan.md</code>に、次の型で書く</li>
+              <li>並べた残課題から、<strong>一番優先順位の高いもの1つ</strong>（①があれば①、なければ②、③の順）を選ぶ。全部が④の人は、今日は<strong>④の中で一番困るもの</strong>を選んで、「直せなくてもよい、予想と確かめたことを残す」つもりで進める。<code>plan.md</code>に、次の型で書く</li>
               <li>
                 <button class="copy-md-btn" data-md-source="plan-w13-bug1">
                   <span class="btn-icon"></span> 1つ目の記録の型をコピー
@@ -289,7 +289,7 @@
             <p><strong>ペアで、症状を再現してもらう（15分）</strong></p>
             <ul>
               <li>隣の人とペアになり、<strong>まだ直っていない残課題</strong>（なければ、直したものの症状）を、<strong>3行</strong>で相手に伝える: ①何をしたら ②何が起きて ③本当はどうなってほしいか</li>
-              <li>相手は、その<strong>3行だけを頼りに</strong>、自分のPCで同じ症状を<strong>再現してみる</strong>（相手の作品を直す必要はない。症状を見つけるだけ）。再現できなければ、<strong>伝える側が、症状の言葉を書き直す</strong></li>
+              <li>相手は、その<strong>3行だけを頼りに</strong>、同じ症状を<strong>再現してみる</strong>。再現する場所は、<strong>症状がまだ残っている版</strong>の公開URL（または、自分の画面を見せる）にする。直した直後の版しかない人は、<strong>直す前のコードを別の名前で保存したもの</strong>（例: <code>game-before.html</code>）を使う。そうしないと、相手が別の版を見てしまい、「言葉が足りない」のか「版が違う」のか分からなくなる（相手の作品を直す必要はない。症状を見つけるだけ）。再現できなければ、<strong>伝える側が、症状の言葉を書き直す</strong></li>
               <li>再現できると、<strong>原因の予想が、立てやすくなる</strong>。書き直した症状を、<code>plan.md</code>に反映する。交代して、もう1回</li>
               <li>相手がいない・やりたくない人は、<strong>自分の3行を、声に出して読んでみる</strong>。聞き手がいると思って、言葉が足りない所を直す</li>
             </ul>
@@ -320,7 +320,7 @@
             </figure>
             <ul>
               <li>まだ直っていない残課題があれば、<strong>1・2・3のどれにするか</strong>決めて、そのとおりにする</li>
-              <li>2を選んで機能を外すときは、<strong>消さずに</strong>、コードを<code>/* */</code>で囲む（コメントにする）。あとから戻せるようにする</li>
+              <li>2を選んで機能を外すときは、<strong>先に今の版を別の名前で保存</strong>してから（例: <code>game-before.html</code>）、外す。外し方は<strong>書かれている言葉で違う</strong>: HTMLの部品（ボタンなど）は<code>&lt;!-- --&gt;</code>で囲む／JavaScriptは、1行ずつ行頭に<code>//</code>を付ける（すでに<code>/* */</code>のコメントがある所を<code>/* */</code>で囲むと、途中で閉じて<strong>エラー</strong>になる）。外したあとは、<strong>残りの機能が動くか</strong>と、<code>Console</code>に赤い文字が出ていないかを見る</li>
               <li>3を選ぶときは、<code>plan.md</code>に、「<strong>予想 → 確かめたこと → 分からなかった所</strong>」の3つを書く</li>
             </ul>
           </div>
@@ -335,9 +335,9 @@
           <div class="timeline-body">
             <p><strong>公開し直して、確かめる（10分）</strong></p>
             <ul>
-              <li><code>commit</code>して<code>push</code>する。公開URLに反映されたら（第12回と同じく、数十秒〜数分かかる）、<strong>公開URLで、直した所を動かす</strong>。スマホで見られる人は、スマホでも見る</li>
-              <li>公開前の<strong>4つの点検</strong>（名前・素材の出典・鍵・見せても困らない）を、もう一度見る。今日、AIの出力を貼った人は、<strong>鍵や個人情報が混ざっていないか</strong>を特に見る</li>
-              <li>反映されても症状が残るときは、<strong>キャッシュ</strong>（古い表示）を疑って、再読み込みしてみる。それでも残れば、<code>push</code>が全部入ったかを、GitHub上で確かめる</li>
+              <li><strong>先に、公開前の4つの点検</strong>（名前・素材の出典・鍵・見せても困らない）を済ませる（<code>push</code>すると公開され、あとで消しても履歴に残るため）。今日、AIの出力を貼った人は、<strong>鍵や個人情報が混ざっていないか</strong>を特に見る</li>
+              <li>点検が済んだら、<code>commit</code>して<code>push</code>する。公開URLに反映されたら（第12回と同じく、数十秒〜数分かかる）、<strong>公開URLで、直した所を動かす</strong>。スマホで見られる人は、スマホでも見る</li>
+                            <li>反映されても症状が残るときは、<strong>キャッシュ</strong>（古い表示）を疑って、再読み込みしてみる。それでも残れば、<code>push</code>が全部入ったかを、GitHub上で確かめる</li>
             </ul>
 
             <p><strong><code>plan.md</code>に記録する（10分）</strong></p>
@@ -354,6 +354,7 @@
 - 自分のAIルールを守れたか：◎△✕（守れなかった所があれば、1行）
 - 公開URLで確かめた：PC／スマホ</pre>
               </li>
+              <li>書いたら、<code>plan.md</code>を<code>commit</code>・<code>push</code>して、GitHub上で、第13回の記録が見えることを確認する（この<code>push</code>の前にも、実名・鍵が入っていないか見る）</li>
               <li>直せた数・直せなかった数は、<strong>評価に使わない</strong>。<strong>原因を自分の言葉で説明できているか</strong>が、見られる所</li>
             </ul>
 
@@ -393,7 +394,7 @@
           <span class="lesson-task-badge lesson-task-badge--required">必須</span>
           <div>
             <strong>直した作品と<code>plan.md</code>を<code>push</code>する</strong>
-            <p>授業内で終わらなかった人は、家で<code>push</code>まで済ませる。<code>push</code>後に、公開URLに反映されていること、<code>plan.md</code>に第13回の記録（直せたもの・直せなかったもの・自分のAIルール）が入っていることを確認する。公開前の4つの点検（名前・素材の出典・鍵・見せても困らない）も、もう一度見る。</p>
+            <p>授業内で終わらなかった人は、家で<code>push</code>まで済ませる。<code>push</code>後に、公開URLに反映されていること、<code>plan.md</code>に第13回の記録（直せたもの・直せなかったもの・自分のAIルール）が入っていることを確認する。公開前の4つの点検（名前・素材の出典・鍵・見せても困らない）は、<code>push</code>の<strong>前</strong>に見る。</p>
           </div>
         </div>
         <div class="lesson-task">
