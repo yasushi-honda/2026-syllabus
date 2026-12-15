@@ -81,7 +81,7 @@
         </div>
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">必要な準備</div>
-          <div class="lesson-overview-value">教科書（学研「ITパスポートをひとつひとつわかりやすく。」）のテクノロジ系 p.216-236 を読んでおく（システム開発は、マネジメント系 p.134-137 も少し使う）。2限後半で、教科書の章末確認問題（p.237）を使うので、教科書を持ってくる。授業の最初に復習テスト、2限後半に確認テスト（1回目と、任意の2回目）、最後に用語カードのフォームを使う（学校のGoogleアカウント）。ゲームは、スマートフォンでもパソコンでも遊べる。</div>
+          <div class="lesson-overview-value">教科書（学研「ITパスポートをひとつひとつわかりやすく。」）のテクノロジ系 p.216-236 を読んでおく。手順を図に描く体験があるので、ノート（またはスマートフォンのメモ）も使う（システム開発は、マネジメント系 p.134-137 も少し使う）。2限後半で、教科書の章末確認問題（p.237）を使うので、教科書を持ってくる。授業の最初に復習テスト、2限後半に確認テスト（1回目と、任意の2回目）、最後に用語カードのフォームを使う（学校のGoogleアカウント）。ゲームは、スマートフォンでもパソコンでも遊べる。</div>
         </div>
       </div>
     </div>
@@ -358,7 +358,7 @@
               <figcaption><span translate="no">順次</span>は上から順に、<span translate="no">選択</span>は条件で分け、<span translate="no">繰返し</span>は同じ処理を何度も行う。</figcaption>
             </figure>
 
-            <p><strong>体験：注文の受け取りを、フローチャートにする</strong>（約8分）。Aさんの店の「注文を受けて、渡すまで」を、順番に書く。「持ち帰りですか？」で分かれる。<strong>自分のノートに、下の図を見ないで、先に描いてみる</strong>。そのあと、図と比べる。</p>
+            <p><strong>体験：注文の受け取りを、フローチャートにする</strong>（約8分）。Aさんの店の「注文を受けて、渡すまで」を、順番に書く。「持ち帰りですか？」で分かれる。<strong>自分のノート（または、スマートフォンのメモやパソコンの図形）に、下の図を見ないで、先に描いてみる</strong>。そのあと、図と比べる。</p>
             <figure class="vz-fig" aria-labelledby="cap-w12-flow">
               <p class="vz-fig-title" id="cap-w12-flow">注文を受けて、渡すまで（<span translate="no">フローチャート</span>の例）</p>
               <svg class="vz-svg" viewBox="0 0 360 440" role="img" aria-labelledby="w12-flow-t w12-flow-d">
@@ -420,7 +420,7 @@
             <p class="lesson-note">この表は、問題でよく使われる書き方を、やさしくまとめたもの。問題文に書き方の説明があるときは、それを優先する。説明がないときは、この表の書き方で読めることが多い（問題ごとに、細かい違いはありうる）。IPAのシラバスは、擬似言語の用語例として、式・条件式・演算子・代入・注釈・入出力・手続・関数・引数・戻り値・データ型を挙げている（確認日：2026-12-15）。</p>
             <div class="exam-q">
               <p class="exam-q-text">【例題③】次のプログラムを実行したとき、最後に出力される count の値はどれか。</p>
-              <pre class="vz-code"><span class="vz-code-line">整数型: i, count</span><span class="vz-code-line">count ← 0</span><span class="vz-code-line">for (i を 1 から 5 まで 1 ずつ増やす)</span><span class="vz-code-line">  if (i ÷ 2 の余り が 0 と等しい)</span><span class="vz-code-line">    count ← count ＋ 1</span><span class="vz-code-line">  endif</span><span class="vz-code-line">endfor</span><span class="vz-code-line">count の値を出力する</span></pre>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">整数型: i, count</span><span class="vz-code-line">count ← 0</span><span class="vz-code-line">for (i を 1 から 5 まで 1 ずつ増やす)</span><span class="vz-code-line">  if (i ÷ 2 の余り が 0 と等しい)</span><span class="vz-code-line">    count ← count ＋ 1</span><span class="vz-code-line">  endif</span><span class="vz-code-line">endfor</span><span class="vz-code-line">count の値を出力する</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">0</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">2</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">3</span></span></div>
@@ -477,7 +477,7 @@
             <p><strong>【問67】配列を小さい順に並べ替えるプログラム</strong>（約14分）。特別な知識はいらない。<strong>1行ずつ追うだけ</strong>で解ける。</p>
             <div class="exam-q">
               <p class="exam-q-text">問67　手続 sort は，要素数が2以上の整数型の配列を引数 numberArray で受け取り，その要素を昇順に並べ替えた結果を出力する。手続 sort の動作確認のために，処理の途中で j の値と workArray の全ての要素を出力する。配列 numberArray を{3, 5, 1, 2, 4}とし，手続 sort を sort(numberArray)として呼び出したとき，j の値が3と出力された直後の workArray の全ての要素の出力はどれか。ここで，配列の要素番号は1から始まる。</p>
-              <pre class="vz-code"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○sort(整数型の配列: numberArray)</span><span class="vz-code-line">  整数型: minIndex, j, k</span><span class="vz-code-line">  整数型の配列: workArray ← numberArray  // 配列の複製を作る</span><span class="vz-code-line">  for (j を 1 から (workArray の要素数 － 1) まで 1 ずつ増やす)</span><span class="vz-code-line">    // j 番目から末尾までの要素の中で最も小さい値をもつ要素の要素番号を</span><span class="vz-code-line">    // 一つ求める</span><span class="vz-code-line">    minIndex ← j</span><span class="vz-code-line">    for (k を (j ＋ 1) から workArray の要素数 まで 1 ずつ増やす)</span><span class="vz-code-line">      if (workArray[k] が workArray[minIndex] より小さい)</span><span class="vz-code-line">        minIndex ← k</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endfor</span><span class="vz-code-line">    workArray[j] と workArray[minIndex] の値を入れ替える</span><span class="vz-code-line"> </span><span class="vz-code-line">    // 動作確認のために，j の値と workArray の全ての要素を出力する</span><span class="vz-code-line">    j の値を出力する</span><span class="vz-code-line">    workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span><span class="vz-code-line">  endfor</span><span class="vz-code-line">  workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span></pre>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○sort(整数型の配列: numberArray)</span><span class="vz-code-line">  整数型: minIndex, j, k</span><span class="vz-code-line">  整数型の配列: workArray ← numberArray  // 配列の複製を作る</span><span class="vz-code-line">  for (j を 1 から (workArray の要素数 － 1) まで 1 ずつ増やす)</span><span class="vz-code-line">    // j 番目から末尾までの要素の中で最も小さい値をもつ要素の要素番号を</span><span class="vz-code-line">    // 一つ求める</span><span class="vz-code-line">    minIndex ← j</span><span class="vz-code-line">    for (k を (j ＋ 1) から workArray の要素数 まで 1 ずつ増やす)</span><span class="vz-code-line">      if (workArray[k] が workArray[minIndex] より小さい)</span><span class="vz-code-line">        minIndex ← k</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endfor</span><span class="vz-code-line">    workArray[j] と workArray[minIndex] の値を入れ替える</span><span class="vz-code-line"> </span><span class="vz-code-line">    // 動作確認のために，j の値と workArray の全ての要素を出力する</span><span class="vz-code-line">    j の値を出力する</span><span class="vz-code-line">    workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span><span class="vz-code-line">  endfor</span><span class="vz-code-line">  workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">1,2,3,4,5</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">1,2,3,5,4</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">4,5,3,2,1</span></span></div>
@@ -503,7 +503,7 @@
             <p><strong>【問85】素数かどうかを調べる関数</strong>（約10分）。a・b に入る言葉を選ぶ問題は、<strong>選択肢を実際に入れて、いくつかの入力で動かして</strong>確かめる。</p>
             <div class="exam-q">
               <p class="exam-q-text">問85　関数isPrimeは，引数として与えられた正の整数が，素数であればtrueを，素数でなければfalseを戻り値とする。例えば，関数isPrimeをisPrime(2)として呼び出したときの戻り値はtrueである。プログラム中のa，bに入れる字句の適切な組合せはどれか。</p>
-              <pre class="vz-code"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○論理型: isPrime(整数型: num)</span><span class="vz-code-line">  整数型: div ← 2</span><span class="vz-code-line">  if (num が 2 [a] )</span><span class="vz-code-line">    return false</span><span class="vz-code-line">  else</span><span class="vz-code-line">    while (num が div [b] )</span><span class="vz-code-line">      if (num ÷ div の余り が 0 と等しい)</span><span class="vz-code-line">        return false</span><span class="vz-code-line">      else</span><span class="vz-code-line">        div ← div + 1</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endwhile</span><span class="vz-code-line">    return true</span><span class="vz-code-line">  endif</span></pre>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○論理型: isPrime(整数型: num)</span><span class="vz-code-line">  整数型: div ← 2</span><span class="vz-code-line">  if (num が 2 [a] )</span><span class="vz-code-line">    return false</span><span class="vz-code-line">  else</span><span class="vz-code-line">    while (num が div [b] )</span><span class="vz-code-line">      if (num ÷ div の余り が 0 と等しい)</span><span class="vz-code-line">        return false</span><span class="vz-code-line">      else</span><span class="vz-code-line">        div ← div + 1</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endwhile</span><span class="vz-code-line">    return true</span><span class="vz-code-line">  endif</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">a：以下／b：と等しい</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">a：以下／b：より大きい</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">a：より小さい／b：と等しい</span></span></div>
@@ -530,7 +530,7 @@
             <p><strong>【問88】正六角形を描くロボット</strong>（約6分）。プログラムは日本語の手順。<strong>カウンタの値を、表で追う</strong>と、何回繰り返すかが分かる。</p>
             <div class="exam-q">
               <p class="exam-q-text">問88　プログラミングすることによって，ペンの上げ下げ，直進及び右回りの方向転換が可能なロボットがある。このロボットに1辺が1mの正六角形を描画させるプログラムを作成した。次の正六角形描画プログラムのa，bに入れる字句の適切な組合せはどれか。</p>
-              <pre class="vz-code"><span class="vz-code-line">〔正六角形描画プログラム〕</span><span class="vz-code-line">(1) ペンを下ろす。</span><span class="vz-code-line">(2) 処理回数のカウンタに [a] を設定する。</span><span class="vz-code-line">(3) 次の処理を順に実行する。</span><span class="vz-code-line">・1m直進する。</span><span class="vz-code-line">・右回りに [b] 度方向転換する。</span><span class="vz-code-line">・処理回数のカウンタに1を加える。</span><span class="vz-code-line">(4) 処理回数のカウンタが6未満の場合は，(3)に戻る。</span><span class="vz-code-line">(5) ペンを上げる。</span></pre>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔正六角形描画プログラム〕</span><span class="vz-code-line">(1) ペンを下ろす。</span><span class="vz-code-line">(2) 処理回数のカウンタに [a] を設定する。</span><span class="vz-code-line">(3) 次の処理を順に実行する。</span><span class="vz-code-line">・1m直進する。</span><span class="vz-code-line">・右回りに [b] 度方向転換する。</span><span class="vz-code-line">・処理回数のカウンタに1を加える。</span><span class="vz-code-line">(4) 処理回数のカウンタが6未満の場合は，(3)に戻る。</span><span class="vz-code-line">(5) ペンを上げる。</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">a：0／b：60</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">a：0／b：120</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">a：1／b：60</span></span></div>
@@ -579,7 +579,7 @@
           <div class="timeline-body">
 
             <p><strong>⑤ システム開発：アプリを、どう作るか（約17分、教科書 p.134-137）</strong></p>
-            <p>Aさんの困りごと4。手順がまとまったら、レジのアプリとして作る。システム（アプリ）を作る仕事は、いくつかの<strong>工程</strong>に分かれる。IPAのシラバスは、システム開発のプロセスとして、<span translate="no">要件定義</span>、設計、プログラミング（<span translate="no">単体テスト</span>まで）、統合・テスト、導入・受入れ、保守を挙げている（確認日：2026-12-15）。</p>
+            <p>Aさんの困りごと4。手順がまとまったら、レジのアプリとして作る。システム（アプリ）を作る仕事は、いくつかの<strong>工程</strong>に分かれる。IPAのシラバスは、システム開発のプロセスとして、<span translate="no">要件定義</span>、<span translate="no">設計</span>、<span translate="no">プログラミング</span>（<span translate="no">単体テスト</span>まで）、<span translate="no">統合・テスト</span>、<span translate="no">導入・受入れ</span>、<span translate="no">保守</span>を挙げている（確認日：2026-12-15）。</p>
             <figure class="vz-fig" aria-labelledby="cap-w12-dev">
               <p class="vz-fig-title" id="cap-w12-dev">システム開発の2つの進め方</p>
               <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="w12-dev-t w12-dev-d">
@@ -661,7 +661,7 @@
 
     <div class="syllabus-section" id="sec-terms">
       <h2>用語カード（今日の用語）</h2>
-      <p class="lesson-note">用語カードは、今日の授業で出る用語と、その意味のリスト。授業の最後に、フォームで<strong>今回覚えた用語</strong>にチェックを入れて提出する。用語は日本語のまま覚える。試験は日本語で行われる。</p>
+      <p class="lesson-note">用語カードは、今日の授業で出る用語と、その意味のリスト。ゲームのステージ2に出る復習の3語（<span translate="no">排他的論理和</span>・<span translate="no">ITガバナンス</span>・<span translate="no">差分バックアップ</span>）は、今日の提出の用語ではない。意味は、ゲームの最後の画面で確かめる（<span translate="no">排他的論理和</span>は、第11回の用語カードにもある）。授業の最後に、フォームで<strong>今回覚えた用語</strong>にチェックを入れて提出する。用語は日本語のまま覚える。試験は日本語で行われる。</p>
       <div class="table-wrap">
         <table class="schedule-table">
           <thead><tr><th>用語</th><th>意味</th></tr></thead>
@@ -714,7 +714,7 @@
             </div>
             <div class="quiz-feedback" hidden>
               <p class="quiz-result"></p>
-              <p><span translate="no">キュー</span>は、先に入れたデータから先に取り出す（先入れ先出し）。お店の行列と同じ。<span translate="no">スタック</span>は、あとから入れたデータを先に取り出す（後入れ先出し）。積み重ねたお皿の、上から取るのと同じ。<span translate="no">配列</span>は、番号をつけて並べたデータ。2分木は、1つのデータから2つに枝分かれする木の形のデータ構造。</p>
+              <p><span translate="no">キュー</span>は、先に入れたデータから先に取り出す（先入れ先出し）。お店の行列と同じ。<span translate="no">スタック</span>は、あとから入れたデータを先に取り出す（後入れ先出し）。積み重ねたお皿の、上から取るのと同じ。<span translate="no">配列</span>は、番号をつけて並べたデータ。2分木は、各データから、最大2つに枝分かれする木の形のデータ構造。</p>
               <button type="button" class="quiz-retry">もう一度</button>
             </div>
           </div>
@@ -734,7 +734,7 @@
           </div>
           <div class="quiz" aria-live="polite" data-answer="ウ">
             <p class="quiz-q"><span class="quiz-q-num">Q4</span>次のプログラムを実行したとき、最後に出力される total の値はどれか。</p>
-            <pre class="vz-code"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">整数型: i, total</span><span class="vz-code-line">total ← 0</span><span class="vz-code-line">for (i を 1 から 4 まで 1 ずつ増やす)</span><span class="vz-code-line">  total ← total ＋ i</span><span class="vz-code-line">endfor</span><span class="vz-code-line">total の値を出力する</span></pre>
+            <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">整数型: i, total</span><span class="vz-code-line">total ← 0</span><span class="vz-code-line">for (i を 1 から 4 まで 1 ずつ増やす)</span><span class="vz-code-line">  total ← total ＋ i</span><span class="vz-code-line">endfor</span><span class="vz-code-line">total の値を出力する</span></pre>
             <div class="quiz-choices">
               <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">4</span></span></button>
               <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">6</span></span></button>
@@ -743,7 +743,7 @@
             </div>
             <div class="quiz-feedback" hidden>
               <p class="quiz-result"></p>
-              <p>1行ずつ、変数の値を表に書いて追う。最初 total は0。i＝1 のとき total＝0＋1＝1。i＝2 のとき 1＋2＝3。i＝3 のとき 3＋3＝6。i＝4 のとき 6＋4＝10。繰り返しが終わって、10を出力する。6は i＝3 までの値。24は、1×2×3×4（足し算ではなく、かけ算にしたとき）。</p>
+              <p>1行ずつ、変数の値を表に書いて追う。最初 total は0。i＝1 のとき total＝0＋1＝1。i＝2 のとき 1＋2＝3。i＝3 のとき 3＋3＝6。i＝4 のとき 6＋4＝10。繰り返しが終わって、10を出力する。6は i＝3 までの値。24は、1×2×3×4（かけ算）の答え。このプログラムは足し算なので、24にならない。</p>
               <button type="button" class="quiz-retry">もう一度</button>
             </div>
           </div>
