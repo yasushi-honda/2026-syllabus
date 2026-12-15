@@ -103,7 +103,7 @@
 
     <div class="bh-bar">
       <span>得点 <strong id="bhScore">0</strong> 点</span>
-      <span>ステージ <strong id="bhStage">―</strong></span>
+      <span>ステージ <strong id="bhStage">未選択</strong></span>
       <span><button class="bh-btn bh-btn--sub" type="button" id="bhHomeBtn">ステージを選ぶ</button></span>
     </div>
     <div class="bh-sr" aria-live="polite" id="bhLive"></div>
@@ -394,7 +394,7 @@
 
   function totalPoints() { var t = 0; Object.keys(S.points).forEach(function (k) { t += S.points[k]; }); return t; }
   function stagePoints(stageId) { var t = 0; LOGIC.questionsOf(stageId).forEach(function (q) { t += (S.points[q.id] || 0); }); return t; }
-  function updateBar() { $('bhScore').textContent = totalPoints(); $('bhStage').textContent = S.stage ? S.stage + ' / 3' : '―'; }
+  function updateBar() { $('bhScore').textContent = totalPoints(); $('bhStage').textContent = S.stage ? S.stage + ' / 3' : '未選択'; }
   function view(html) { var v = $('bhView'); v.innerHTML = html; v.classList.remove('bh-pop'); void v.offsetWidth; v.classList.add('bh-pop'); updateBar(); var hd = v.querySelector('h2'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); } }
   function tagOf(q) { return q.group === 'game' ? '<span class="bh-tag bh-tag--game">ゲーム班のコード</span>' : '<span class="bh-tag bh-tag--ec">EC班のコード</span>'; }
 
