@@ -310,29 +310,37 @@
               <p class="vz-fig-title" id="cap-w12-three">3つの基本構造：<span translate="no">順次</span>・<span translate="no">選択</span>・<span translate="no">繰返し</span></p>
               <svg class="vz-svg" viewBox="0 0 360 268" role="img" aria-labelledby="w12-three-t w12-three-d">
                 <title id="w12-three-t">3つの基本構造：順次・選択・繰返し</title>
-                <desc id="w12-three-d">左は順次。処理1、処理2、処理3が上から下へ順に進む。中央は選択。ひし形の判断から、はいなら処理A、いいえなら処理Bに分かれ、あとで合流する。右は繰返し。判断で、続けるなら処理を行ってから判断に戻り、終わりなら次へ進む。</desc>
-                <text class="t-b t-c" x="62" y="20" translate="no">順次</text>
-                <rect class="box-white" x="22" y="36" width="80" height="32" rx="4"/>
-                <rect class="box-white" x="22" y="92" width="80" height="32" rx="4"/>
-                <rect class="box-white" x="22" y="148" width="80" height="32" rx="4"/>
-                <text class="t-sm t-c" x="62" y="57">処理1</text>
-                <text class="t-sm t-c" x="62" y="113">処理2</text>
-                <text class="t-sm t-c" x="62" y="169">処理3</text>
-                <line class="line" x1="62" y1="68" x2="62" y2="90" marker-end="url(#mk-sm)"/>
-                <line class="line" x1="62" y1="124" x2="62" y2="146" marker-end="url(#mk-sm)"/>
-                <text class="t-sm t-c" x="62" y="208">上から順に</text>
-                <text class="t-b t-c" x="180" y="20" translate="no">選択</text>
-                <polygon class="box-orange" points="180,34 222,64 180,94 138,64"/>
-                <text class="t-sm t-c" x="180" y="68">条件</text>
-                <rect class="box-white" x="130" y="116" width="48" height="30" rx="4"/>
-                <rect class="box-white" x="190" y="116" width="48" height="30" rx="4"/>
-                <text class="t-sm t-c" x="154" y="136">処理A</text>
-                <text class="t-sm t-c" x="214" y="136">処理B</text>
-                <line class="line" x1="150" y1="78" x2="154" y2="114" marker-end="url(#mk-sm)"/>
-                <line class="line" x1="210" y1="78" x2="214" y2="114" marker-end="url(#mk-sm)"/>
-                <text class="t-sm" x="124" y="100">はい</text>
-                <text class="t-sm" x="226" y="104">いいえ</text>
-                <text class="t-sm t-c" x="180" y="208">条件で分ける</text>
+                <desc id="w12-three-d">左は順次。処理1、処理2、処理3が上から下へ順に進む。中央は選択。ひし形の判断から、はいなら処理A、いいえなら処理Bに分かれ、あとで合流して次へ進む。右は繰返し。判断で、はいなら処理を行ってから判断に戻り、いいえなら繰返しを出て次へ進む。</desc>
+                <g transform="translate(-12,0)">
+                  <text class="t-b t-c" x="62" y="20" translate="no">順次</text>
+                  <rect class="box-white" x="22" y="36" width="80" height="32" rx="4"/>
+                  <rect class="box-white" x="22" y="92" width="80" height="32" rx="4"/>
+                  <rect class="box-white" x="22" y="148" width="80" height="32" rx="4"/>
+                  <text class="t-sm t-c" x="62" y="57">処理1</text>
+                  <text class="t-sm t-c" x="62" y="113">処理2</text>
+                  <text class="t-sm t-c" x="62" y="169">処理3</text>
+                  <line class="line" x1="62" y1="68" x2="62" y2="90" marker-end="url(#mk-sm)"/>
+                  <line class="line" x1="62" y1="124" x2="62" y2="146" marker-end="url(#mk-sm)"/>
+                  <text class="t-sm t-c" x="62" y="208">上から順に</text>
+                </g>
+                <g transform="translate(-30,0)">
+                  <text class="t-b t-c" x="180" y="20" translate="no">選択</text>
+                  <polygon class="box-orange" points="180,34 222,64 180,94 138,64"/>
+                  <text class="t-sm t-c" x="180" y="68">条件</text>
+                  <rect class="box-white" x="130" y="116" width="48" height="30" rx="4"/>
+                  <rect class="box-white" x="190" y="116" width="48" height="30" rx="4"/>
+                  <text class="t-sm t-c" x="154" y="136">処理A</text>
+                  <text class="t-sm t-c" x="214" y="136">処理B</text>
+                  <line class="line" x1="150" y1="78" x2="154" y2="114" marker-end="url(#mk-sm)"/>
+                  <line class="line" x1="210" y1="78" x2="214" y2="114" marker-end="url(#mk-sm)"/>
+                  <text class="t-sm" x="124" y="100">はい</text>
+                  <text class="t-sm" x="226" y="100">いいえ</text>
+                  <line class="line" x1="154" y1="146" x2="154" y2="164"/>
+                  <line class="line" x1="214" y1="146" x2="214" y2="164"/>
+                  <line class="line" x1="154" y1="164" x2="214" y2="164"/>
+                  <line class="line" x1="184" y1="164" x2="184" y2="186" marker-end="url(#mk-sm)"/>
+                  <text class="t-sm t-c" x="184" y="208">条件で分ける</text>
+                </g>
                 <text class="t-b t-c" x="298" y="20" translate="no">繰返し</text>
                 <polygon class="box-orange" points="298,34 340,64 298,94 256,64"/>
                 <text class="t-sm t-c" x="298" y="68">続ける？</text>
@@ -341,6 +349,8 @@
                 <line class="line" x1="298" y1="94" x2="298" y2="114" marker-end="url(#mk-sm)"/>
                 <text class="t-sm" x="304" y="108">はい</text>
                 <path class="line" d="M260,131 L246,131 L246,64 L254,64" fill="none" marker-end="url(#mk-sm)"/>
+                <path class="line" d="M340,64 L352,64 L352,188" fill="none" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="348" y="172" text-anchor="end">いいえ</text>
                 <text class="t-sm t-c" x="298" y="208">何度も行う</text>
                 <text class="t-sm" x="18" y="244">手順は、ふつう、この3つの組み合わせ。</text>
                 <text class="t-sm" x="18" y="262">「いいえ」なら、繰返しを出て次へ進む。</text>
@@ -351,7 +361,7 @@
             <p><strong>体験：注文の受け取りを、フローチャートにする</strong>（約8分）。Aさんの店の「注文を受けて、渡すまで」を、順番に書く。「持ち帰りですか？」で分かれる。<strong>自分のノートに、下の図を見ないで、先に描いてみる</strong>。そのあと、図と比べる。</p>
             <figure class="vz-fig" aria-labelledby="cap-w12-flow">
               <p class="vz-fig-title" id="cap-w12-flow">注文を受けて、渡すまで（<span translate="no">フローチャート</span>の例）</p>
-              <svg class="vz-svg" viewBox="0 0 360 420" role="img" aria-labelledby="w12-flow-t w12-flow-d">
+              <svg class="vz-svg" viewBox="0 0 360 440" role="img" aria-labelledby="w12-flow-t w12-flow-d">
                 <title id="w12-flow-t">注文を受けて、渡すまでのフローチャート</title>
                 <desc id="w12-flow-d">上から下へ。開始、注文を聞く、ひし形の判断「持ち帰りか？」。はいなら「袋に入れる」、いいえなら「お皿に盛る」。2つが合流して、「会計をする」、「商品を渡す」、終了。</desc>
                 <rect class="box-blue" x="130" y="6" width="100" height="32" rx="16"/>
@@ -382,12 +392,13 @@
                 <line class="line" x1="180" y1="342" x2="180" y2="356" marker-end="url(#mk-sm)"/>
                 <rect class="box-white" x="110" y="358" width="140" height="30" rx="4"/>
                 <text class="t-sm t-c" x="180" y="378">商品を渡す</text>
-                <rect class="box-blue" x="130" y="394" width="100" height="22" rx="11"/>
-                <text class="t-sm t-c" x="180" y="410">終了</text>
+                <line class="line" x1="180" y1="388" x2="180" y2="408" marker-end="url(#mk-sm)"/>
+                <rect class="box-blue" x="130" y="410" width="100" height="24" rx="12"/>
+                <text class="t-sm t-c" x="180" y="427">終了</text>
               </svg>
               <figcaption>ひし形（<span translate="no">選択</span>）で道が分かれて、あとで1つに合流する。ほかの部分は、上から順に進む（<span translate="no">順次</span>）。</figcaption>
             </figure>
-            <p><strong>繰返し</strong>を使う例：「お客さんが全員終わるまで、注文を受ける」。ひし形で「まだお客さんがいる？」と判断し、「はい」なら処理を行って、ひし形に戻る。「いいえ」で、次へ進む。</p>
+            <p><strong><span translate="no">繰返し</span></strong>を使う例：「お客さんが全員終わるまで、注文を受ける」。ひし形で「まだお客さんがいる？」と判断し、「はい」なら処理を行って、ひし形に戻る。「いいえ」で、次へ進む。</p>
 
             <p><strong>③ <span translate="no">擬似言語</span>：手順を、決まった書き方で表す（約15分、教科書 p.216-）</strong></p>
             <p>図の代わりに、<strong>文字で、決まった書き方</strong>で手順を表すのが<strong><span translate="no">擬似言語</span></strong>。実際のプログラミング言語に近いが、パソコンで動かすものではなく、<strong>人が読んで、動きを確かめる</strong>ためのもの。試験の問題では、擬似言語で書かれたプログラムが出る。問題によっては書き方の説明がつくが、<strong>問67・問85の問題冊子のページには、書き方の説明はない</strong>（確認日：2026-12-15）。<strong>次の書き方</strong>は、その問67・問85の問題で使われているもの（授業用の整理）。知っておくと、説明がなくても読める。</p>
@@ -396,12 +407,12 @@
                 <thead><tr><th>書き方</th><th>意味</th></tr></thead>
                 <tbody>
                   <tr><td><span translate="no">整数型: count</span></td><td>変数 <span translate="no">count</span> を、整数を入れる入れ物として用意する（変数＝値を入れておく名前つきの入れ物）</td></tr>
-                  <tr><td><span translate="no">count ← 0</span></td><td><strong>代入</strong>。右の値を、左の変数に入れる（矢印の向きに入れる）</td></tr>
+                  <tr><td><span translate="no">count ← 0</span></td><td><strong><span translate="no">代入</span></strong>。右の値を、左の変数に入れる（矢印の向きに入れる）</td></tr>
                   <tr><td><span translate="no">a[3]</span></td><td>配列 <span translate="no">a</span> の3番目の値</td></tr>
-                  <tr><td><span translate="no">if (条件) … else … endif</span></td><td><strong>選択</strong>。条件が成り立つときと、成り立たないときで、行う処理を分ける</td></tr>
-                  <tr><td><span translate="no">for (i を 1 から 4 まで 1 ずつ増やす) … endfor</span></td><td><strong>繰返し</strong>（回数が決まっている）。<span translate="no">i</span> を1、2、3、4と変えながら、中の処理を繰り返す</td></tr>
-                  <tr><td><span translate="no">while (条件) … endwhile</span></td><td><strong>繰返し</strong>（条件が成り立つあいだ）。条件を調べて、成り立つあいだ、中の処理を繰り返す</td></tr>
-                  <tr><td><span translate="no">○名前(…)</span>・<span translate="no">return</span></td><td>まとまった処理に名前をつけたものの始まり。結果（戻り値）を返すものが<strong>関数</strong>（問85）、返さないものが<strong>手続</strong>（問67の <span translate="no">sort</span>）。<span translate="no">return</span> は、結果を返して終わる</td></tr>
+                  <tr><td><span translate="no">if (条件) … else … endif</span></td><td><strong><span translate="no">選択</span></strong>。条件が成り立つときと、成り立たないときで、行う処理を分ける</td></tr>
+                  <tr><td><span translate="no">for (i を 1 から 4 まで 1 ずつ増やす) … endfor</span></td><td><strong><span translate="no">繰返し</span></strong>（回数が決まっている）。<span translate="no">i</span> を1、2、3、4と変えながら、中の処理を繰り返す</td></tr>
+                  <tr><td><span translate="no">while (条件) … endwhile</span></td><td><strong><span translate="no">繰返し</span></strong>（条件が成り立つあいだ）。条件を調べて、成り立つあいだ、中の処理を繰り返す</td></tr>
+                  <tr><td><span translate="no">○名前(…)</span>・<span translate="no">return</span></td><td>まとまった処理に名前をつけたものの始まり。結果（戻り値）を返すものが<strong><span translate="no">関数</span></strong>（問85）、返さないものが<strong><span translate="no">手続</span></strong>（問67の <span translate="no">sort</span>）。<span translate="no">return</span> は、結果を返して終わる</td></tr>
                   <tr><td><span translate="no">// …</span></td><td>注釈（メモ）。動きには関係ない</td></tr>
                 </tbody>
               </table>
@@ -409,7 +420,7 @@
             <p class="lesson-note">この表は、問題でよく使われる書き方を、やさしくまとめたもの。問題文に書き方の説明があるときは、それを優先する。説明がないときは、この表の書き方で読めることが多い（問題ごとに、細かい違いはありうる）。IPAのシラバスは、擬似言語の用語例として、式・条件式・演算子・代入・注釈・入出力・手続・関数・引数・戻り値・データ型を挙げている（確認日：2026-12-15）。</p>
             <div class="exam-q">
               <p class="exam-q-text">【例題③】次のプログラムを実行したとき、最後に出力される count の値はどれか。</p>
-              <pre class="vz-code" role="img" aria-label="擬似言語のプログラム。整数型の変数 i と count を用意し、count に0を入れる。i を1から5まで1ずつ増やしながら繰り返す。中で、i を2で割った余りが0と等しいなら、count に1を足す。繰り返しが終わったら、count を出力する。"><span class="vz-code-line">整数型: i, count</span><span class="vz-code-line">count ← 0</span><span class="vz-code-line">for (i を 1 から 5 まで 1 ずつ増やす)</span><span class="vz-code-line">  if (i ÷ 2 の余り が 0 と等しい)</span><span class="vz-code-line">    count ← count ＋ 1</span><span class="vz-code-line">  endif</span><span class="vz-code-line">endfor</span><span class="vz-code-line">count の値を出力する</span></pre>
+              <pre class="vz-code"><span class="vz-code-line">整数型: i, count</span><span class="vz-code-line">count ← 0</span><span class="vz-code-line">for (i を 1 から 5 まで 1 ずつ増やす)</span><span class="vz-code-line">  if (i ÷ 2 の余り が 0 と等しい)</span><span class="vz-code-line">    count ← count ＋ 1</span><span class="vz-code-line">  endif</span><span class="vz-code-line">endfor</span><span class="vz-code-line">count の値を出力する</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">0</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">2</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">3</span></span></div>
@@ -466,7 +477,7 @@
             <p><strong>【問67】配列を小さい順に並べ替えるプログラム</strong>（約14分）。特別な知識はいらない。<strong>1行ずつ追うだけ</strong>で解ける。</p>
             <div class="exam-q">
               <p class="exam-q-text">問67　手続 sort は，要素数が2以上の整数型の配列を引数 numberArray で受け取り，その要素を昇順に並べ替えた結果を出力する。手続 sort の動作確認のために，処理の途中で j の値と workArray の全ての要素を出力する。配列 numberArray を{3, 5, 1, 2, 4}とし，手続 sort を sort(numberArray)として呼び出したとき，j の値が3と出力された直後の workArray の全ての要素の出力はどれか。ここで，配列の要素番号は1から始まる。</p>
-              <pre class="vz-code" role="img" aria-label="手続 sort のプログラム。整数型の配列 workArray に numberArray の複製を作る。j を1から（workArray の要素数－1）まで1ずつ増やす繰り返しの中で、minIndex に j を入れ、k を（j＋1）から workArray の要素数まで1ずつ増やしながら、workArray[k] が workArray[minIndex] より小さければ minIndex に k を入れる。繰り返しのあと、workArray[j] と workArray[minIndex] の値を入れ替える。そのあと、j の値と workArray の全ての要素を、先頭から順にコンマ区切りで出力する。最後に workArray の全ての要素を出力する。"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○sort(整数型の配列: numberArray)</span><span class="vz-code-line">  整数型: minIndex, j, k</span><span class="vz-code-line">  整数型の配列: workArray ← numberArray  // 配列の複製を作る</span><span class="vz-code-line">  for (j を 1 から (workArray の要素数 － 1) まで 1 ずつ増やす)</span><span class="vz-code-line">    // j 番目から末尾までの要素の中で最も小さい値をもつ要素の要素番号を</span><span class="vz-code-line">    // 一つ求める</span><span class="vz-code-line">    minIndex ← j</span><span class="vz-code-line">    for (k を (j ＋ 1) から workArray の要素数 まで 1 ずつ増やす)</span><span class="vz-code-line">      if (workArray[k] が workArray[minIndex] より小さい)</span><span class="vz-code-line">        minIndex ← k</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endfor</span><span class="vz-code-line">    workArray[j] と workArray[minIndex] の値を入れ替える</span><span class="vz-code-line"> </span><span class="vz-code-line">    // 動作確認のために，j の値と workArray の全ての要素を出力する</span><span class="vz-code-line">    j の値を出力する</span><span class="vz-code-line">    workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span><span class="vz-code-line">  endfor</span><span class="vz-code-line">  workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span></pre>
+              <pre class="vz-code"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○sort(整数型の配列: numberArray)</span><span class="vz-code-line">  整数型: minIndex, j, k</span><span class="vz-code-line">  整数型の配列: workArray ← numberArray  // 配列の複製を作る</span><span class="vz-code-line">  for (j を 1 から (workArray の要素数 － 1) まで 1 ずつ増やす)</span><span class="vz-code-line">    // j 番目から末尾までの要素の中で最も小さい値をもつ要素の要素番号を</span><span class="vz-code-line">    // 一つ求める</span><span class="vz-code-line">    minIndex ← j</span><span class="vz-code-line">    for (k を (j ＋ 1) から workArray の要素数 まで 1 ずつ増やす)</span><span class="vz-code-line">      if (workArray[k] が workArray[minIndex] より小さい)</span><span class="vz-code-line">        minIndex ← k</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endfor</span><span class="vz-code-line">    workArray[j] と workArray[minIndex] の値を入れ替える</span><span class="vz-code-line"> </span><span class="vz-code-line">    // 動作確認のために，j の値と workArray の全ての要素を出力する</span><span class="vz-code-line">    j の値を出力する</span><span class="vz-code-line">    workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span><span class="vz-code-line">  endfor</span><span class="vz-code-line">  workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">1,2,3,4,5</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">1,2,3,5,4</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">4,5,3,2,1</span></span></div>
@@ -492,7 +503,7 @@
             <p><strong>【問85】素数かどうかを調べる関数</strong>（約10分）。a・b に入る言葉を選ぶ問題は、<strong>選択肢を実際に入れて、いくつかの入力で動かして</strong>確かめる。</p>
             <div class="exam-q">
               <p class="exam-q-text">問85　関数isPrimeは，引数として与えられた正の整数が，素数であればtrueを，素数でなければfalseを戻り値とする。例えば，関数isPrimeをisPrime(2)として呼び出したときの戻り値はtrueである。プログラム中のa，bに入れる字句の適切な組合せはどれか。</p>
-              <pre class="vz-code" role="img" aria-label="関数 isPrime のプログラム。整数型の div に2を入れる。num が2 a のとき false を返す。そうでなければ、num が div b のあいだ繰り返す。繰り返しの中で、num÷div の余りが0と等しければ false を返し、そうでなければ div に1を足す。繰り返しが終わったら true を返す。"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○論理型: isPrime(整数型: num)</span><span class="vz-code-line">  整数型: div ← 2</span><span class="vz-code-line">  if (num が 2 [a] )</span><span class="vz-code-line">    return false</span><span class="vz-code-line">  else</span><span class="vz-code-line">    while (num が div [b] )</span><span class="vz-code-line">      if (num ÷ div の余り が 0 と等しい)</span><span class="vz-code-line">        return false</span><span class="vz-code-line">      else</span><span class="vz-code-line">        div ← div + 1</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endwhile</span><span class="vz-code-line">    return true</span><span class="vz-code-line">  endif</span></pre>
+              <pre class="vz-code"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○論理型: isPrime(整数型: num)</span><span class="vz-code-line">  整数型: div ← 2</span><span class="vz-code-line">  if (num が 2 [a] )</span><span class="vz-code-line">    return false</span><span class="vz-code-line">  else</span><span class="vz-code-line">    while (num が div [b] )</span><span class="vz-code-line">      if (num ÷ div の余り が 0 と等しい)</span><span class="vz-code-line">        return false</span><span class="vz-code-line">      else</span><span class="vz-code-line">        div ← div + 1</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endwhile</span><span class="vz-code-line">    return true</span><span class="vz-code-line">  endif</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">a：以下／b：と等しい</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">a：以下／b：より大きい</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">a：より小さい／b：と等しい</span></span></div>
@@ -519,7 +530,7 @@
             <p><strong>【問88】正六角形を描くロボット</strong>（約6分）。プログラムは日本語の手順。<strong>カウンタの値を、表で追う</strong>と、何回繰り返すかが分かる。</p>
             <div class="exam-q">
               <p class="exam-q-text">問88　プログラミングすることによって，ペンの上げ下げ，直進及び右回りの方向転換が可能なロボットがある。このロボットに1辺が1mの正六角形を描画させるプログラムを作成した。次の正六角形描画プログラムのa，bに入れる字句の適切な組合せはどれか。</p>
-              <pre class="vz-code" role="img" aria-label="正六角形描画プログラム。（1）ペンを下ろす。（2）処理回数のカウンタに a を設定する。（3）次の処理を順に実行する。1m直進する。右回りに b 度方向転換する。処理回数のカウンタに1を加える。（4）処理回数のカウンタが6未満の場合は、（3）に戻る。（5）ペンを上げる。"><span class="vz-code-line">〔正六角形描画プログラム〕</span><span class="vz-code-line">(1) ペンを下ろす。</span><span class="vz-code-line">(2) 処理回数のカウンタに [a] を設定する。</span><span class="vz-code-line">(3) 次の処理を順に実行する。</span><span class="vz-code-line">・1m直進する。</span><span class="vz-code-line">・右回りに [b] 度方向転換する。</span><span class="vz-code-line">・処理回数のカウンタに1を加える。</span><span class="vz-code-line">(4) 処理回数のカウンタが6未満の場合は，(3)に戻る。</span><span class="vz-code-line">(5) ペンを上げる。</span></pre>
+              <pre class="vz-code"><span class="vz-code-line">〔正六角形描画プログラム〕</span><span class="vz-code-line">(1) ペンを下ろす。</span><span class="vz-code-line">(2) 処理回数のカウンタに [a] を設定する。</span><span class="vz-code-line">(3) 次の処理を順に実行する。</span><span class="vz-code-line">・1m直進する。</span><span class="vz-code-line">・右回りに [b] 度方向転換する。</span><span class="vz-code-line">・処理回数のカウンタに1を加える。</span><span class="vz-code-line">(4) 処理回数のカウンタが6未満の場合は，(3)に戻る。</span><span class="vz-code-line">(5) ペンを上げる。</span></pre>
               <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">a：0／b：60</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">a：0／b：120</span></span></div>
               <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">a：1／b：60</span></span></div>
@@ -723,7 +734,7 @@
           </div>
           <div class="quiz" aria-live="polite" data-answer="ウ">
             <p class="quiz-q"><span class="quiz-q-num">Q4</span>次のプログラムを実行したとき、最後に出力される total の値はどれか。</p>
-            <pre class="vz-code" role="img" aria-label="擬似言語のプログラム。整数型の変数 i と total を用意し、total に0を入れる。i を1から4まで1ずつ増やしながら、total に i を足す。繰り返しが終わったら、total の値を出力する。"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">整数型: i, total</span><span class="vz-code-line">total ← 0</span><span class="vz-code-line">for (i を 1 から 4 まで 1 ずつ増やす)</span><span class="vz-code-line">  total ← total ＋ i</span><span class="vz-code-line">endfor</span><span class="vz-code-line">total の値を出力する</span></pre>
+            <pre class="vz-code"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">整数型: i, total</span><span class="vz-code-line">total ← 0</span><span class="vz-code-line">for (i を 1 から 4 まで 1 ずつ増やす)</span><span class="vz-code-line">  total ← total ＋ i</span><span class="vz-code-line">endfor</span><span class="vz-code-line">total の値を出力する</span></pre>
             <div class="quiz-choices">
               <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">4</span></span></button>
               <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">6</span></span></button>
