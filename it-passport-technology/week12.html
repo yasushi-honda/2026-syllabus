@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第12回 手順を作る：アルゴリズムと開発 | ITパスポート テクノロジー系</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=27">
+</head>
+<body data-furigana="furigana/week12.json">
+  <!-- 公式情報確認: 2026-12-15 (IPA「ITパスポート試験シラバス Ver.6.5」の「36. データ構造」（用語例: リスト・キュー・スタック・木構造・2分木。配列を含む）、「37. アルゴリズムとプログラミング」（基本構造=順次・選択・繰返し、流れ図〔フローチャート〕と擬似言語、用語例: 式・条件式・演算子・代入・注釈・入出力・手続・関数・引数・戻り値・データ型）、「38. プログラム言語」、「25. システム開発技術」（要件定義・設計・プログラミング〔単体テスト〕・統合・テスト・導入・受入れ・保守）、「26. 開発プロセス・手法」（用語例: ウォーターフォールモデル・スパイラルモデル・プロトタイピングモデル・RAD・リバースエンジニアリング。アジャイルの特徴）を、PDFをテキスト化して原文照合）。
+       令和8年度 ITパスポート試験 公開問題の問67・問85・問88は、問題冊子（画像PDF）のp.32・p.41・p.43のページ画像を目視して問題文と選択肢を確認し、解答例PDF（問67=イ、問85=エ、問88=ア）で正答を照合した。授業では中間テスト（第10回）で使った問題で、今回は「動きの追い方」を学ぶ教材として、出典を明記して原文どおりに使う。トレース表の値は、プログラムを実際に実行して手計算と一致することを確かめた。
+       試験の一時休止・再開: IPA「CBT方式で実施するITパスポート試験…における2027年1月以降の実施予定について」（公開日2026-11-05）を2026-12-15に取得して再確認（休止は2026-12-28から、再開は2027年1月下旬予定、申込受付は1月中旬以降の予定、会場によっては2026-12-27より前に試験を実施していない場合がある、年内の申込分は12/27までに受験が必要、現時点の予定で変更の可能性がある）。新試験制度（2027年度春頃の開始予定、出題分野を「ビジネス」「テクノロジ」「セキュリティ・倫理」に再整理）はIPAプレス発表（2026-03-31、確認日2026-12-08）の「案」。
+       本文のやさしい言い換え（公的資料の逐語引用ではない）: 配列・スタック・キューの説明、フローチャートの記号と3つの基本構造の説明、擬似言語の書き方の一覧、トレース表の書き方、ウォーターフォールモデル・アジャイルの説明（アジャイルの1文だけはシラバスの記述「迅速かつ適応的にソフトウェア開発を行う軽量な開発手法」に沿う）。確認テスト・練習クイズ・フォームの解説は、この言い換えのまま。
+       書かなかったこと: リスト・木構造・2分木の詳しい説明（名前だけ）、探索・整列のアルゴリズムの種類（選択ソートは問67の動きを追う中でだけ出る）、再帰、関数の引数と戻り値の詳しい説明（問85を読むのに必要な範囲だけ）、プログラム言語の種類、マークアップ言語、スパイラルモデル・RADの詳しい説明、ソフトウェアの見積り、追加の過去問探し（今回はしない。指定の3題以外の例題は授業用の自作と明記）。 -->
+  <!-- 挿絵4枚（images/week12-story-1〜4.jpg）は、画像生成AIで作る予定だったが、2026-12-15の作成時点では未作成（画像生成の認証が使えなかったため）。作ったら、1〜4の各 li の先頭に <img class="vz-step-img" src="images/week12-story-N.jpg" alt="…" width="800" height="597" loading="lazy"> を足す。画像内に文字・実在の人物や企業のロゴは含めない。Aさん=第2〜11回と同じ設定の架空の人物。カフェも架空 -->
+  <!-- 用語カードの14語は、フォーム「ITパスポート 第12回 今回覚えた用語」の選択肢と一致。ゲーム term-shooter.html の第12回データ（TERM_SETS[12]）は、stage1=配列・スタック・キュー・フローチャート・擬似言語・順次・選択、stage2=繰返し・代入・関数・要件定義・単体テスト・ウォーターフォールモデル・アジャイルに、第11回の弱点（排他的論理和・ITガバナンス・差分バックアップ）の復習を加えたもの -->
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--amber">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../it-passport-technology.html">ITパスポート テクノロジー系</a>
+        <span>/</span>
+        <span>第12回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">手順を作る：<wbr>アルゴリズムと開発</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 12</span>
+            <span class="page-badge">水曜 1・2限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-amber">
+
+    <div class="message-box">このページはブラウザの翻訳機能で母語に翻訳できます。ただし、試験に出る主な専門用語（例: <span translate="no">配列</span>、<span translate="no">フローチャート</span>、<span translate="no">擬似言語</span>）は翻訳されないように設定しています。<strong>本番のITパスポート試験は日本語で行われる</strong>ので、専門用語は日本語のまま覚えてください。今回の確認テストも、本番に近づけるため、翻訳なしで受けてみてください（使っても、点数には関係ありません）。</div>
+
+    <!-- 図解の矢印の部品（画面には表示されない） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week12-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week12-page.svg" alt="この第12回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+        <p class="qr-box__text">スマートフォンでも、ブラウザの翻訳が使えます。ゲームも、スマートフォンで遊べます。</p>
+      </div>
+    </div>
+
+    <div class="demo-cta demo-cta--amber">
+      <p class="demo-cta__heading">🎮 用語シューティング（1人用のゲーム）</p>
+      <p class="demo-cta__body">画面に出る<strong>「意味」に合う用語</strong>の的を撃つゲームです。授業の中で2回（ステージ1・ステージ2）遊びます。点数は記録されません。試験の点数とも関係なく、用語を覚えるための練習です。ゲームの画面も、ブラウザの翻訳で意味を母語にできます（用語は日本語のまま表示されます）。音は初めは出ません。</p>
+      <a href="term-shooter.html?w=12" class="demo-cta__link">→ ゲームを開く</a>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">カフェのAさんと一緒に、データを入れておく形（<strong><span translate="no">配列</span>・<span translate="no">スタック</span>・<span translate="no">キュー</span></strong>）と、手順を図や決まった書き方で表す方法（<strong><span translate="no">フローチャート</span>・<span translate="no">擬似言語</span></strong>）を学ぶ。<strong>プログラムの動きを、変数の値を表に書いて1行ずつ追う</strong>練習（中間テストで出た問67・85・88を使う）をして、最後に<strong>システム開発</strong>（<span translate="no">ウォーターフォールモデル</span>・<span translate="no">アジャイル</span>）につなげる。この回で、授業で扱う<span translate="no">テクノロジ系</span>の範囲が終わる</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value"><span translate="no">配列</span> / <span translate="no">スタック</span> / <span translate="no">キュー</span> / <span translate="no">フローチャート</span> / <span translate="no">擬似言語</span> / <span translate="no">順次</span> / <span translate="no">選択</span> / <span translate="no">繰返し</span> / <span translate="no">代入</span> / <span translate="no">関数</span> / <span translate="no">要件定義</span> / <span translate="no">単体テスト</span> / <span translate="no">ウォーターフォールモデル</span> / <span translate="no">アジャイル</span></div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">教科書（学研「ITパスポートをひとつひとつわかりやすく。」）のテクノロジ系 p.216-236 を読んでおく。手順を図に描く体験があるので、ノート（またはスマートフォンのメモ）も使う（システム開発は、マネジメント系 p.134-137 も少し使う）。2限後半で、教科書の章末確認問題（p.237）を使うので、教科書を持ってくる。授業の最初に復習テスト、2限後半に確認テスト（1回目と、任意の2回目）、最後に用語カードのフォームを使う（学校のGoogleアカウント）。ゲームは、スマートフォンでもパソコンでも遊べる。</div>
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="このページの目次">
+      <ul class="vz-jump">
+        <li><a class="vz-chip" href="#sec-flow">授業の流れ</a></li>
+        <li><a class="vz-chip" href="#sec-terms">用語カード</a></li>
+        <li><a class="vz-chip" href="#sec-quiz">練習クイズ</a></li>
+        <li><a class="vz-chip" href="#sec-optional">任意の取り組み</a></li>
+        <li><a class="vz-chip" href="#sec-tip">就活ワンポイント</a></li>
+        <li><a class="vz-chip" href="#sec-tasks">課題</a></li>
+        <li><a class="vz-chip" href="#sec-refs">参考リンク</a></li>
+        <li><a class="vz-chip vz-chip--cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfkot03sH7n0fuVSnMpaKwqfhvoNHOidXQr3ICWReQWB7h0Hg/viewform" target="_blank" rel="noopener">第12回 今回覚えた用語を提出する ↗</a></li>
+        <li><a class="vz-chip vz-chip--cta" href="https://script.google.com/a/macros/i-seifu.jp/s/AKfycbwquVX4xkXNy47RkGjCUz6Xmc4GFaPLpPkSVuW6z--m5Yth88yilipCYUSanlTpQF9P/exec" target="_blank" rel="noopener">自分の成績を見る ↗</a></li>
+      </ul>
+    </nav>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li><span translate="no">配列</span>の<strong>要素番号</strong>を使って、中の値を言える。<span translate="no">スタック</span>（後に入れたものから出る）と<span translate="no">キュー</span>（先に入れたものから出る）の違いが分かる</li>
+        <li><span translate="no">フローチャート</span>の代表的な記号が読める。アルゴリズムの3つの基本構造（<span translate="no">順次</span>・<span translate="no">選択</span>・<span translate="no">繰返し</span>）を、図と<span translate="no">擬似言語</span>の両方で言える</li>
+        <li><strong>プログラムの動きを、変数の値を表に書いて1行ずつ追える</strong>。中間テストの問67・85・88を、自分で追って解ける</li>
+        <li>システム開発の<strong>工程の流れ</strong>（<span translate="no">要件定義</span>→設計→プログラミング〔<span translate="no">単体テスト</span>〕→統合・テスト→導入・保守）と、<span translate="no">ウォーターフォールモデル</span>・<span translate="no">アジャイル</span>の違いを、一言で言える</li>
+        <li>前回（第11回）の内容のうち、<strong>論理演算（<span translate="no">XOR</span>）・中央値・<span translate="no">16進数</span></strong>と、<span translate="no">ITガバナンス</span>・<span translate="no">差分バックアップ</span>を、別の聞き方で確かめる</li>
+      </ul>
+    </div>
+
+    <div class="syllabus-section" id="sec-flow">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。休憩10分は授業時間に含めません。🎮のブロックは、ゲームで遊ぶ時間です。</p>
+
+      <div class="vz-timebar">
+        <p class="vz-fig-title">180分の流れ（ブロックを押すと、その内容へ移動）</p>
+        <ol class="vz-timebar-track">
+          <li style="--w:40"><a class="vz-seg" href="#blk-1"><span class="vz-seg-time">40分</span><span class="vz-seg-name">復習テスト<br>配列・スタック</span></a></li>
+          <li style="--w:50"><a class="vz-seg" href="#blk-2"><span class="vz-seg-time">50分</span><span class="vz-seg-name">フローチャート・擬似言語<br>🎮ゲーム①</span></a></li>
+          <li style="--w:10"><a class="vz-seg vz-seg--break"><span class="vz-seg-time">休憩</span><span class="vz-seg-name">10分</span></a></li>
+          <li style="--w:50"><a class="vz-seg" href="#blk-3"><span class="vz-seg-time">50分</span><span class="vz-seg-name">動きを追う<br>🎮ゲーム②</span></a></li>
+          <li style="--w:30"><a class="vz-seg" href="#blk-4"><span class="vz-seg-time">30分</span><span class="vz-seg-name">システム開発・p.237<br>確認テスト1回目</span></a></li>
+          <li style="--w:10"><a class="vz-seg" href="#blk-5"><span class="vz-seg-time">10分</span><span class="vz-seg-name">まとめ</span></a></li>
+        </ol>
+        <p class="vz-timebar-note">授業時間の合計は 40 + 50 + 50 + 30 + 10 = 180分（休憩を除く）</p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- ================= 1限 前半 ================= -->
+        <div class="timeline-block" id="blk-1">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>前回の復習テスト → 手順のストーリー → 今日の地図 → <span translate="no">配列</span>・<span translate="no">スタック</span>・<span translate="no">キュー</span>（テクノロジ系：基礎理論 教科書 p.216-）</h3>
+          <div class="timeline-body">
+
+            <p><strong>前回の復習テスト（約10分：テスト約5分＋解説の確認約5分）</strong></p>
+            <p>前回（第11回）の内容から、別の聞き方で5問出す。<strong>最初の3問</strong>は、前回の確認テストと同じ用語（論理演算の<span translate="no">XOR</span>・中央値・<span translate="no">16進数</span>）。<strong>あとの2問</strong>は、前回の復習で正答率が低めだった<span translate="no">ITガバナンス</span>と<span translate="no">差分バックアップ</span>。前回の問題を、そのまま出すのではない。<strong>点数を競うものではない</strong>。覚えていることと、忘れていることを、自分で知るためのテスト。送信すると、点数と、正解・解説が表示される。そのあと、間違えた問題の解説を読む。分からないところは、隣の人か先生に聞く。</p>
+            <div class="vz-cta">
+              <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLScggF_0Qlexc11EItFWtedomxMZ6gpUL-TitXHrDTc9MI_zNg/viewform" target="_blank" rel="noopener">第12回 復習テスト（前回分）を受ける（Googleフォーム）</a>
+            </div>
+
+            <p><strong>今日のストーリー：手順を、決める（約6分）</strong></p>
+            <p>駅前のカフェを開いたAさん（架空の話）は、これまでレジ、ネットワーク、名簿、数字の読み方を、パソコンで整えてきた。今回は、お店の「手順」を、パソコンに任せられる形にしたい。</p>
+            <ol class="vz-steps">
+              <li class="vz-step"><b>1. お皿の山と、お客さんの列</b>お皿は、上に積んで、上から取る。お客さんは、並んだ順に、先の人から会計する。同じ「入れて、取り出す」でも、<strong>出る順番が違う</strong>。データの入れ方の話（<strong><span translate="no">スタック</span>と<span translate="no">キュー</span></strong>）。</li>
+              <li class="vz-step"><b>2. 番号のついた材料棚</b>棚の区画に番号をつけておけば、「3番の材料を出して」で、すぐに取れる。番号をつけて並べる<strong><span translate="no">配列</span></strong>の話。</li>
+              <li class="vz-step"><b>3. 朝の仕込みの手順を、図にする</b>頭の中の手順を、図にすると、抜けや順番のまちがいに気づける。手順を図で表す<strong><span translate="no">フローチャート</span></strong>と、決まった書き方で表す<strong><span translate="no">擬似言語</span></strong>の話。</li>
+              <li class="vz-step"><b>4. 新しいレジのアプリを、どう作る？</b>手順がまとまったら、アプリとして作る。作り方にも、決まった進め方がある。<strong>システム開発</strong>（<span translate="no">ウォーターフォールモデル</span>・<span translate="no">アジャイル</span>）の話。</li>
+            </ol>
+            <p class="lesson-note">1・2は1限前半、3は1限後半と2限前半、4は2限後半で学ぶ。順番に、Aさんの困りごとを解決していく。</p>
+
+            <p><strong>今日の地図（約3分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-map">
+              <p class="vz-fig-title" id="cap-w12-map">データの形から、システム開発まで</p>
+              <svg class="vz-svg" viewBox="0 0 360 288" role="img" aria-labelledby="w12-map-t w12-map-d">
+                <title id="w12-map-t">今日の地図：データの形から、システム開発まで</title>
+                <desc id="w12-map-d">上から順に、1 データの入れ方（配列・スタック・キュー）、2 手順を図で表す（フローチャートと3つの基本構造）、3 手順を決まった書き方で表す（擬似言語）、4 プログラムの動きを追う（変数の値を表に書く）、5 システム開発（ウォーターフォールモデル・アジャイル）。最後に確認テスト。</desc>
+                <line class="line" x1="22" y1="30" x2="22" y2="258"/>
+                <rect class="box-white" x="2" y="6" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="30" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="35">1</text>
+                <text class="t-b" x="44" y="27">データの入れ方</text>
+                <text class="t-sm" x="44" y="45" translate="no">配列・スタック・キュー</text>
+                <rect class="box-white" x="2" y="62" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="86" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="91">2</text>
+                <text class="t-b" x="44" y="83">手順を図で表す</text>
+                <text class="t-sm" x="44" y="101" translate="no">フローチャート・順次・選択・繰返し</text>
+                <rect class="box-white" x="2" y="118" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="142" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="147">3</text>
+                <text class="t-b" x="44" y="139">手順を決まった書き方で表す</text>
+                <text class="t-sm" x="44" y="157" translate="no">擬似言語</text>
+                <rect class="box-white" x="2" y="174" width="356" height="48" rx="8"/>
+                <circle class="dot" cx="22" cy="198" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="203">4</text>
+                <text class="t-b" x="44" y="195">プログラムの動きを追う</text>
+                <text class="t-sm" x="44" y="213">変数の値を、表に書いて1行ずつ</text>
+                <rect class="box-white" x="2" y="230" width="356" height="48" rx="8"/>
+                <circle class="dot-orange" cx="22" cy="254" r="13"/>
+                <text class="t-w t-b t-c" x="22" y="259">5</text>
+                <text class="t-b" x="44" y="251">アプリとして作る進め方</text>
+                <text class="t-sm" x="44" y="269" translate="no">ウォーターフォールモデル・アジャイル</text>
+              </svg>
+              <figcaption>1は1限前半、2〜3は1限後半、4は2限前半、5は2限後半で学ぶ。2限後半は、確認テストもある。</figcaption>
+            </figure>
+
+            <p><strong>① データの入れ方：<span translate="no">配列</span>・<span translate="no">スタック</span>・<span translate="no">キュー</span>（約21分、教科書 p.216-）</strong></p>
+            <p>プログラムは、たくさんのデータを扱う。データを、どんな形で入れておくかを、<strong><span translate="no">データ構造</span></strong>という。IPAのシラバスは、変数・<span translate="no">配列</span>などの基本的な考え方と、用語例として<span translate="no">リスト</span>・<span translate="no">キュー</span>・<span translate="no">スタック</span>・<span translate="no">木構造</span>・<span translate="no">2分木</span>を挙げている（確認日：2026-12-15）。今日は、そのうち<strong><span translate="no">配列</span>・<span translate="no">スタック</span>・<span translate="no">キュー</span></strong>を学ぶ。<span translate="no">リスト</span>・<span translate="no">木構造</span>・<span translate="no">2分木</span>は、名前だけ知っておく。</p>
+
+            <p><strong>配列（約8分）</strong>：同じ種類のデータを、<strong>番号（要素番号・添字）をつけて並べた</strong>もの。<span translate="no">a[3]</span> と書くと、配列 <span translate="no">a</span> の3番目の値を表す。試験の問題では、<strong>要素番号が1から始まる</strong>ことが多い（問題文に書いてあるので、必ず確かめる。プログラミング言語によっては0から始まる）。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-arr">
+              <p class="vz-fig-title" id="cap-w12-arr"><span translate="no">配列</span>：番号をつけて、値を並べる</p>
+              <svg class="vz-svg" viewBox="0 0 360 176" role="img" aria-labelledby="w12-arr-t w12-arr-d">
+                <title id="w12-arr-t">配列：番号をつけて、値を並べる</title>
+                <desc id="w12-arr-d">配列aは4つの箱が横に並ぶ。上に要素番号1、2、3、4。箱の中の値は、左から4、8、2、6。3番目の箱（値は2）が目立つように色がついていて、a[3]は2と書かれている。</desc>
+                <text class="t-b" x="180" y="22" text-anchor="middle">配列 a（要素番号は1から）</text>
+                <text class="t-sm t-c" x="48" y="46">1</text>
+                <text class="t-sm t-c" x="132" y="46">2</text>
+                <text class="t-sm t-c" x="216" y="46">3</text>
+                <text class="t-sm t-c" x="300" y="46">4</text>
+                <rect class="box-white" x="10" y="54" width="76" height="44" rx="6"/>
+                <rect class="box-white" x="94" y="54" width="76" height="44" rx="6"/>
+                <rect class="box-orange" x="178" y="54" width="76" height="44" rx="6"/>
+                <rect class="box-white" x="262" y="54" width="76" height="44" rx="6"/>
+                <text class="t-b t-c" x="48" y="83">4</text>
+                <text class="t-b t-c" x="132" y="83">8</text>
+                <text class="t-b t-c" x="216" y="83">2</text>
+                <text class="t-b t-c" x="300" y="83">6</text>
+                <line class="line-orange" x1="216" y1="130" x2="216" y2="104" marker-end="url(#mk-sm)"/>
+                <text class="t-b" x="180" y="154" text-anchor="middle" translate="no">a[3] ＝ 2</text>
+              </svg>
+              <figcaption>番号を使うと、「3番目の値」を、すぐに取り出せる。</figcaption>
+            </figure>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題①】配列 b には、b[1]＝7、b[2]＝1、b[3]＝9、b[4]＝5 が入っている（要素番号は1から始まる）。b[2] ＋ b[4] の値はどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">6</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">10</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">12</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">16</span></span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：ア</strong>（型：番号の指す場所を、先に確かめてから計算する）。b[2] は2番目で1、b[4] は4番目で5。1＋5＝6。イは b[2]＋b[3] の10。ウは b[1]＋b[4] の12。エは b[1]＋b[3] の16。番号を数え違えると、ほかの答えになる。</p>
+              </details>
+            </div>
+
+            <p><strong><span translate="no">スタック</span>と<span translate="no">キュー</span>（約13分）</strong>：データを入れて、取り出すときの<strong>順番の決まり</strong>が違う。<span translate="no">スタック</span>は、積み重ねたお皿のように、<strong>あとから入れたものを先に取り出す</strong>（後入れ先出し）。<span translate="no">キュー</span>は、お店の行列のように、<strong>先に入れたものを先に取り出す</strong>（先入れ先出し）。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-sq">
+              <p class="vz-fig-title" id="cap-w12-sq"><span translate="no">スタック</span>と<span translate="no">キュー</span>：出る順番が違う</p>
+              <svg class="vz-svg" viewBox="0 0 360 292" role="img" aria-labelledby="w12-sq-t w12-sq-d">
+                <title id="w12-sq-t">スタックとキュー：出る順番が違う</title>
+                <desc id="w12-sq-d">上の図はスタック。3つの箱が縦に積まれ、下から1、2、3の順に入れた。取り出すときは、いちばん上の3から出る。出る順は3、2、1。下の図はキュー。3つの箱が横に並び、右の入口から1、2、3の順に入れた。左の出口から、先に入れた1から出る。出る順は1、2、3。</desc>
+                <text class="t-b" x="180" y="20" text-anchor="middle" translate="no">スタック（後入れ先出し）</text>
+                <rect class="box-white" x="110" y="124" width="76" height="32" rx="4"/>
+                <rect class="box-white" x="110" y="88" width="76" height="32" rx="4"/>
+                <rect class="box-orange" x="110" y="52" width="76" height="32" rx="4"/>
+                <text class="t-b t-c" x="148" y="146">1</text>
+                <text class="t-b t-c" x="148" y="110">2</text>
+                <text class="t-b t-c" x="148" y="74">3</text>
+                <line class="line-orange" x1="148" y1="46" x2="148" y2="30" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="204" y="76">いちばん上から</text>
+                <text class="t-sm" x="204" y="94">出し入れする</text>
+                <text class="t-sm" x="204" y="150">入れた順：1→2→3</text>
+                <text class="t-sm" x="204" y="168">出る順：3→2→1</text>
+                <line class="line" x1="10" y1="178" x2="350" y2="178"/>
+                <text class="t-b" x="180" y="202" text-anchor="middle" translate="no">キュー（先入れ先出し）</text>
+                <text class="t-sm" x="18" y="226">出口</text>
+                <text class="t-sm" x="298" y="226">入口</text>
+                <rect class="box-orange" x="64" y="234" width="64" height="32" rx="4"/>
+                <rect class="box-white" x="132" y="234" width="64" height="32" rx="4"/>
+                <rect class="box-white" x="200" y="234" width="64" height="32" rx="4"/>
+                <text class="t-b t-c" x="96" y="256">1</text>
+                <text class="t-b t-c" x="164" y="256">2</text>
+                <text class="t-b t-c" x="232" y="256">3</text>
+                <line class="line-orange" x1="60" y1="250" x2="30" y2="250" marker-end="url(#mk-sm)"/>
+                <line class="line" x1="330" y1="250" x2="270" y2="250" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="18" y="284">入れた順：1→2→3　出る順：1→2→3</text>
+              </svg>
+              <figcaption>同じ順に入れても、<span translate="no">スタック</span>は3から、<span translate="no">キュー</span>は1から出る。</figcaption>
+            </figure>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題②】データ A、B、C を、この順に <span translate="no">スタック</span> に入れた。続けて、データを1つ取り出したとき、取り出されるのはどれか。</p>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">A</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">B</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">C</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span>どれも取り出せない</span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない）</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：ウ</strong>（型：入れた順と、出る順を、書き出して確かめる）。<span translate="no">スタック</span>は、あとから入れたものを先に取り出す。入れた順は A、B、C。いちばん上にあるのは C。だから C が出る。もし<span translate="no">キュー</span>なら、先に入れた A が出る。</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 1限 後半 ================= -->
+        <div class="timeline-block" id="blk-2">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3><span translate="no">フローチャート</span>と3つの基本構造 → <span translate="no">擬似言語</span>の読み方 → 🎮ゲーム①（テクノロジ系：基礎理論 教科書 p.216-）</h3>
+          <div class="timeline-body">
+
+            <p><strong>② <span translate="no">フローチャート</span>：手順を図で表す（約20分、教科書 p.216-）</strong></p>
+            <p>Aさんの困りごと3。朝の仕込みの手順を、パソコンに任せたい。まず、手順を<strong>図</strong>にして、順番や分かれ道を、はっきりさせる。手順を、記号と矢印で表した図が、<strong><span translate="no">フローチャート</span></strong>（流れ図）。アルゴリズム（問題を解く手順）を表す方法として、シラバスは、流れ図（<span translate="no">フローチャート</span>）と<span translate="no">擬似言語</span>の2つを挙げている（確認日：2026-12-15）。</p>
+            <p><strong>代表的な記号</strong>（この教材で使うもの）：</p>
+            <div class="table-wrap">
+              <table class="schedule-table">
+                <thead><tr><th>形</th><th>意味</th></tr></thead>
+                <tbody>
+                  <tr><td>角の丸い長丸</td><td>手順の<strong>はじめと終わり</strong>（開始・終了）</td></tr>
+                  <tr><td>四角</td><td>ふつうの<strong>処理</strong>（計算する、入れる、出力する）</td></tr>
+                  <tr><td>ひし形</td><td><strong>判断</strong>（条件を調べて、「はい」「いいえ」で道を分ける）</td></tr>
+                  <tr><td>矢印</td><td>進む向き（上から下へ、が基本）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="lesson-note">記号の形は、試験の問題や教科書によって、細かい違いがある。問題文や図の説明を、まず見る。</p>
+
+            <p><strong>3つの基本構造</strong>：シラバスは、アルゴリズムの基本構造として「順次、選択、繰返し」の3つを挙げている。手順は、ふつう、この3つの組み合わせで表せる（この教材の言い方）。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-three">
+              <p class="vz-fig-title" id="cap-w12-three">3つの基本構造：<span translate="no">順次</span>・<span translate="no">選択</span>・<span translate="no">繰返し</span></p>
+              <svg class="vz-svg" viewBox="0 0 360 268" role="img" aria-labelledby="w12-three-t w12-three-d">
+                <title id="w12-three-t">3つの基本構造：順次・選択・繰返し</title>
+                <desc id="w12-three-d">左は順次。処理1、処理2、処理3が上から下へ順に進む。中央は選択。ひし形の判断から、はいなら処理A、いいえなら処理Bに分かれ、あとで合流して次へ進む。右は繰返し。判断で、はいなら処理を行ってから判断に戻り、いいえなら繰返しを出て次へ進む。</desc>
+                <g transform="translate(-12,0)">
+                  <text class="t-b t-c" x="62" y="20" translate="no">順次</text>
+                  <rect class="box-white" x="22" y="36" width="80" height="32" rx="4"/>
+                  <rect class="box-white" x="22" y="92" width="80" height="32" rx="4"/>
+                  <rect class="box-white" x="22" y="148" width="80" height="32" rx="4"/>
+                  <text class="t-sm t-c" x="62" y="57">処理1</text>
+                  <text class="t-sm t-c" x="62" y="113">処理2</text>
+                  <text class="t-sm t-c" x="62" y="169">処理3</text>
+                  <line class="line" x1="62" y1="68" x2="62" y2="90" marker-end="url(#mk-sm)"/>
+                  <line class="line" x1="62" y1="124" x2="62" y2="146" marker-end="url(#mk-sm)"/>
+                  <text class="t-sm t-c" x="62" y="208">上から順に</text>
+                </g>
+                <g transform="translate(-30,0)">
+                  <text class="t-b t-c" x="180" y="20" translate="no">選択</text>
+                  <polygon class="box-orange" points="180,34 222,64 180,94 138,64"/>
+                  <text class="t-sm t-c" x="180" y="68">条件</text>
+                  <rect class="box-white" x="130" y="116" width="48" height="30" rx="4"/>
+                  <rect class="box-white" x="190" y="116" width="48" height="30" rx="4"/>
+                  <text class="t-sm t-c" x="154" y="136">処理A</text>
+                  <text class="t-sm t-c" x="214" y="136">処理B</text>
+                  <line class="line" x1="150" y1="78" x2="154" y2="114" marker-end="url(#mk-sm)"/>
+                  <line class="line" x1="210" y1="78" x2="214" y2="114" marker-end="url(#mk-sm)"/>
+                  <text class="t-sm" x="124" y="100">はい</text>
+                  <text class="t-sm" x="226" y="100">いいえ</text>
+                  <line class="line" x1="154" y1="146" x2="154" y2="164"/>
+                  <line class="line" x1="214" y1="146" x2="214" y2="164"/>
+                  <line class="line" x1="154" y1="164" x2="214" y2="164"/>
+                  <line class="line" x1="184" y1="164" x2="184" y2="186" marker-end="url(#mk-sm)"/>
+                  <text class="t-sm t-c" x="184" y="208">条件で分ける</text>
+                </g>
+                <text class="t-b t-c" x="298" y="20" translate="no">繰返し</text>
+                <polygon class="box-orange" points="298,34 340,64 298,94 256,64"/>
+                <text class="t-sm t-c" x="298" y="68">続ける？</text>
+                <rect class="box-white" x="260" y="116" width="76" height="30" rx="4"/>
+                <text class="t-sm t-c" x="298" y="136">処理</text>
+                <line class="line" x1="298" y1="94" x2="298" y2="114" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="304" y="108">はい</text>
+                <path class="line" d="M260,131 L246,131 L246,64 L254,64" fill="none" marker-end="url(#mk-sm)"/>
+                <path class="line" d="M340,64 L352,64 L352,188" fill="none" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="348" y="172" text-anchor="end">いいえ</text>
+                <text class="t-sm t-c" x="298" y="208">何度も行う</text>
+                <text class="t-sm" x="18" y="244">手順は、ふつう、この3つの組み合わせ。</text>
+                <text class="t-sm" x="18" y="262">「いいえ」なら、繰返しを出て次へ進む。</text>
+              </svg>
+              <figcaption><span translate="no">順次</span>は上から順に、<span translate="no">選択</span>は条件で分け、<span translate="no">繰返し</span>は同じ処理を何度も行う。</figcaption>
+            </figure>
+
+            <p><strong>体験：注文の受け取りを、フローチャートにする</strong>（約8分）。Aさんの店の「注文を受けて、渡すまで」を、順番に書く。「持ち帰りですか？」で分かれる。<strong>自分のノート（または、スマートフォンのメモやパソコンの図形）に、下の図を見ないで、先に描いてみる</strong>。そのあと、図と比べる。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-flow">
+              <p class="vz-fig-title" id="cap-w12-flow">注文を受けて、渡すまで（<span translate="no">フローチャート</span>の例）</p>
+              <svg class="vz-svg" viewBox="0 0 360 440" role="img" aria-labelledby="w12-flow-t w12-flow-d">
+                <title id="w12-flow-t">注文を受けて、渡すまでのフローチャート</title>
+                <desc id="w12-flow-d">上から下へ。開始、注文を聞く、ひし形の判断「持ち帰りか？」。はいなら「袋に入れる」、いいえなら「お皿に盛る」。2つが合流して、「会計をする」、「商品を渡す」、終了。</desc>
+                <rect class="box-blue" x="130" y="6" width="100" height="32" rx="16"/>
+                <text class="t-b t-c" x="180" y="27">開始</text>
+                <line class="line" x1="180" y1="38" x2="180" y2="58" marker-end="url(#mk-sm)"/>
+                <rect class="box-white" x="110" y="60" width="140" height="36" rx="4"/>
+                <text class="t-sm t-c" x="180" y="83">注文を聞く</text>
+                <line class="line" x1="180" y1="96" x2="180" y2="116" marker-end="url(#mk-sm)"/>
+                <polygon class="box-orange" points="180,118 262,160 180,202 98,160"/>
+                <text class="t-sm t-c" x="180" y="164">持ち帰り？</text>
+                <line class="line" x1="98" y1="160" x2="60" y2="160"/>
+                <line class="line" x1="60" y1="160" x2="60" y2="226" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="62" y="152">はい</text>
+                <line class="line" x1="262" y1="160" x2="300" y2="160"/>
+                <line class="line" x1="300" y1="160" x2="300" y2="226" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="262" y="152">いいえ</text>
+                <rect class="box-white" x="8" y="228" width="104" height="36" rx="4"/>
+                <text class="t-sm t-c" x="60" y="251">袋に入れる</text>
+                <rect class="box-white" x="248" y="228" width="104" height="36" rx="4"/>
+                <text class="t-sm t-c" x="300" y="251">お皿に盛る</text>
+                <line class="line" x1="60" y1="264" x2="60" y2="292"/>
+                <line class="line" x1="60" y1="292" x2="180" y2="292"/>
+                <line class="line" x1="300" y1="264" x2="300" y2="292"/>
+                <line class="line" x1="300" y1="292" x2="180" y2="292"/>
+                <line class="line" x1="180" y1="292" x2="180" y2="304" marker-end="url(#mk-sm)"/>
+                <rect class="box-white" x="110" y="306" width="140" height="36" rx="4"/>
+                <text class="t-sm t-c" x="180" y="329">会計をする</text>
+                <line class="line" x1="180" y1="342" x2="180" y2="356" marker-end="url(#mk-sm)"/>
+                <rect class="box-white" x="110" y="358" width="140" height="30" rx="4"/>
+                <text class="t-sm t-c" x="180" y="378">商品を渡す</text>
+                <line class="line" x1="180" y1="388" x2="180" y2="408" marker-end="url(#mk-sm)"/>
+                <rect class="box-blue" x="130" y="410" width="100" height="24" rx="12"/>
+                <text class="t-sm t-c" x="180" y="427">終了</text>
+              </svg>
+              <figcaption>ひし形（<span translate="no">選択</span>）で道が分かれて、あとで1つに合流する。ほかの部分は、上から順に進む（<span translate="no">順次</span>）。</figcaption>
+            </figure>
+            <p><strong><span translate="no">繰返し</span></strong>を使う例：「お客さんが全員終わるまで、注文を受ける」。ひし形で「まだお客さんがいる？」と判断し、「はい」なら処理を行って、ひし形に戻る。「いいえ」で、次へ進む。</p>
+
+            <p><strong>③ <span translate="no">擬似言語</span>：手順を、決まった書き方で表す（約15分、教科書 p.216-）</strong></p>
+            <p>図の代わりに、<strong>文字で、決まった書き方</strong>で手順を表すのが<strong><span translate="no">擬似言語</span></strong>。実際のプログラミング言語に近いが、パソコンで動かすものではなく、<strong>人が読んで、動きを確かめる</strong>ためのもの。試験の問題では、擬似言語で書かれたプログラムが出る。問題によっては書き方の説明がつくが、<strong>問67・問85の問題冊子のページには、書き方の説明はない</strong>（確認日：2026-12-15）。<strong>次の書き方</strong>は、その問67・問85の問題で使われているもの（授業用の整理）。知っておくと、説明がなくても読める。</p>
+            <div class="table-wrap">
+              <table class="schedule-table">
+                <thead><tr><th>書き方</th><th>意味</th></tr></thead>
+                <tbody>
+                  <tr><td><span translate="no">整数型: count</span></td><td>変数 <span translate="no">count</span> を、整数を入れる入れ物として用意する（変数＝値を入れておく名前つきの入れ物）</td></tr>
+                  <tr><td><span translate="no">count ← 0</span></td><td><strong><span translate="no">代入</span></strong>。右の値を、左の変数に入れる（矢印の向きに入れる）</td></tr>
+                  <tr><td><span translate="no">a[3]</span></td><td>配列 <span translate="no">a</span> の3番目の値</td></tr>
+                  <tr><td><span translate="no">if (条件) … else … endif</span></td><td><strong><span translate="no">選択</span></strong>。条件が成り立つときと、成り立たないときで、行う処理を分ける</td></tr>
+                  <tr><td><span translate="no">for (i を 1 から 4 まで 1 ずつ増やす) … endfor</span></td><td><strong><span translate="no">繰返し</span></strong>（回数が決まっている）。<span translate="no">i</span> を1、2、3、4と変えながら、中の処理を繰り返す</td></tr>
+                  <tr><td><span translate="no">while (条件) … endwhile</span></td><td><strong><span translate="no">繰返し</span></strong>（条件が成り立つあいだ）。条件を調べて、成り立つあいだ、中の処理を繰り返す</td></tr>
+                  <tr><td><span translate="no">○名前(…)</span>・<span translate="no">return</span></td><td>まとまった処理に名前をつけたものの始まり。結果（戻り値）を返すものが<strong><span translate="no">関数</span></strong>（問85）、返さないものが<strong><span translate="no">手続</span></strong>（問67の <span translate="no">sort</span>）。<span translate="no">return</span> は、結果を返して終わる</td></tr>
+                  <tr><td><span translate="no">// …</span></td><td>注釈（メモ）。動きには関係ない</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="lesson-note">この表は、問題でよく使われる書き方を、やさしくまとめたもの。問題文に書き方の説明があるときは、それを優先する。説明がないときは、この表の書き方で読めることが多い（問題ごとに、細かい違いはありうる）。IPAのシラバスは、擬似言語の用語例として、式・条件式・演算子・代入・注釈・入出力・手続・関数・引数・戻り値・データ型を挙げている（確認日：2026-12-15）。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">【例題③】次のプログラムを実行したとき、最後に出力される count の値はどれか。</p>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">整数型: i, count</span><span class="vz-code-line">count ← 0</span><span class="vz-code-line">for (i を 1 から 5 まで 1 ずつ増やす)</span><span class="vz-code-line">  if (i ÷ 2 の余り が 0 と等しい)</span><span class="vz-code-line">    count ← count ＋ 1</span><span class="vz-code-line">  endif</span><span class="vz-code-line">endfor</span><span class="vz-code-line">count の値を出力する</span></pre>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">0</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">2</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">3</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">5</span></span></div>
+              <p class="exam-q-source">自作例題（授業用に作った問題で、IPAの過去問ではない）。追い方は、このあと2限前半で学ぶ。ここでは、手がかりだけ：<span translate="no">i</span> が偶数（割り切れる数）のときだけ、<span translate="no">count</span> が増える。</p>
+              <details class="exam-q-answer">
+                <summary>自分で選んだあとに、答えと解説を見る</summary>
+                <p><strong>正解：イ</strong>（型：<span translate="no">i</span> の値ごとに、条件が成り立つかを調べて、成り立つ回数を数える）。<span translate="no">i</span>＝1 は余り1で、増えない。<span translate="no">i</span>＝2 は余り0で、<span translate="no">count</span>＝1。<span translate="no">i</span>＝3 は増えない。<span translate="no">i</span>＝4 は余り0で、<span translate="no">count</span>＝2。<span translate="no">i</span>＝5 は増えない。最後の <span translate="no">count</span> は2。</p>
+              </details>
+            </div>
+
+            <p><strong>🎮 ゲーム①（約15分）</strong>：ここまでの7語（<span translate="no">配列・スタック・キュー・フローチャート・擬似言語・順次・選択</span>）を、ゲームで確かめる。</p>
+            <div class="demo-cta demo-cta--amber">
+              <p class="demo-cta__heading">🎮 用語シューティング ステージ1</p>
+              <p class="demo-cta__body">スマートフォンでも遊べます。最後に出る「間違えた用語」の一覧を、用語カードで確かめます。</p>
+              <a href="term-shooter.html?w=12&amp;stage=1" class="demo-cta__link">→ ステージ1を開く</a>
+              <div class="qr-box qr-box--inline qr-box--pc">
+                <a class="qr-box__zoom" href="qr/week12-game-stage1.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+                  <img class="qr-box__img" src="qr/week12-game-stage1.svg" alt="ゲームのステージ1を、スマートフォンで開くQRコード。" width="140" height="140">
+                </a>
+                <div class="qr-box__body">
+                  <p class="qr-box__text">スマートフォンのカメラで読み取ると、ステージ1が開きます。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 休憩 ================= -->
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+        </div>
+
+        <!-- ================= 2限 前半 ================= -->
+        <div class="timeline-block" id="blk-3">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>プログラムの動きを追う（変数の値を表に書く） → 中間テストの問67・85・88 → 🎮ゲーム②（テクノロジ系：基礎理論 教科書 p.216-236）</h3>
+          <div class="timeline-body">
+
+            <p><strong>④ プログラムの動きを追う：トレース表（約40分、教科書 p.216-236）</strong></p>
+            <p>擬似言語の問題は、<strong>プログラムが何をするかを、頭の中だけで考えると間違えやすい</strong>。そこで、<strong>変数の値を、表に書きながら、1行ずつ追う</strong>。この方法を、この教材では「<strong>トレース表</strong>」と呼ぶ（授業用の呼び方で、IPAの用語ではない）。次の3ステップで行う（授業用の整理）。</p>
+            <ol class="vz-steps">
+              <li class="vz-step"><b>1. 手がかりを探す</b>問題文に、「何を出力するか」「いつの時点か」（例：<span translate="no">j</span> の値が3と出力された直後）が書いてある。追うのは、その時点まで。</li>
+              <li class="vz-step"><b>2. 表を作って、1行ずつ書く</b>プログラムに出てくる変数を、表の列にする。1行ずつ実行して、<strong>値が変わった所だけ</strong>、書き換える。</li>
+              <li class="vz-step"><b>3. 選択肢と照らす</b>表の結果を、選択肢と見比べる。<strong>選択肢から先に当てはめて</strong>、おかしくなる所を探す方法も使える（問85・問88）。</li>
+            </ol>
+
+            <p><strong>【問67】配列を小さい順に並べ替えるプログラム</strong>（約14分）。特別な知識はいらない。<strong>1行ずつ追うだけ</strong>で解ける。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">問67　手続 sort は，要素数が2以上の整数型の配列を引数 numberArray で受け取り，その要素を昇順に並べ替えた結果を出力する。手続 sort の動作確認のために，処理の途中で j の値と workArray の全ての要素を出力する。配列 numberArray を{3, 5, 1, 2, 4}とし，手続 sort を sort(numberArray)として呼び出したとき，j の値が3と出力された直後の workArray の全ての要素の出力はどれか。ここで，配列の要素番号は1から始まる。</p>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○sort(整数型の配列: numberArray)</span><span class="vz-code-line">  整数型: minIndex, j, k</span><span class="vz-code-line">  整数型の配列: workArray ← numberArray  // 配列の複製を作る</span><span class="vz-code-line">  for (j を 1 から (workArray の要素数 － 1) まで 1 ずつ増やす)</span><span class="vz-code-line">    // j 番目から末尾までの要素の中で最も小さい値をもつ要素の要素番号を</span><span class="vz-code-line">    // 一つ求める</span><span class="vz-code-line">    minIndex ← j</span><span class="vz-code-line">    for (k を (j ＋ 1) から workArray の要素数 まで 1 ずつ増やす)</span><span class="vz-code-line">      if (workArray[k] が workArray[minIndex] より小さい)</span><span class="vz-code-line">        minIndex ← k</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endfor</span><span class="vz-code-line">    workArray[j] と workArray[minIndex] の値を入れ替える</span><span class="vz-code-line"> </span><span class="vz-code-line">    // 動作確認のために，j の値と workArray の全ての要素を出力する</span><span class="vz-code-line">    j の値を出力する</span><span class="vz-code-line">    workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span><span class="vz-code-line">  endfor</span><span class="vz-code-line">  workArray の全ての要素 を先頭から順にコンマ区切りで出力する</span></pre>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">1,2,3,4,5</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">1,2,3,5,4</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">4,5,3,2,1</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">5,4,3,2,1</span></span></div>
+              <p class="exam-q-source">出典：令和8年度 ITパスポート試験 公開問題 問67（<span translate="no">テクノロジ系</span>。問題文・選択肢・プログラムは原文のまま。第10回の中間テストでも使った問題）</p>
+              <details class="exam-q-answer">
+                <summary>自分で表を書いたあとに、答えと解説を見る</summary>
+                <p><strong>正解：イ</strong>（型：<span translate="no">j</span> が3になる時点まで、表で追う）。最初の <span translate="no">workArray</span> は 3,5,1,2,4。要素番号は1から数える。</p>
+                <div class="table-wrap">
+                  <table class="schedule-table">
+                    <thead><tr><th><span translate="no">j</span></th><th><span translate="no">minIndex</span>（最小の場所）</th><th>入れ替えたあとの <span translate="no">workArray</span></th></tr></thead>
+                    <tbody>
+                      <tr><td><span translate="no">1</span></td><td>3（要素番号3の値1が最小）</td><td><span translate="no">1,5,3,2,4</span>（1番目と3番目を入れ替え）</td></tr>
+                      <tr><td><span translate="no">2</span></td><td>4（2番目以降で最小は2）</td><td><span translate="no">1,2,3,5,4</span>（2番目と4番目を入れ替え）</td></tr>
+                      <tr><td><span translate="no">3</span></td><td>3（3番目以降で最小は3、自分自身）</td><td><span translate="no">1,2,3,5,4</span>（入れ替えても変わらない）</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><span translate="no">j</span> が3と出力された直後の <span translate="no">workArray</span> は <span translate="no">1,2,3,5,4</span>（イ）。<span translate="no">j</span>＝4（最後の繰り返し）まで進めると <span translate="no">1,2,3,4,5</span>（ア）になるが、問題が聞いているのは「3と出力された直後」。<strong>どの時点かを、先に確かめる</strong>のが、間違えないコツ。</p>
+              </details>
+            </div>
+
+            <p><strong>【問85】素数かどうかを調べる関数</strong>（約10分）。a・b に入る言葉を選ぶ問題は、<strong>選択肢を実際に入れて、いくつかの入力で動かして</strong>確かめる。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">問85　関数isPrimeは，引数として与えられた正の整数が，素数であればtrueを，素数でなければfalseを戻り値とする。例えば，関数isPrimeをisPrime(2)として呼び出したときの戻り値はtrueである。プログラム中のa，bに入れる字句の適切な組合せはどれか。</p>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">○論理型: isPrime(整数型: num)</span><span class="vz-code-line">  整数型: div ← 2</span><span class="vz-code-line">  if (num が 2 [a] )</span><span class="vz-code-line">    return false</span><span class="vz-code-line">  else</span><span class="vz-code-line">    while (num が div [b] )</span><span class="vz-code-line">      if (num ÷ div の余り が 0 と等しい)</span><span class="vz-code-line">        return false</span><span class="vz-code-line">      else</span><span class="vz-code-line">        div ← div + 1</span><span class="vz-code-line">      endif</span><span class="vz-code-line">    endwhile</span><span class="vz-code-line">    return true</span><span class="vz-code-line">  endif</span></pre>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">a：以下／b：と等しい</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">a：以下／b：より大きい</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">a：より小さい／b：と等しい</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">a：より小さい／b：より大きい</span></span></div>
+              <p class="exam-q-source">出典：令和8年度 ITパスポート試験 公開問題 問85（<span translate="no">テクノロジ系</span>。問題文・選択肢・プログラムは原文のまま。選択肢は、元の表を1行ずつに書き直した。第10回の中間テストでも使った問題）</p>
+              <details class="exam-q-answer">
+                <summary>自分で動かしたあとに、答えと解説を見る</summary>
+                <p><strong>正解：エ</strong>（型：手がかりの入力をいくつか決めて、選択肢を入れて動かす）。「素数」は、1とその数自身でしか割り切れない、2以上の整数。調べる入力は <span translate="no">num</span> ＝ 1、2、4、5。</p>
+                <div class="table-wrap">
+                  <table class="schedule-table">
+                    <thead><tr><th><span translate="no">num</span></th><th>エ（a：より小さい／b：より大きい）で動かす</th><th>結果</th></tr></thead>
+                    <tbody>
+                      <tr><td><span translate="no">1</span></td><td>1 は 2 より小さい → <span translate="no">return false</span></td><td>false（素数ではない。正しい）</td></tr>
+                      <tr><td><span translate="no">2</span></td><td>2 は 2 より小さくない。<span translate="no">while</span>：2 は <span translate="no">div</span>（2）より大きくないので、繰り返さず <span translate="no">return true</span></td><td>true（素数。例の指定どおり）</td></tr>
+                      <tr><td><span translate="no">4</span></td><td><span translate="no">while</span>：4 は 2 より大きい。4÷2 の余りは0 → <span translate="no">return false</span></td><td>false（正しい）</td></tr>
+                      <tr><td><span translate="no">5</span></td><td><span translate="no">div</span>＝2、3、4 と進み、いずれも余りは0でない。<span translate="no">div</span>＝5 になると、5 は 5 より大きくないので繰返しが終わり <span translate="no">return true</span></td><td>true（正しい）</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>ほかの選択肢が間違いである理由：<strong>a が「以下」</strong>だと、<span translate="no">num</span>＝2 が「2以下」で <span translate="no">false</span> になり、例の「<span translate="no">isPrime(2)</span> は <span translate="no">true</span>」に合わない（ア・イ）。<strong>b が「と等しい」</strong>だと、<span translate="no">num</span>＝4、<span translate="no">div</span>＝2 のとき「等しくない」ので繰り返さず、<span translate="no">true</span> を返してしまう（4は素数ではないのに）（ア・ウ）。</p>
+              </details>
+            </div>
+
+            <p><strong>【問88】正六角形を描くロボット</strong>（約6分）。プログラムは日本語の手順。<strong>カウンタの値を、表で追う</strong>と、何回繰り返すかが分かる。</p>
+            <div class="exam-q">
+              <p class="exam-q-text">問88　プログラミングすることによって，ペンの上げ下げ，直進及び右回りの方向転換が可能なロボットがある。このロボットに1辺が1mの正六角形を描画させるプログラムを作成した。次の正六角形描画プログラムのa，bに入れる字句の適切な組合せはどれか。</p>
+              <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔正六角形描画プログラム〕</span><span class="vz-code-line">(1) ペンを下ろす。</span><span class="vz-code-line">(2) 処理回数のカウンタに [a] を設定する。</span><span class="vz-code-line">(3) 次の処理を順に実行する。</span><span class="vz-code-line">・1m直進する。</span><span class="vz-code-line">・右回りに [b] 度方向転換する。</span><span class="vz-code-line">・処理回数のカウンタに1を加える。</span><span class="vz-code-line">(4) 処理回数のカウンタが6未満の場合は，(3)に戻る。</span><span class="vz-code-line">(5) ペンを上げる。</span></pre>
+              <div class="exam-q-choice"><span class="exam-q-mark">ア</span><span><span translate="no">a：0／b：60</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">イ</span><span><span translate="no">a：0／b：120</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">ウ</span><span><span translate="no">a：1／b：60</span></span></div>
+              <div class="exam-q-choice"><span class="exam-q-mark">エ</span><span><span translate="no">a：1／b：120</span></span></div>
+              <p class="exam-q-source">出典：令和8年度 ITパスポート試験 公開問題 問88（<span translate="no">テクノロジ系</span>。問題文・選択肢・プログラムは原文のまま。選択肢は、元の表を1行ずつに書き直した。第10回の中間テストでも使った問題）</p>
+              <details class="exam-q-answer">
+                <summary>自分で表を書いたあとに、答えと解説を見る</summary>
+                <p><strong>正解：ア</strong>（型：カウンタの初期値で、繰り返す回数を数える。外角の和は360度）。<span translate="no">(3)</span> を行うたびにカウンタが1増え、<span translate="no">(4)</span> で「6未満」なら戻る。</p>
+                <div class="table-wrap">
+                  <table class="schedule-table">
+                    <thead><tr><th>初期値 <span translate="no">a</span></th><th>直進する回数（辺の数）</th><th>理由</th></tr></thead>
+                    <tbody>
+                      <tr><td><span translate="no">0</span></td><td><strong>6回</strong></td><td>カウンタが 0→1→2→3→4→5→6 と増え、6になった時点で終わる。直進は6回（正六角形は6辺）</td></tr>
+                      <tr><td><span translate="no">1</span></td><td>5回</td><td>1→2→3→4→5→6 と増え、直進は5回で終わる。5辺では、閉じた六角形にならない</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>方向転換の角度 <span translate="no">b</span>：6回曲がって、ちょうど1周（360度）して元の向きに戻る。360÷6＝<strong>60度</strong>。120度だと、6回で720度（2周）まわってしまい、正六角形にならない。だから <span translate="no">a</span>＝0、<span translate="no">b</span>＝60（ア）。</p>
+              </details>
+            </div>
+
+            <p><strong>🎮 ゲーム②（約10分）</strong>：ステージ2の10語。今日のあとの内容（<span translate="no">繰返し・代入・関数</span>と、システム開発の語）に、前回の復習（<span translate="no">排他的論理和・ITガバナンス・差分バックアップ</span>）を加えた。授業が予定より遅れたときは、ここを、授業のあとの任意にする。</p>
+            <div class="demo-cta demo-cta--amber">
+              <p class="demo-cta__heading">🎮 用語シューティング ステージ2</p>
+              <p class="demo-cta__body">ステージ1より少し速く、的が降りてきます。最後に出る「間違えた用語」の一覧を、用語カードで確かめます。</p>
+              <a href="term-shooter.html?w=12&amp;stage=2" class="demo-cta__link">→ ステージ2を開く</a>
+              <div class="qr-box qr-box--inline qr-box--pc">
+                <a class="qr-box__zoom" href="qr/week12-game-stage2.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+                  <img class="qr-box__img" src="qr/week12-game-stage2.svg" alt="ゲームのステージ2を、スマートフォンで開くQRコード。" width="140" height="140">
+                </a>
+                <div class="qr-box__body">
+                  <p class="qr-box__text">スマートフォンのカメラで読み取ると、ステージ2が開きます。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 2限 後半 ================= -->
+        <div class="timeline-block" id="blk-4">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>システム開発の進め方 → 教科書 p.237 の章末確認問題（約8分） → 確認テスト（1回目）（約5分）（テクノロジ系・マネジメント系 教科書 p.134-137）</h3>
+          <div class="timeline-body">
+
+            <p><strong>⑤ システム開発：アプリを、どう作るか（約17分、教科書 p.134-137）</strong></p>
+            <p>Aさんの困りごと4。手順がまとまったら、レジのアプリとして作る。システム（アプリ）を作る仕事は、いくつかの<strong>工程</strong>に分かれる。IPAのシラバスは、システム開発のプロセスとして、<span translate="no">要件定義</span>、<span translate="no">設計</span>、<span translate="no">プログラミング</span>（<span translate="no">単体テスト</span>まで）、<span translate="no">統合・テスト</span>、<span translate="no">導入・受入れ</span>、<span translate="no">保守</span>を挙げている（確認日：2026-12-15）。</p>
+            <figure class="vz-fig" aria-labelledby="cap-w12-dev">
+              <p class="vz-fig-title" id="cap-w12-dev">システム開発の2つの進め方</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="w12-dev-t w12-dev-d">
+                <title id="w12-dev-t">システム開発の2つの進め方：ウォーターフォールモデルとアジャイル</title>
+                <desc id="w12-dev-d">上はウォーターフォールモデル。要件定義、設計、プログラミング、テスト、導入・保守の5つの工程が、左上から右下へ階段のように順に進む。下はアジャイル。小さく作る、見せる、直すの3つが輪になって、何度も繰り返される。</desc>
+                <text class="t-b" x="180" y="20" text-anchor="middle" translate="no">ウォーターフォールモデル：順番に進める</text>
+                <rect class="box-blue" x="6" y="32" width="96" height="30" rx="4"/>
+                <rect class="box-white" x="50" y="68" width="96" height="30" rx="4"/>
+                <rect class="box-white" x="94" y="104" width="96" height="30" rx="4"/>
+                <rect class="box-white" x="138" y="140" width="96" height="30" rx="4"/>
+                <rect class="box-orange" x="182" y="176" width="96" height="30" rx="4"/>
+                <text class="t-sm t-c" x="54" y="52" translate="no">要件定義</text>
+                <text class="t-sm t-c" x="98" y="88">設計</text>
+                <text class="t-sm t-c" x="142" y="124">プログラミング</text>
+                <text class="t-sm t-c" x="186" y="160">テスト</text>
+                <text class="t-sm t-c" x="230" y="196">導入・保守</text>
+                <text class="t-sm" x="352" y="54" text-anchor="end">前の工程が終わってから、</text>
+                <text class="t-sm" x="352" y="72" text-anchor="end">次の工程へ進む</text>
+                <line class="line" x1="10" y1="224" x2="350" y2="224"/>
+                <text class="t-b" x="180" y="246" text-anchor="middle" translate="no">アジャイル：小さく作って、繰り返す</text>
+                <rect class="box-orange" x="22" y="262" width="88" height="32" rx="16"/>
+                <rect class="box-white" x="136" y="262" width="88" height="32" rx="16"/>
+                <rect class="box-blue" x="250" y="262" width="88" height="32" rx="16"/>
+                <text class="t-sm t-c" x="66" y="283">小さく作る</text>
+                <text class="t-sm t-c" x="180" y="283">見せる</text>
+                <text class="t-sm t-c" x="294" y="283">直す</text>
+                <line class="line" x1="110" y1="278" x2="134" y2="278" marker-end="url(#mk-sm)"/>
+                <line class="line" x1="224" y1="278" x2="248" y2="278" marker-end="url(#mk-sm)"/>
+                <path class="line" d="M294,296 L294,316 L66,316 L66,298" fill="none" marker-end="url(#mk-sm)"/>
+                <text class="t-sm" x="104" y="312">また、小さく作る（何度も）</text>
+              </svg>
+              <figcaption>工程を順番に進めるのが<span translate="no">ウォーターフォールモデル</span>。小さく作って、見せて、直すことを、短い期間で繰り返すのが<span translate="no">アジャイル</span>（教材の言い換え）。</figcaption>
+            </figure>
+            <ul>
+              <li><strong><span translate="no">要件定義</span></strong>：「何を作るか（どんな機能や性能が要るか）」を、はっきり決める最初の工程</li>
+              <li><strong><span translate="no">単体テスト</span></strong>：作った個々のプログラムに、誤り（バグ）がないかを確かめるテスト。そのあと、プログラムを統合して、システム全体のテストを行う</li>
+              <li><strong><span translate="no">ウォーターフォールモデル</span></strong>：水が上から下へ流れるように、工程を順番に進める開発モデル（シラバスの用語例。ほかに<span translate="no">スパイラルモデル</span>・<span translate="no">プロトタイピングモデル</span>などがある）</li>
+              <li><strong><span translate="no">アジャイル</span></strong>：シラバスの説明は「迅速かつ適応的にソフトウェア開発を行う軽量な開発手法」。この教材では、「小さく作って、見せて、直す」を繰り返すやり方、と言い換える</li>
+            </ul>
+            <p class="lesson-note">どちらが良い、という話ではない。決めたことが変わりにくい大きな仕事は順番に、変更が多そうな仕事は小さく繰り返す、と、向き不向きがある（一つの考え方）。</p>
+            <p>手順を図や擬似言語で表す力は、<strong>要件定義や設計で、「何を、どの順番でするか」を整理する</strong>ときに役に立つことがある（授業用の見方）。プログラミングの工程では、今日のように、<strong>プログラムの動きを追う</strong>ことも、バグを見つける方法の1つ。</p>
+
+            <p><strong>教科書 p.237 の章末確認問題（約8分）</strong>：教科書（テクノロジ系 p.237）の章末確認問題から、<strong>2問を自分で解く</strong>。今日の範囲（配列・スタック・キュー・フローチャート・擬似言語）に近い問題を選ぶ。分からない問題は、今日のページの図と、問67・85・88の表で確かめる。答え合わせは、教科書の解答で行う。<strong>答えを、ほかの人に聞いてもよい</strong>（点数は記録されない）。</p>
+
+            <p><strong>確認テスト（1回目）（約5分）</strong></p>
+            <p>今日の内容の5問（<span translate="no">配列</span>・<span translate="no">スタックとキュー</span>・基本構造・プログラムの動きを追う・<span translate="no">ウォーターフォールモデル</span>）。<strong>点数を競うものではない</strong>。今、どこまで分かっているかを、自分で知るためのテスト。分からない問題は、思い出せる範囲で答える。送信すると、点数と、正解・解説が表示される。</p>
+            <div class="vz-cta">
+              <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLSegOePSYeNYqyPW04u_BJgA655hK0uojiJSnDiNjdqvk6chXw/viewform" target="_blank" rel="noopener">第12回 確認テスト（1回目）を受ける（Googleフォーム）</a>
+            </div>
+            <p class="lesson-note">授業が予定より遅れたときは、システム開発の説明は、後半の用語（<span translate="no">単体テスト</span>・<span translate="no">アジャイル</span>）を読むだけにして、教科書 p.237 は1〜2問にする。確認テストの時間は、守る。</p>
+          </div>
+        </div>
+
+        <!-- ================= まとめ ================= -->
+        <div class="timeline-block" id="blk-5">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>振り返り → 授業で扱う<span translate="no">テクノロジ系</span>の範囲が終わった → 用語カードの提出・次回の予告</h3>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>振り返り</strong>（約2分）：1回目の結果の画面で、<strong>点数を覚えて</strong>、<strong>間違えた問題の解説</strong>を読む。分からないところは、隣の人に聞く、または、このページの<a href="#sec-terms">用語カード</a>・<a href="#sec-quiz">練習クイズ</a>・<a href="term-shooter.html?w=12">ゲーム</a>で確かめる</li>
+              <li><strong>確認テスト（2回目）は任意</strong>（約3分）：時間がある人、確かめたい人は、<a href="#sec-optional">下の「任意の取り組み」</a>から受ける。点数が上がったか、自分で比べる</li>
+              <li><strong>用語カード</strong>：今回覚えた用語にチェックを入れて、フォームで提出する（約3分）</li>
+              <li><strong>この回で、授業で扱う<span translate="no">テクノロジ系</span>の範囲が終わった</strong>（約1分。次の試験案内も含む）。プログラム言語の種類やマークアップ言語などは、授業では詳しく扱っていないので、教科書で読んでおく。<span translate="no">ストラテジ系</span>・<span translate="no">マネジメント系</span>の一部は、第14回・第15回で扱う予定</li>
+              <li><strong>試験を年内に受ける人へ</strong>：IPAの案内では、CBT方式のITパスポート試験は<strong>2026年12月28日から一時休止</strong>になり、再開は<strong>2027年1月下旬の予定</strong>（申込受付は1月中旬以降の予定）。会場によっては、12月27日より前に、年内の試験が終わっている。年内に受けたい人は、早めに、公式の<a href="https://www.ipa.go.jp/shiken/mousikomi/cbt_ip.html" target="_blank" rel="noopener">ITパスポート試験の案内ページ（IPA）</a>から、会場と日程を確かめる。年内に申し込んだ分は、12月27日までに受験する必要があり、再開後の日にちへの変更はできない（IPAの案内）（確認日：2026-12-15。IPAの案内は現時点の予定で、変わることがある）。受けるかどうか、いつ受けるかは、自分で決める</li>
+              <li>質問と、次回までの課題の確認（約1分）。読むだけの<a href="#sec-tip">「就活ワンポイント」</a>もある。自分の点数の推移は、<a href="#sec-optional">「任意の取り組み」</a>の「自分の成績を見る」から、いつでも見られる</li>
+              <li>次回（第13回）：<strong>弱点補強と時間戦略</strong>——中間テストの誤答分析。1問1.2分で解く時間戦略（選択肢の先読み、捨て問の判断、CBTの「後で見直す」チェック機能の活用）</li>
+            </ul>
+            <div class="vz-cta">
+              <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLSfkot03sH7n0fuVSnMpaKwqfhvoNHOidXQr3ICWReQWB7h0Hg/viewform" target="_blank" rel="noopener">第12回 今回覚えた用語を提出する（Googleフォーム）</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-terms">
+      <h2>用語カード（今日の用語）</h2>
+      <p class="lesson-note">用語カードは、今日の授業で出る用語と、その意味のリスト。ゲームのステージ2に出る復習の3語（<span translate="no">排他的論理和</span>・<span translate="no">ITガバナンス</span>・<span translate="no">差分バックアップ</span>）は、今日の提出の用語ではない。意味は、ゲームの最後の画面で確かめる（<span translate="no">排他的論理和</span>は、第11回の用語カードにもある）。授業の最後に、フォームで<strong>今回覚えた用語</strong>にチェックを入れて提出する。用語は日本語のまま覚える。試験は日本語で行われる。</p>
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead><tr><th>用語</th><th>意味</th></tr></thead>
+          <tbody>
+            <tr><td><span translate="no">配列</span></td><td>同じ種類のデータを、番号（要素番号・添字）をつけて並べたもの。<span translate="no">a[3]</span> は、配列 <span translate="no">a</span> の3番目の値</td></tr>
+            <tr><td><span translate="no">スタック</span></td><td>あとから入れたデータを先に取り出す、データの入れ方（後入れ先出し）。積み重ねたお皿のように</td></tr>
+            <tr><td><span translate="no">キュー</span></td><td>先に入れたデータを先に取り出す、データの入れ方（先入れ先出し）。お店の行列のように</td></tr>
+            <tr><td><span translate="no">フローチャート</span></td><td>手順を、記号と矢印で表した図（流れ図）。長丸（開始・終了）・四角（処理）・ひし形（判断）などを使う</td></tr>
+            <tr><td><span translate="no">擬似言語</span></td><td>手順を、プログラムに近い決まった書き方で表したもの。人が読んで、動きを確かめるためのもの</td></tr>
+            <tr><td><span translate="no">順次</span></td><td>アルゴリズムの基本構造の1つ。処理を、上から順に行う</td></tr>
+            <tr><td><span translate="no">選択</span></td><td>アルゴリズムの基本構造の1つ。条件によって、行う処理を分ける（<span translate="no">if</span>、フローチャートのひし形）</td></tr>
+            <tr><td><span translate="no">繰返し</span></td><td>アルゴリズムの基本構造の1つ。同じ処理を、何度も行う（<span translate="no">for</span>・<span translate="no">while</span>）</td></tr>
+            <tr><td><span translate="no">代入</span></td><td>変数に、値を入れること。擬似言語では <span translate="no">count ← 0</span> のように、矢印で書く</td></tr>
+            <tr><td><span translate="no">関数</span></td><td>まとまった処理に名前をつけたもの。呼び出すと、結果（戻り値）を返す</td></tr>
+            <tr><td><span translate="no">要件定義</span></td><td>システムに、どんな機能や性能が要るかを、はっきり決める、開発の最初の工程</td></tr>
+            <tr><td><span translate="no">単体テスト</span></td><td>作った個々のプログラムに、誤り（バグ）がないかを確かめるテスト</td></tr>
+            <tr><td><span translate="no">ウォーターフォールモデル</span></td><td>要件定義・設計・プログラミング・テストなどの工程を、順番に進める開発モデル</td></tr>
+            <tr><td><span translate="no">アジャイル</span></td><td>迅速かつ適応的に開発する、軽い開発手法。小さく作って、見せて、直すことを、短い期間で繰り返す</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-quiz">
+      <h2>練習クイズ（サイト内・記録なし）</h2>
+      <p class="lesson-note">確認テストの内容を、自分のペースで練習するためのクイズ（確認テストと同じ内容）。回答はこのページの中で判定されるだけで、どこにも送信・保存されず、成績にも含まれない。何度でも試せる。</p>
+
+        <div class="quiz-set">
+          <div class="quiz" aria-live="polite" data-answer="ウ">
+            <p class="quiz-q"><span class="quiz-q-num">Q1</span><span translate="no">配列</span> a には、a[1]＝4、a[2]＝8、a[3]＝2、a[4]＝6 が入っている（要素番号は1から始まる）。a[3] の値はどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">4</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">8</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">2</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">6</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">配列</span>は、同じ種類のデータを、番号（要素番号・添字）をつけて並べたもの。a[3] は、3番目の要素。a[3]＝2。この教材では、要素番号は1から数える（問題文に「要素番号は1から始まる」と書いてあるときは、そのとおりに数える）。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="イ">
+            <p class="quiz-q"><span class="quiz-q-num">Q2</span>先に入れたデータから先に取り出す（先入れ先出し）データ構造はどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">スタック</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">キュー</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">配列</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">2分木</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">キュー</span>は、先に入れたデータから先に取り出す（先入れ先出し）。お店の行列と同じ。<span translate="no">スタック</span>は、あとから入れたデータを先に取り出す（後入れ先出し）。積み重ねたお皿の、上から取るのと同じ。<span translate="no">配列</span>は、番号をつけて並べたデータ。2分木は、各データから、最大2つに枝分かれする木の形のデータ構造。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="イ">
+            <p class="quiz-q"><span class="quiz-q-num">Q3</span>アルゴリズムの3つの基本構造のうち、「条件によって、行う処理を分ける」ものはどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">順次</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">選択</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">繰返し</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">入出力</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p>アルゴリズムの基本構造は、<span translate="no">順次</span>（上から順に進む）・<span translate="no">選択</span>（条件で処理を分ける）・<span translate="no">繰返し</span>（同じ処理を何度も行う）の3つ。条件で分けるのは「<span translate="no">選択</span>」。<span translate="no">フローチャート</span>では、ひし形の「判断」で表す。入出力は、データを入れたり出したりする処理で、基本構造ではない。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="ウ">
+            <p class="quiz-q"><span class="quiz-q-num">Q4</span>次のプログラムを実行したとき、最後に出力される total の値はどれか。</p>
+            <pre class="vz-code" tabindex="0" role="region" aria-label="擬似言語のプログラム（横にスクロールできます）"><span class="vz-code-line">〔プログラム〕</span><span class="vz-code-line">整数型: i, total</span><span class="vz-code-line">total ← 0</span><span class="vz-code-line">for (i を 1 から 4 まで 1 ずつ増やす)</span><span class="vz-code-line">  total ← total ＋ i</span><span class="vz-code-line">endfor</span><span class="vz-code-line">total の値を出力する</span></pre>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">4</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">6</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">10</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">24</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p>1行ずつ、変数の値を表に書いて追う。最初 total は0。i＝1 のとき total＝0＋1＝1。i＝2 のとき 1＋2＝3。i＝3 のとき 3＋3＝6。i＝4 のとき 6＋4＝10。繰り返しが終わって、10を出力する。6は i＝3 までの値。24は、1×2×3×4（かけ算）の答え。このプログラムは足し算なので、24にならない。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+          <div class="quiz" aria-live="polite" data-answer="ウ">
+            <p class="quiz-q"><span class="quiz-q-num">Q5</span>要件定義、設計、プログラミング、テストなどの工程を、順番に進める開発モデルはどれか。</p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-choice" data-choice="ア"><span class="quiz-choice-mark">ア</span><span><span translate="no">スパイラルモデル</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="イ"><span class="quiz-choice-mark">イ</span><span><span translate="no">プロトタイピングモデル</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="ウ"><span class="quiz-choice-mark">ウ</span><span><span translate="no">ウォーターフォールモデル</span></span></button>
+              <button type="button" class="quiz-choice" data-choice="エ"><span class="quiz-choice-mark">エ</span><span><span translate="no">リバースエンジニアリング</span></span></button>
+            </div>
+            <div class="quiz-feedback" hidden>
+              <p class="quiz-result"></p>
+              <p><span translate="no">ウォーターフォールモデル</span>は、水が上から下へ流れるように、工程を順番に進める開発モデル。<span translate="no">スパイラルモデル</span>は、開発を小さな単位で繰り返しながら進める。<span translate="no">プロトタイピングモデル</span>は、試作品を作って利用者に見せ、確かめながら進める。<span translate="no">リバースエンジニアリング</span>は、できあがった製品を分析して、仕組みや設計を調べること（開発モデルではない）。</p>
+              <button type="button" class="quiz-retry">もう一度</button>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-optional">
+      <h2>任意の取り組み</h2>
+      <p class="lesson-note">必須ではありません。時間があるとき、確かめたいときに使います。</p>
+      <h3>用語シューティング（ゲーム）</h3>
+      <p>授業で遊んだゲームを、何度でも遊べます。間違えた用語の一覧を見て、用語カードで確かめると、覚えやすくなります。</p>
+      <div class="vz-cta">
+        <a class="vz-btn" href="term-shooter.html?w=12">用語シューティングを遊ぶ</a>
+      </div>
+      <h3>確認テスト（2回目）</h3>
+      <p>1回目と同じ5問です（問題の順番は違います）。受けたら、結果の画面の点数を、1回目の点数と自分で比べます。1回目の点数を、覚えておきます。</p>
+      <div class="vz-cta">
+        <a class="vz-btn vz-btn--ext" href="https://docs.google.com/forms/d/e/1FAIpQLSeBpycrHAWXYeAhsc0ALqUDWPyloqIMZj9lBZq-R_hj2GTAXg/viewform" target="_blank" rel="noopener">第12回 確認テスト（2回目・任意）を受ける（Googleフォーム）</a>
+      </div>
+      <h3>自分の成績を見る</h3>
+      <p>診断テスト・復習テスト・確認テストの点数の推移と、次に復習するとよい用語を見られます。学校のGoogleアカウントでログインすると、自分の分だけが表示されます。</p>
+      <div class="vz-cta">
+        <a class="vz-btn vz-btn--ext" href="https://script.google.com/a/macros/i-seifu.jp/s/AKfycbwquVX4xkXNy47RkGjCUz6Xmc4GFaPLpPkSVuW6z--m5Yth88yilipCYUSanlTpQF9P/exec" target="_blank" rel="noopener">自分の成績を見る（学校のGoogleアカウント）</a>
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-tip">
+      <h2>就活ワンポイント（任意）</h2>
+      <p class="lesson-note">授業時間には含めない、読むだけのコラム。成績にも含まれない。今日の言葉を、面接で使う練習。</p>
+      <h3>面接で「ミスを減らすために、工夫したことはありますか」と聞かれたら</h3>
+      <p>アルバイトや授業で、間違いを防ぐために、自分でしたことを、短く説明する練習になる。答えは、<strong>3つの順番</strong>で話すと、分かりやすくなる（一つの考え方）。下の吹き出しが、順に現れる。</p>
+      <div><button type="button" class="tip-ctl" data-target="tip-chat-1" aria-pressed="false">動きを止めて、全部を表示する</button></div>
+      <div class="tip-chat" id="tip-chat-1" role="group" aria-label="面接の会話の例。面接官の質問のあと、結論、理由、まとめの順に答える">
+        <div class="tip-b tip-b--q"><span class="tip-tag">面接官</span>ミスを減らすために、工夫したことはありますか。</div>
+        <div class="tip-b"><span class="tip-tag">① 結論</span>はい。頭の中だけで考えずに、手順や数字を書き出して、1つずつ確かめるようにしています。</div>
+        <div class="tip-b"><span class="tip-tag">② 理由</span>授業で、プログラムの動きを、変数の値を表に書いて、1行ずつ追う練習をしました。頭の中だけで追うと、途中で間違えやすいですが、表に書くと、どこで違ったかが分かります。</div>
+        <div class="tip-b"><span class="tip-tag">③ まとめ</span>仕事でも、手順を書き出して、確かめながら進めたいです。</div>
+      </div>
+      <ul>
+        <li><strong>例文は一例</strong>。自分が実際に学んだこと、したことを話す。していないことは、言わない。</li>
+        <li>「<span translate="no">フローチャート</span>」「<span translate="no">擬似言語</span>」のような用語を、日本語のまま使えて、しかも「手順を図にする」「動きを表に書いて追う」のような<strong>やさしい言い方</strong>で言い換えられると、<span translate="no">IT</span>に詳しくない人にも伝わる。</li>
+        <li>「書き出して、1つずつ確かめる」のように、<strong>自分の行動</strong>を言えると、説得力が出る。</li>
+      </ul>
+      <p class="lesson-note">答え方の順番（結論・理由・まとめ）は、この教材の一つの考え方で、公式のルールではない。面接の慣習については、ここでは書かない。</p>
+    </div>
+
+    <div class="syllabus-section" id="sec-tasks">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>第13回の準備：確認テストの間違いを確かめる</strong>
+            <p>今日の確認テストで間違えた問題を、結果の画面の解説と、このページの<a href="#sec-terms">用語カード</a>で確かめる。次回（第13回）は、中間テストの誤答分析と、時間戦略。中間テストの結果の画面を、見直しておく。授業の最後に、覚えた用語をフォームで提出する。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>問67・85・88を、もう一度、自分で追う</strong>
+            <p>解説を見ないで、白い紙に表を書いて、問67・85・88を、もう一度解く。答えを出すだけでなく、<strong>どの行で、どの値が変わったか</strong>を、言えるようにする。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">任意</span>
+          <div>
+            <strong>教科書の章末確認問題</strong>
+            <p>今日の範囲（テクノロジ系 p.216-236、章末確認問題は p.237）の、残りの問題を、自分のペースで解く。システム開発（マネジメント系 p.134-137）も、読んでおく。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>身の回りの手順を、フローチャートにする</strong>
+            <p>たとえば、「朝、家を出るまで」「コンビニで買い物をして、帰るまで」を、長丸・四角・ひし形で、ノートに描く。「雨が降っているか」のような判断（ひし形）を、1つ入れる。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section" id="sec-refs">
+      <h2>参考リンク</h2>
+      <ul class="vz-links">
+        <li><a class="vz-link" href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf" target="_blank" rel="noopener"><b>ITパスポート試験シラバス（PDF、Ver.6.5）</b><span><span translate="no">IPA</span>。「データ構造」「アルゴリズムとプログラミング」「システム開発技術」「開発プロセス・手法」の用語例で、試験での用語の書き方を確かめる（確認日：2026-12-15）</span></a></li>
+        <li><a class="vz-link" href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf" target="_blank" rel="noopener"><b>令和8年度 ITパスポート試験 公開問題（PDF）</b><span>問67（p.32）・問85（p.41）・問88（p.43）の出典。法令に特別の定めがある場合を除き、許諾・使用料は不要（IPA公式）</span></a></li>
+        <li><a class="vz-link" href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf" target="_blank" rel="noopener"><b>令和8年度 ITパスポート試験 公開問題 解答例（PDF）</b><span>問67（イ）・問85（エ）・問88（ア）の正答の確認</span></a></li>
+        <li><a class="vz-link" href="https://www.ipa.go.jp/shiken/2026/cbt-202701-yotei.html" target="_blank" rel="noopener"><b>CBT方式で実施するITパスポート試験、情報セキュリティマネジメント試験及び基本情報技術者試験における2027年1月以降の実施予定について | 試験情報 | IPA</b><span>2026年12月28日からの一時休止と、2027年1月下旬の再開予定（公開日：2026-11-05、確認日：2026-12-15）</span></a></li>
+        <li><a class="vz-link" href="https://www.ipa.go.jp/shiken/mousikomi/cbt_ip.html" target="_blank" rel="noopener"><b>ITパスポート試験 | 試験情報 | IPA</b><span>IPAの、ITパスポート試験の案内ページ。申込みの入口で、年内に受けたい人は、ここから案内される公式の手続きで、会場と日程を確かめる</span></a></li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week11.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第11回 コンピュータの数とデータの読み方</span>
+      </a>
+      <a href="../it-passport-technology.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">ITパスポート テクノロジー系</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第13回（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
