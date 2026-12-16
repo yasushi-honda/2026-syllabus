@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14回 仕上げ③：最終審査のリハーサル（3回目）と、気づきを直す | AI活用プログラミング基礎 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=26">
+  <!-- 第14回（2026-12-16作成、授業は2026-12-17。先生の指示「木曜日の授業もお願い」。親ページの第14回の記述どおりに作った。親ページ第14行は題の週ページへのリンク化だけ）。ページ・コメント・コミットに、学生の名前や学籍番号、リポジトリ名、Renderのサービス名を書かない。 -->
+  <!-- 時間配分: 1チーム約25分（発表8・質疑4・3年生の一言6・直す点メモ4・入れ替え3）。1限前半40=準備10（冒頭のニュース共有を含む）+Renderの挙手と要点5+チーム①25、1限後半50=チーム②③（25分枠×2）、休憩10分は枠外、2限前半50=チーム④⑤（25分枠×2）、2限後半30=気づきを並べて優先順位8+直す22、まとめ10。合計180分。チーム数・持ち時間・順番・受けるチームは先生が当日知らせる。全体で発表するのは5チームまで。6チーム以上のときは、先生が当日決める（1チームを約20分に縮める=発表6・質疑3・一言5・メモ3・入れ替え3、または入りきらないチームを次回に回す）。チームが少ないときは、空いた枠を気づきの整理に前倒しする。 -->
+  <!-- 「前回のRender」は、第13回ページの節（#cap-a13-render）へのリンク＋要点の再掲だけ。第13回の実施結果: リハーサルだけで終わり、Renderの共有は行っていない。学生がどこまでできたかは把握していない。公式の確認日は第13回ページのとおり（2026-12-02に生取得、2026-12-10にリンク生存を確認）。今日（2026-12-16）は外部リンクの生存だけ再確認した。 -->
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--orange">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../ai-programming-2.html">AI活用プログラミング基礎 II</a>
+        <span>/</span>
+        <span>第14回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">仕上げ③：最終審査のリハーサル（3回目）と、<wbr>気づきを直す</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 14</span>
+            <span class="page-badge">木曜 1・2限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-orange">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week14-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week14-page.svg" alt="この第14回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">第12回から数えて<strong>3回目（最後）</strong>の、卒業進級制作の<strong>最終審査の発表リハーサル</strong>。受けるチームは、最終審査の日程で変わる。可能であれば<strong>3年生（システム専攻）</strong>が見に来て、発表のあとに<strong>一言アドバイス</strong>をする。リハーサルのあとの時間は、<strong>気づきを並べ、優先順位をつけて、直す</strong>。第13回で時間が足りず共有できなかった、<strong>Renderのつまずきと直し方</strong>も、最初に短く共有する</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">最終審査リハーサル（3回目）/ 一言アドバイス / 聞き手の3つの観点 / 直す点メモ / 気づきの優先順位 / 今日直す1つ / Render（つまずきと直し方）</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value"><strong>発表するチーム</strong>: 発表の資料・メモと、見せる画面（動く作品）を開ける状態にしておく。発表の<strong>順番と持ち時間は、先生が当日知らせる</strong>。ネットワークが不安なときは、<strong>動画や画面写真の予備</strong>を用意する。<strong>聞き手</strong>: ノートを開く。<strong>Renderを試した人</strong>: 自分の公開ページとダッシュボードを開けること</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li>（発表するチーム）<strong>本番のつもりで発表</strong>し、もらった意見から<strong>直す点を1つ以上</strong>書ける</li>
+        <li>（聞き手・発表しないチーム）発表を聞いて、<strong>3つの観点</strong>（何を作ったか分かったか・一番よかった所・質問したいこと）で一言を伝え、<strong>自分たちが直す点を、聞き手のノートから1つ選べる</strong></li>
+        <li>リハーサルの気づきを<strong>並べて、優先順位をつけ</strong>、<strong>今日直せる1つ</strong>を決めて、着手できる</li>
+        <li>Renderを試した人は、出うる<strong>つまずきの症状</strong>から、<strong>次の一手</strong>を選べる</li>
+      </ul>
+      <div class="lesson-tip">
+        <strong>リハーサルは、うまく見せる場ではなく、直す点を見つける場です。</strong>今回が<strong>3回目（最後）</strong>です。<strong>他のチームの気づきも、自分たちの準備に使えます</strong>。<br>
+        <strong>1チームの時間は、約25分が目安です。</strong>持ち時間と順番は、先生が当日知らせます。<strong>全体で発表するのは5チームまで</strong>を想定しています。6チーム以上のときは、先生が当日、1チームを約20分に縮めるか、入りきらないチームを次回に回します。チームが少ないときは、空いた時間を、気づきの整理に前倒しします。
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <figure class="vz-fig" aria-labelledby="cap-a14-map">
+        <p class="vz-fig-title" id="cap-a14-map">今日の流れ：3回目のリハーサル → 気づきを直す</p>
+        <svg class="vz-svg" viewBox="0 0 360 290" role="img" aria-labelledby="a14-map-t a14-map-d">
+          <title id="a14-map-t">今日の流れ：3回目のリハーサル → 気づきを直す</title>
+          <desc id="a14-map-d">1 準備。流れと順番を知り、発表を整える。冒頭のニュース共有を含む。1限前半。2 Renderの共有。挙手と要点を約5分。3 リハーサル。チーム1が1限前半、チーム2と3が1限後半、チーム4と5が2限前半。1チーム約25分の枠。4 気づきと対応。直す点を並べ、優先順位をつけ、今日直せる1つに着手する。2限後半。5 まとめ。一言メモとコミット。</desc>
+          <rect class="box-white" x="8" y="6" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="27">1 準備</text>
+          <text class="t-sm" x="22" y="44">流れ・順番を知り、発表を整える</text>
+          <text class="t-sm" x="342" y="27" text-anchor="end">約10分</text>
+          <line class="line" x1="180" y1="54" x2="180" y2="62" marker-end="url(#mk-s)"/>
+          <rect class="box-white" x="8" y="64" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="85">2 前回のRenderの共有</text>
+          <text class="t-sm" x="22" y="102">挙手と要点だけ</text>
+          <text class="t-sm" x="342" y="85" text-anchor="end">約5分</text>
+          <line class="line" x1="180" y1="112" x2="180" y2="120" marker-end="url(#mk-s)"/>
+          <rect class="box-orange box-key" x="8" y="122" width="344" height="62" rx="10"/>
+          <text class="t-b" x="22" y="143">3 リハーサル（3回目）</text>
+          <text class="t-sm" x="22" y="162">①1限前半　②③1限後半　④⑤2限前半</text>
+          <text class="t-sm" x="22" y="178">1チーム約25分の枠</text>
+          <line class="line" x1="180" y1="186" x2="180" y2="194" marker-end="url(#mk-s)"/>
+          <rect class="box-orange box-key" x="8" y="196" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="217">4 気づきと対応</text>
+          <text class="t-sm" x="22" y="234">並べる → 優先順位 → 今日の1つを直す</text>
+          <text class="t-sm" x="342" y="217" text-anchor="end">約30分</text>
+          <rect class="band" x="8" y="252" width="344" height="30" rx="10"/>
+          <text class="t-b" x="22" y="272">5 まとめ：一言メモ・コミット</text>
+        </svg>
+        <figcaption>リハーサルが延びたときは、<strong>4の「直す」の時間を縮めて</strong>合わせます。2の挙手は、<strong>最初に5分だけ</strong>で終えます。</figcaption>
+      </figure>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>流れを確かめ、Renderを一言共有し、チーム①のリハーサルを行う</h3>
+          <div class="timeline-body">
+            <figure class="vz-fig" aria-labelledby="cap-a14-time">
+              <p class="vz-fig-title" id="cap-a14-time">180分の使い方（休憩10分は別）</p>
+              <svg class="vz-svg" viewBox="0 0 360 252" role="img" aria-labelledby="a14-time-t a14-time-d">
+                <title id="a14-time-t">180分の使い方</title>
+                <desc id="a14-time-d">1限前半40分は、準備10分、Renderの挙手と要点5分、チーム1のリハーサル25分。1限後半50分は、チーム2と3。休憩10分。2限前半50分は、チーム4と5。2限後半30分は、気づきを並べて優先順位をつける8分と、直す22分。まとめ10分。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="31">1限前半（40分）準備10＋Render5＋①25</text>
+                <rect class="box-orange box-key" x="8" y="52" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="77">1限後半（50分）チーム②③</text>
+                <rect class="band" x="8" y="98" width="344" height="28" rx="10"/>
+                <text class="t-sm" x="22" y="117">休憩（10分）授業の時間に含めない</text>
+                <rect class="box-orange box-key" x="8" y="132" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="157">2限前半（50分）チーム④⑤</text>
+                <rect class="box-white" x="8" y="178" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="203">2限後半（30分）並べる8＋直す22</text>
+                <rect class="box-white" x="8" y="224" width="344" height="24" rx="10"/>
+                <text class="t-b" x="22" y="241">まとめ（10分）</text>
+              </svg>
+              <figcaption>1チーム約25分は、<strong>発表8・質疑4・3年生の一言6・直す点メモ4・入れ替え3</strong>の目安です。持ち時間とチーム数は、先生が当日知らせます。</figcaption>
+            </figure>
+
+            <p><strong>① 今日の流れと順番</strong>（約3分）</p>
+            <ul>
+              <li><strong>チーム数・順番・持ち時間</strong>を、先生が知らせる。発表のあと、<strong>3年生（システム専攻）</strong>が<strong>一言アドバイス</strong>をする。<strong>来られないときは、先生が代わりに一言</strong>伝える</li>
+              <li><strong>今日が、3回目（最後）のリハーサル</strong>。次回の第15回は、<strong>リハーサルの直しと最終調整</strong>（全体は全17回）</li>
+              <li><strong>全体で発表するのは5チームまで</strong>を想定している。6チーム以上のときは、先生が当日、<strong>1チームを約20分に縮める</strong>（目安: 発表6・質疑3・一言5・メモ3・入れ替え3）か、<strong>入りきらないチームは次回（第15回）に回す</strong></li>
+            </ul>
+
+            <p><strong>② 準備</strong>（約7分。このなかで、冒頭の最新ニュース・トピックの共有を行う）</p>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-prep.jpg" alt="三人の学生が、一つの机を囲んでいる。二人は発表の原稿の紙を持ち、一人がノートパソコンの画面を指さしている。机の上に、小さな時計がある。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>発表チームは、発表の前に一度、通して練習する</strong><br>原稿・見せる画面・持ち時間を、チームで確かめる（絵の例）</figcaption>
+            </figure>
+            <ul>
+              <li><strong>発表するチーム</strong>: ①<strong>誰が何を話すか</strong>（順番・役割）②<strong>見せる画面</strong>を開いておく。ネットワークが不安なときは、<strong>動画や画面写真の予備</strong>③<strong>声に出して1回通す</strong>④<strong>聞いてほしいこと</strong>を1つ決める（準備の4つは<a href="week12.html">第12回</a>と同じ。この授業用の整理）</li>
+              <li><strong>聞き手のチーム</strong>: 下の<strong>3つの観点</strong>を確かめ、ノートに<strong>発表チームごとの欄</strong>を作る。<strong>発表のあいだは、顔を上げて聞く</strong></li>
+              <li><strong>今回、発表しないチーム</strong>: 聞き手のノートに、<strong>自分たちにも当てはまる気づき</strong>を、発表を聞きながら書いておく（2限後半で使う）</li>
+            </ul>
+            <figure class="vz-fig" aria-labelledby="cap-a14-ear">
+              <p class="vz-fig-title" id="cap-a14-ear">聞き手の3つの観点</p>
+              <svg class="vz-svg" viewBox="0 0 360 194" role="img" aria-labelledby="a14-ear-t a14-ear-d">
+                <title id="a14-ear-t">聞き手の3つの観点</title>
+                <desc id="a14-ear-d">発表を聞いたら、次の3つを一言で伝える。1 何を作ったか、分かったか。2 一番よかった所。3 質問したいこと、または、もう少し知りたいこと。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="29">1 何を作ったか、分かったか</text>
+                <text class="t-sm" x="22" y="50">誰の・何の困りごとを、どう解決するか</text>
+                <rect class="box-white" x="8" y="70" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="93">2 一番よかった所</text>
+                <text class="t-sm" x="22" y="114">画面、話し方、工夫、どれでもよい</text>
+                <rect class="box-white" x="8" y="134" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="157">3 質問したいこと</text>
+                <text class="t-sm" x="22" y="178">もう少し知りたい所、分かりにくかった所</text>
+              </svg>
+              <figcaption><strong>3つの観点は、この授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
+            </figure>
+
+            <p><strong>③ 前回のRender：挙手と要点だけ</strong>（約5分。ここで終える）</p>
+            <div class="lesson-tip">
+              <strong>前回（第13回）は、リハーサルだけで終わり、Renderの共有はしていません。</strong>前回、Renderを試した人が、実際にどこまでできたかは、まだ把握できていません。<strong>要点は、<a href="week13.html#cap-a13-render">第13回ページの図と折りたたみ</a>にまとまっています</strong>（先生の実機と、Renderの公式の説明で分かっていること）。
+            </div>
+            <ul>
+              <li>先生が、次の<strong>要点</strong>を読み上げる（画面は出さなくてよい）: ①Computeの初めの設定が<strong>月7ドル</strong>のときは、<strong>無料のFree</strong>に選び直す ②Deployは成功なのに<strong>Cannot GET /</strong>と出るときは、<strong>画面を出す作品なら</strong>、配るフォルダがGitHubにあるかを見る（<strong>APIやWebSocketだけの作品なら、/ で出ても正常</strong>。作品が実際に使う接続先で確かめる） ③<strong>最初のアクセスだけ遅い</strong>のは、無料の再開（公式は約1分）なので、まず待つ ④<strong>カードの登録を求められたら</strong>、先に進まず先生へ</li>
+              <li>全員が<strong>「できた／途中／試していない」</strong>のどれか1つで、手を挙げる（先生が人数を数える。<strong>記録は残さない</strong>）。<strong>うまくいかなかった人</strong>は、休憩時間などに、症状を先生へ伝える</li>
+              <li>それ以上の相談は、<strong>2限後半の「直す」の時間</strong>に回す。リハーサルを先に進める</li>
+            </ul>
+
+            <p><strong>④ チーム①のリハーサル</strong>（約25分）</p>
+            <ul>
+              <li>先生が知らせた順に、最初のチームが発表する。進め方は、1限後半の図のとおり</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>リハーサル：チーム②③（発表 → 質問 → 一言アドバイス → 直す点）</h3>
+          <div class="timeline-body">
+            <figure class="vz-fig" aria-labelledby="cap-a14-cycle">
+              <p class="vz-fig-title" id="cap-a14-cycle">1チームの進み方（約25分）</p>
+              <svg class="vz-svg" viewBox="0 0 360 248" role="img" aria-labelledby="a14-cycle-t a14-cycle-d">
+                <title id="a14-cycle-t">1チームの進み方</title>
+                <desc id="a14-cycle-d">1 発表。約8分。本番のつもりで話す。2 質問。約4分。聞き手が3つの観点から質問する。3 一言アドバイス。約6分。3年生が、来られないときは先生が、一言伝える。4 直す点のメモ。約4分。発表したチームが、直す点を1つ以上、その場で書く。そのあと入れ替え約3分。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 発表（約8分）</text>
+                <text class="t-sm" x="22" y="47">本番のつもりで、止まっても最後まで</text>
+                <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="90">2 質問（約4分）</text>
+                <text class="t-sm" x="22" y="109">聞き手が、3つの観点から</text>
+                <line class="line" x1="180" y1="120" x2="180" y2="128" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="130" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="152">3 一言アドバイス（約6分）</text>
+                <text class="t-sm" x="22" y="171">3年生（いなければ先生）が、一言</text>
+                <line class="line" x1="180" y1="182" x2="180" y2="190" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="192" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="214">4 直す点のメモ（約4分）＋入れ替え</text>
+                <text class="t-sm" x="22" y="233">1つ以上、その場で。入れ替えは約3分</text>
+              </svg>
+              <figcaption>分数は<strong>目安</strong>です。実際の持ち時間は、先生が当日知らせます。</figcaption>
+            </figure>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-present.jpg" alt="教室の前で、二人の学生が発表している。大きなスクリーンに作品の画面が映っている。席の学生たちが、ノートを持って聞いている。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>1 発表する</strong><br>本番のつもりで話す。止まっても、最後まで通す（絵の例）</figcaption>
+            </figure>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-advice.jpg" alt="発表のあと、先輩の学生が、発表した二人の横で、手を広げて一言アドバイスをしている。発表した二人は、うなずきながらメモを取っている。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>3 一言アドバイスを聞く</strong><br>3年生（いなければ先生）の一言を、まずメモする（絵の例）</figcaption>
+            </figure>
+            <ul>
+              <li><strong>発表するチーム</strong>: 止まっても、<strong>やり直さず最後まで</strong>通す（どこで詰まったかが、直す点になる）。もらった意見は、<strong>その場で言い返さず</strong>、まずメモする。<strong>直す点を1つ以上</strong>書いてから、席に戻る</li>
+              <li><strong>聞き手のチーム</strong>: 3つの観点を、<strong>一言ずつ</strong>伝える。<strong>責めるのではなく、本番までに直せること</strong>を言う</li>
+              <li><strong>聞き手のノート</strong>: 発表チームごとの欄に、<strong>他のチームの気づき</strong>も書いておく。<strong>自分たちの発表にも当てはまること</strong>は、2限後半の「気づきと対応」で使う</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+          <p>授業時間には含めません。</p>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>リハーサル：チーム④⑤（発表 → 質問 → 一言アドバイス → 直す点）</h3>
+          <div class="timeline-body">
+            <ul>
+              <li>進め方は、1限後半と同じ。先生が知らせた順に、チーム④、チーム⑤が発表する</li>
+              <li><strong>発表を終えたチームは</strong>、入れ替えのあいだに、直す点メモを<strong>読み返す</strong>。<strong>聞き手のチームは</strong>、顔を上げて聞き、3つの観点を一言ずつ伝える</li>
+            </ul>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-listen.jpg" alt="教室の客席に座った三人の学生が、それぞれカードを持っている。カードの絵は、電球、星、吹き出しに入ったはてなの印。奥の演壇では、発表者が小さく話している。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>聞き手は、3つの観点を持って聞く</strong><br>電球＝分かったか、星＝よかった所、吹き出し＝質問（絵の例）</figcaption>
+            </figure>
+            <div class="lesson-tip">
+              <strong>チームが少なくて、リハーサルが予定より早く終わったとき</strong>は、空いた時間を、2限後半の「気づきを並べる」に前倒しします。<strong>延びたとき</strong>は、2限後半の「直す」の時間を縮めます。
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>リハーサルの気づきを整理して、今日の1つを直す</h3>
+          <div class="timeline-body">
+            <p><strong>① 気づきを並べて、優先順位をつける</strong>（約8分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-a14-prior">
+              <p class="vz-fig-title" id="cap-a14-prior">気づきを、優先順位をつけて直す</p>
+              <svg class="vz-svg" viewBox="0 0 360 262" role="img" aria-labelledby="a14-prior-t a14-prior-d">
+                <title id="a14-prior-t">気づきを、優先順位をつけて直す</title>
+                <desc id="a14-prior-d">1 並べる。直す点メモと、聞き手のノートの気づきを、1つの一覧に書き出す。2 分ける。本番の審査に響くものと、そうでないものに分ける。3 決める。審査まで残りの日数で直せるものから、今日直す1つを選ぶ。4 直す。選んだ1つを直し、人が実際に動かして確かめる。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 並べる</text>
+                <text class="t-sm" x="22" y="47">直す点メモと、ノートの気づきを一覧に</text>
+                <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="90">2 分ける</text>
+                <text class="t-sm" x="22" y="109">審査に響く／響かない</text>
+                <line class="line" x1="180" y1="120" x2="180" y2="128" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="130" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="152">3 決める</text>
+                <text class="t-sm" x="22" y="171">残り日数で直せる、今日の1つを選ぶ</text>
+                <line class="line" x1="180" y1="182" x2="180" y2="190" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="192" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="214">4 直して、人が動かして確かめる</text>
+                <text class="t-sm" x="22" y="233">AIには小さく頼み、出力は人が確認</text>
+              </svg>
+              <figcaption><strong>4つの手順は、この授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
+            </figure>
+            <ul>
+              <li>チームで、<strong>直す点メモ</strong>（自分たちの発表でもらったもの）と、<strong>聞き手のノート</strong>（他のチームの気づき）を、1つの一覧にする</li>
+              <li><strong>今回、発表しなかったチーム</strong>は、聞き手のノートの気づきから、<strong>自分たちが直す点を選んで</strong>一覧にする</li>
+              <li><strong>最終審査に響くもの</strong>（何の作品か伝わらない・動かない・時間に収まらない）を先に。<strong>見た目の細かい直し</strong>は後</li>
+              <li><strong>最終審査までの日数で、直せるもの</strong>から、<strong>今日直す1つ</strong>を決める。大きすぎる直しは、<strong>小さく分けて</strong>、最初の1つだけにする</li>
+            </ul>
+
+            <p><strong>② 今日の1つを直す</strong>（約22分）</p>
+            <ul>
+              <li>直す。AIエージェントに頼むときは、<a href="week10.html">第10回</a>と同じく、<strong>小さく頼み、出てきたものは人が実際に動かして確かめる</strong></li>
+              <li>発表の資料・メモの手直しも、ここで行ってよい</li>
+              <li>直せなかった分は、<strong>次回（第15回）までの課題</strong>として、一覧に残す</li>
+              <li><strong>Renderでつまずいている人</strong>は、この時間に、症状（<a href="week13.html#cap-a13-render">第13回の図</a>のどれか）を先生に伝える。<strong>Renderは任意</strong>で、大事な発表の本番用に、<strong>無料プランを当てにしない</strong>（公式: 「Do not use them for production applications.」）</li>
+              <li>失敗したときに、AIエージェントへ聞く場合は、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・個人情報</strong>が入っていないか目で確かめる</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>今日の結果を残し、次回を知る</h3>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>先生のひとこと</strong>（約2分）: 3回目のリハーサルの全体の感想と、次回（第15回）の予定</li>
+              <li><strong>一言メモ</strong>（約4分）: <strong>直す点（または聞いて気づいたこと）</strong>、<strong>今日直した1つ</strong>、<strong>最終審査までにやること</strong>を、一言ずつ。個人情報・パスワードは書かない</li>
+              <li><strong>コミット・プッシュ</strong>（約2分）: 進んだ分を<strong>コミットして、プッシュ</strong>する。やり方が分からない人は、先生へ</li>
+              <li>次回（第15回、約1分）：<a href="../ai-programming-2.html">授業計画一覧</a>を見てください。<strong>次回の第15回は、リハーサルの直しと最終調整</strong>です（授業は全17回。第16回=発表準備、第17回=最終発表会＆総括。内容は先生が知らせます）</li>
+              <li>メモが残っているか、最後に確かめて退出（約1分）</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>今日の一言メモ（直す点、今日直した1つ、最終審査までにやること）を、メモに残す</strong>
+            <p>次の回の最初に開きます。<strong>個人情報とパスワードは書かない</strong>。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>気づきの一覧のうち、今日直せなかった分を、本番までに直す</strong>
+            <p>直したら、画面を開いて、<strong>人が実際に動かして</strong>確かめる。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>Renderを試した人は、料金が発生していないか、ダッシュボードで確かめる</strong>
+            <p>Computeが Free のままか、<strong>Upgrade や支払い方法の登録をしていないか</strong>を確認する。<strong>Freeに選び直す前に有料のままだった時間がある人</strong>は、Computeの設定だけでは請求済みの分が分からないので、<strong>ワークスペースの請求（Billing）の画面で、利用状況と請求書</strong>も見る（画面の名前は変わることがある）。分からなければ、次回、先生へ。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <p class="lesson-note">Renderは<strong>公式のページ</strong>です（公式の内容は2026-12-02に確認。リンクの生存は2026-12-16に確認）。内容と画面は、変わることがあります。</p>
+      <ul>
+        <li><a href="https://render.com/docs/free" target="_blank" rel="noopener">Deploy for Free（Render Docs）</a> — 無料のWeb Serviceの制限</li>
+        <li><a href="week13.html#cap-a13-render">第13回 最終審査のリハーサル（5チーム）と、気づきを直す（本サイト）</a> — Renderのつまずきと直し方（図と折りたたみ）</li>
+        <li><a href="week12.html">第12回 最終審査のリハーサルと、Renderで公開してみよう（本サイト）</a> — Renderの手順と、Cannot GET / の実例</li>
+        <li><a href="week11.html">第11回 先輩に聞く：卒業進級制作の最終審査に向けて（本サイト）</a></li>
+        <li><a href="week10.html">第10回 進級制作に小さな改善を加える①（本サイト）</a> — 小さく頼み、人が確かめる</li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week13.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第13回 仕上げ②：最終審査のリハーサル（5チーム）と、気づきを直す</span>
+      </a>
+      <a href="../ai-programming-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">AI活用プログラミング基礎 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第15回 仕上げ④：リハーサルの直しと、最終調整（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
