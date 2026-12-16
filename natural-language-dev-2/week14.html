@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14回 責任あるAI開発（クラウド版） | 自然言語開発 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=26">
+  <!-- 第14回（2026-12-16作成、授業は2026-12-17。先生の指示「木曜日の授業もお願い」→親ページの第14回「責任あるAI開発（クラウド版）」の記述どおりに作る。先生は後日読み直して差し替えてよい）。親ページ第14行は題の週ページへのリンク化だけで、本文は変えていない。授業の大半は、自分の進級制作の点検と修正。学生は課金・登録・個人情報の投入をしない。 -->
+  <!-- 公式情報の確認日: 2026-12-16。①AI事業者ガイドライン（総務省・経済産業省）第1.2版、令和8年3月31日。経済産業省サイトのPDF（pdf/20260331_1.pdf、42ページ）を取得して pdftotext で原文確認: 表紙に「AI 事業者ガイドライン（第 1.2 版）令和 8 年 3 月 31 日 総務省 経済産業省」。第2部Cの共通の指針は、1)人間中心 2)安全性 3)公平性 4)プライバシー保護 5)セキュリティ確保 6)透明性 7)アカウンタビリティ 8)教育・リテラシー 9)公正競争確保 10)イノベーションの10項目。AIエージェントの定義（第1部）:「本ガイドラインにおける AI エージェントとは、特定の目標を達成するために、環境を感知し自律的に行動する AI システムとする」。②OWASP Top 10 for LLM Applications 2026（genai.owasp.org/top-10-for-llm-applications-2026/）: LLM01 Prompt Injection、LLM02 Sensitive Information Disclosure、LLM03 Excessive Agency、LLM04 Supply Chain、LLM05 Data and Model Poisoning、LLM06 Unbounded Consumption、LLM07 Misinformation、LLM08 Hidden Context Exposure、LLM09 Vector and Embedding Weaknesses、LLM10 Improper Output Handling。2025版では Excessive Agency は LLM06:2025（番号が変わった）。別文書の「Agentic Applications」（Agentic Top 10）とは別。③Cloudflare Workers docs: Secrets（wrangler secret put は新しいバージョンを作って即時デプロイ。Wrangler設定の vars に機密情報を入れない。.dev.vars と .env は git にコミットせず .gitignore に入れる）、D1 Prepared statement methods（bind() はSQLインジェクションを防ぐ）、Workers Builds の Build branches（本番ブランチへのコミットが本番ビルドを作る。本番ブランチは既定でリポジトリの既定ブランチ。プレビュービルドは設定で有効にする。Last updated Dec 9, 2026）。④GitHub Docs: Removing sensitive data from a repository（秘密の値は、まず失効または再発行。そのあとなら、通常は履歴の書き換えは要らない）、Push protection（push 時に秘密の値を検出して止める機能）。⑤Render: render.com/docs/free は 200（確認のみ。第13回ページの記述の再掲）。ページ・コメント・コミットに、学生の名前、リポジトリ名を書かない。 -->
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="page-header page-header--green">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../natural-language-dev-2.html">自然言語開発 II</a>
+        <span>/</span>
+        <span>第14回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">責任あるAI開発（クラウド版）</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 14</span>
+            <span class="page-badge">木曜 3・4限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-green">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week14-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week14-page.svg" alt="この第14回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">クラウド環境でのAI活用を、<strong>検証・品質管理・データガバナンス</strong>の3つの見る目で、<strong>自分の進級制作に当てはめて点検し、見つけた1つを直す</strong>。公式の指針（<strong>AI事業者ガイドライン</strong>、<strong>OWASPのLLMの10大リスク</strong>）で「責任あるAI開発」の考え方を知り、<strong>点検シート8項目</strong>で◎△✕をつける。点検と修正が授業の中心</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">責任あるAI開発 / 検証 / 品質管理 / データガバナンス / AI事業者ガイドライン（第1.2版）/ OWASP Top 10 for LLM Applications（2026版）/ 点検シート / 鍵・トークン / 個人情報 / 権限を絞る / ダミーデータで確かめる</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">自分の<strong>進級制作（または個人制作）のリポジトリ</strong>を開けること。<strong>学生は、登録・課金・個人情報の投入をしません</strong>。点検では、<strong>鍵・パスワードの中身を、他の人に見せない・画面に映さない</strong>。<strong>実際のデータ（本物の利用者の情報）は使わず</strong>、確かめるときは<strong>ダミーデータ</strong>を使う</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li><strong>検証・品質管理・データガバナンス</strong>の3つの見る目が、自分の進級制作の<strong>どこに当たるか</strong>を言える（3つの見る目は、この授業用の整理）</li>
+        <li><strong>点検シート8項目</strong>で、自分の制作を◎△✕（または対象外・未確認）で点検できる</li>
+        <li>点検で見つけた<strong>1つ</strong>を直し、<strong>ダミーデータで動かして確かめ</strong>、結果を一言で残せる</li>
+        <li><strong>鍵・個人情報が見つかったとき</strong>の動き方（共有・プッシュを止める、先に失効する、先生を呼ぶ）を言える</li>
+      </ul>
+      <div class="lesson-tip">
+        <strong>今日は、新しい機能を足す日ではありません。</strong>「作ったものを、責任を持って人に渡せる状態か」を点検する日です。<strong>全部を直さなくてよい</strong>。まず1つを、確かめて終えることが目標です。点検の結果は、評価に使いません。
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <figure class="vz-fig" aria-labelledby="cap-n14-map">
+        <p class="vz-fig-title" id="cap-n14-map">今日の流れ：知る → 点検する → 1つ直す → 確かめる</p>
+        <svg class="vz-svg" viewBox="0 0 360 290" role="img" aria-labelledby="n14-map-t n14-map-d">
+          <title id="n14-map-t">今日の流れ：知る → 点検する → 1つ直す → 確かめる</title>
+          <desc id="n14-map-d">1 知る。責任あるAI開発の考え方を、公式の指針2つで知る。1限前半。2 点検する。点検シート8項目で、自分の制作に◎△✕をつける。1限後半。3 直す。点検で見つけた1つを直す。2限前半。4 確かめる。ダミーデータで動かして確かめ、一言メモを残す。2限後半。5 まとめ。</desc>
+          <rect class="box-white" x="8" y="6" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="27">1 知る</text>
+          <text class="t-sm" x="22" y="44">公式の指針2つ・3つの見る目</text>
+          <text class="t-sm" x="342" y="27" text-anchor="end">1限前半</text>
+          <line class="line" x1="180" y1="54" x2="180" y2="62" marker-end="url(#mk-s)"/>
+          <rect class="box-orange box-key" x="8" y="64" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="85">2 点検する</text>
+          <text class="t-sm" x="22" y="102">点検シート8項目に◎△✕</text>
+          <text class="t-sm" x="342" y="85" text-anchor="end">1限後半</text>
+          <line class="line" x1="180" y1="112" x2="180" y2="120" marker-end="url(#mk-s)"/>
+          <rect class="box-orange box-key" x="8" y="122" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="143">3 見つけた1つを直す</text>
+          <text class="t-sm" x="22" y="160">小さく直す・AIには小さく頼む</text>
+          <text class="t-sm" x="342" y="143" text-anchor="end">2限前半</text>
+          <line class="line" x1="180" y1="170" x2="180" y2="178" marker-end="url(#mk-s)"/>
+          <rect class="box-white" x="8" y="180" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="201">4 ダミーデータで確かめる</text>
+          <text class="t-sm" x="22" y="218">動かして、結果を一言メモ</text>
+          <text class="t-sm" x="342" y="201" text-anchor="end">2限後半</text>
+          <rect class="band" x="8" y="236" width="344" height="46" rx="10"/>
+          <text class="t-b" x="22" y="257">5 まとめ</text>
+          <text class="t-sm" x="22" y="274">一言メモ・（公開先を確かめられたら）プッシュ</text>
+        </svg>
+        <figcaption>4の「確かめる」は、<strong>ローカル（自分のPC・Codespaces）で、ダミーデータで</strong>行います。<strong>本物の公開先には触りません</strong>。</figcaption>
+      </figure>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>責任あるAI開発とは：公式の指針を2つ知り、3つの見る目を持つ</h3>
+          <div class="timeline-body">
+            <p><strong>① 冒頭の最新ニュース・トピックの共有</strong>（約8分。この40分の内数）</p>
+            <ul>
+              <li>先生が、AI開発関連の最新ニュース・ツールの更新を紹介する（親ページの毎回の共有）。<strong>12限（AI活用プログラミング基礎Ⅱ）で聞き手として気づいたこと</strong>があれば、一言つなげてもよい（任意）</li>
+            </ul>
+
+            <p><strong>② 公式の指針1：AI事業者ガイドライン</strong>（約10分）</p>
+            <ul>
+              <li>総務省・経済産業省の「AI事業者ガイドライン」。<strong>第1.2版（令和8年3月31日）</strong>。AIを開発・提供・利用する事業者が取り組むことをまとめた文書で、<strong>法律ではなく、自主的な取り組みを促す指針</strong>（確認日 2026-12-16、経済産業省サイトのPDF原文）</li>
+              <li>「共通の指針」は<strong>10項目</strong>: 人間中心／安全性／公平性／<strong>プライバシー保護</strong>／<strong>セキュリティ確保</strong>／<strong>透明性</strong>／<strong>アカウンタビリティ</strong>／教育・リテラシー／公正競争確保／イノベーション</li>
+              <li>第1.2版は、<strong>AIエージェント</strong>を定義している。原文: 「本ガイドラインにおける AI エージェントとは、特定の目標を達成するために、環境を感知し自律的に行動する AI システムとする」。<strong>自分たちが使う「AIエージェント」の権限を絞る</strong>点検（8項目の⑧）の背景になる</li>
+              <li>この授業では、10項目を全部扱わない。<strong>自分の制作に当たる所</strong>だけを使う（次の「3つの見る目」へ）</li>
+            </ul>
+
+            <p><strong>③ 公式の指針2：OWASP Top 10 for LLM Applications（2026版）</strong>（約8分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n14-owasp">
+              <p class="vz-fig-title" id="cap-n14-owasp">LLMを使うアプリの10大リスク（2026版）のうち、今日の点検に関わるもの</p>
+              <svg class="vz-svg" viewBox="0 0 360 306" role="img" aria-labelledby="n14-owasp-t n14-owasp-d">
+                <title id="n14-owasp-t">OWASPのLLM10大リスク（2026版）のうち、今日の点検に関わるもの</title>
+                <desc id="n14-owasp-d">LLM01 Prompt Injection、命令を紛れ込ませる攻撃。LLM02 Sensitive Information Disclosure、機密情報が出てしまう。LLM03 Excessive Agency、AIに与えた権限や自律が大きすぎる。LLM06 Unbounded Consumption、使いすぎ・無制限の消費。LLM07 Misinformation、AIの誤った出力。LLM10 Improper Output Handling、AIの出力をそのまま信じて使う。10項目の全体は公式ページにある。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="31">LLM01 Prompt Injection（命令の紛れ込み）</text>
+                <rect class="box-white" x="8" y="52" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="77">LLM02 Sensitive Information Disclosure</text>
+                <rect class="box-orange box-key" x="8" y="98" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="123">LLM03 Excessive Agency（権限が大きすぎる）</text>
+                <rect class="box-white" x="8" y="144" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="169">LLM06 Unbounded Consumption（使いすぎ）</text>
+                <rect class="box-white" x="8" y="190" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="215">LLM07 Misinformation（誤った出力）</text>
+                <rect class="box-white" x="8" y="236" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="261">LLM10 Improper Output Handling</text>
+                <text class="t-sm" x="22" y="296">10項目すべては、公式ページで確認する</text>
+              </svg>
+              <figcaption>出典: <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2026</a>（確認日 2026-12-16）。番号は<strong>2026版</strong>のもの。2025版では Excessive Agency は LLM06 で、<strong>版が変わると番号も変わる</strong>。別の文書「Agentic Applications」とは別のものです。</figcaption>
+            </figure>
+            <ul>
+              <li>ここで見るのは、<strong>用語の暗記ではなく、「自分の制作のどこに当たるか」</strong>。例: <strong>Excessive Agency</strong>＝AIエージェントに、消せる・送れる・お金が動く権限を渡しすぎていないか／<strong>Improper Output Handling</strong>＝AIが書いたものを、確かめずにそのまま使っていないか</li>
+              <li>OWASPは<strong>セキュリティの国際的な非営利のコミュニティ</strong>。公式のリスクの一覧で、<strong>法律ではない</strong></li>
+            </ul>
+
+            <p><strong>④ 3つの見る目</strong>（約14分）</p>
+            <figure class="vz-fig" aria-labelledby="cap-n14-eyes">
+              <p class="vz-fig-title" id="cap-n14-eyes">自分の制作を見る、3つの目</p>
+              <svg class="vz-svg" viewBox="0 0 360 252" role="img" aria-labelledby="n14-eyes-t n14-eyes-d">
+                <title id="n14-eyes-t">自分の制作を見る、3つの目</title>
+                <desc id="n14-eyes-d">1 検証。AIが作ったものを、人が動かして確かめたか。2 品質管理。エラーを見られるか、上限や無料枠を知っているか、権限を絞っているか。3 データガバナンス。鍵やトークン、個人情報を、どこに置いているか。誰が見られるか。3つの見る目は、この授業用の整理で、公式の分類ではない。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="72" rx="10"/>
+                <text class="t-b" x="22" y="28">1 検証</text>
+                <text class="t-sm" x="22" y="48">AIの出力を、人が動かして確かめたか</text>
+                <text class="t-sm" x="22" y="66">（項目③）</text>
+                <rect class="box-white" x="8" y="86" width="344" height="76" rx="10"/>
+                <text class="t-b" x="22" y="108">2 品質管理</text>
+                <text class="t-sm" x="22" y="128">入力の扱い・エラーのログ・上限・権限</text>
+                <text class="t-sm" x="22" y="146">（項目②⑥⑦⑧）</text>
+                <rect class="box-white" x="8" y="170" width="344" height="76" rx="10"/>
+                <text class="t-b" x="22" y="192">3 データガバナンス</text>
+                <text class="t-sm" x="22" y="212">鍵・個人情報の置き場所・公開範囲</text>
+                <text class="t-sm" x="22" y="230">（項目①④⑤）</text>
+              </svg>
+              <figcaption><strong>3つの見る目は、この授業用の整理</strong>です（公式の分類ではありません。親ページの「検証・品質管理・データガバナンス」の3語に合わせました）。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>点検シート8項目で、自分の制作を点検する</h3>
+          <div class="timeline-body">
+            <div class="lesson-tip">
+              <strong>道具は、人によって違います。</strong>進級制作がCloudflare Workers／D1の人も、そうでない人（個人制作など）もいます。下の項目は、<strong>当てはまらないものは「対象外」</strong>にします。D1と<code>wrangler</code>は、<strong>例として</strong>書いてあります。
+            </div>
+            <figure class="vz-fig" aria-labelledby="cap-n14-sheet">
+              <p class="vz-fig-title" id="cap-n14-sheet">点検シート8項目</p>
+              <svg class="vz-svg" viewBox="0 0 360 436" role="img" aria-labelledby="n14-sheet-t n14-sheet-d">
+                <title id="n14-sheet-t">点検シート8項目</title>
+                <desc id="n14-sheet-d">1 鍵・トークンをコードに書かない。2 入力の扱い。値はbindで渡し、AIへ送る情報は必要最小限。3 AIの出力を人が確かめる。4 個人情報をデータベースやプロンプトに入れない。5 公開範囲。想定を先に書き、実際と照合する。6 無料枠と上限を知っている。7 エラーのログを見られる。8 AIエージェントに与える権限を絞る。各項目に、丸・三角・バツ・対象外・未確認のどれかをつける。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="27">① 鍵・トークンをコードに書かない</text>
+                <text class="t-sm" x="22" y="45">データガバナンス</text>
+                <rect class="box-white" x="8" y="60" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="81">② 入力の扱い</text>
+                <text class="t-sm" x="22" y="99">値は bind で渡す／AIへ送る情報は最小限</text>
+                <rect class="box-orange box-key" x="8" y="114" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="135">③ AIの出力を、人が確かめる</text>
+                <text class="t-sm" x="22" y="153">検証</text>
+                <rect class="box-white" x="8" y="168" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="189">④ 個人情報をDB・プロンプトに入れない</text>
+                <text class="t-sm" x="22" y="207">データガバナンス</text>
+                <rect class="box-white" x="8" y="222" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="243">⑤ 公開範囲</text>
+                <text class="t-sm" x="22" y="261">想定を先に書き、実際の表示と照合</text>
+                <rect class="box-white" x="8" y="276" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="297">⑥ 無料枠と上限を知っている</text>
+                <text class="t-sm" x="22" y="315">品質管理</text>
+                <rect class="box-white" x="8" y="330" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="351">⑦ エラーのログを見られる</text>
+                <text class="t-sm" x="22" y="369">品質管理</text>
+                <rect class="box-orange box-key" x="8" y="384" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="405">⑧ AIエージェントの権限を絞る</text>
+                <text class="t-sm" x="22" y="423">品質管理（OWASP LLM03 Excessive Agency）</text>
+              </svg>
+              <figcaption><strong>点検シート8項目は、この授業用の整理</strong>です（公式の分類ではありません）。各項目に、<strong>◎（できている）・△（一部）・✕（できていない）・対象外・未確認</strong>のどれかをつけます。</figcaption>
+            </figure>
+
+            <p><strong>8項目の見方</strong>（約20分で読み合わせ。自分のリポジトリを見ながら）</p>
+            <ul>
+              <li><strong>① 鍵・トークンをコードに書かない</strong>: APIキー・パスワード・トークンが、ソースコードや設定ファイルに<strong>直接書かれていないか</strong>。Cloudflareなら、<strong>鍵は <code>wrangler secret put</code> で登録</strong>し、<strong>wranglerの設定の <code>vars</code> に機密情報を入れない</strong>（公式: 「Do not use vars to store sensitive information」）。手元用の <code>.dev.vars</code> や <code>.env</code> は、<strong>git にコミットせず、<code>.gitignore</code> に入れる</strong>（公式）</li>
+              <li><strong>② 入力の扱い</strong>: 画面から入った値を、<strong>文字列をつなげて</strong>SQLにしていないか。D1なら <code>prepare(…).bind(値)</code> で渡す（公式: 「prevents SQL injection attacks」）。<strong>AIに送る情報は、必要最小限</strong>にする</li>
+              <li><strong>③ AIの出力を、人が確かめる</strong>: AIが書いたコードを、<strong>人が実際に動かして</strong>確かめたか。「動いたはず」で終えていないか</li>
+              <li><strong>④ 個人情報をDB・プロンプトに入れない</strong>: 名前・連絡先など、<strong>本物の個人情報</strong>を、データベースにも、AIへの頼みにも入れていないか。授業中の確認は<strong>ダミーデータ</strong>で行う</li>
+              <li><strong>⑤ 公開範囲</strong>: 先に、<strong>「誰に見せる想定か」を一言書く</strong>。そのうえで、<strong>自分の作品の公開URL</strong>を、ログインしていない状態（別のブラウザや、ゲストの窓）で開いて、<strong>実際に何が見えるか</strong>を照合する。<strong>確かめるのは、自分の作品の公開URLだけ</strong>。他の人のURLは試さない</li>
+              <li><strong>⑥ 無料枠と上限を知っている</strong>: 使っているサービスの無料枠と上限を、<strong>公式の画面や文書で</strong>確かめたか（Cloudflareの数字は<a href="week12.html">第12回</a>に載せた。変わることがあるので、公式で確認する）</li>
+              <li><strong>⑦ エラーのログを見られる</strong>: 動かなかったとき、<strong>エラーの文を、どこで見るか</strong>を知っているか（ローカルの端末の表示、サービスのログ画面など）</li>
+              <li><strong>⑧ AIエージェントに与える権限を絞る</strong>: AIエージェントに、<strong>ファイルの削除・外部への送信・お金が動く操作</strong>を、確認なしでさせていないか。<strong>「常に許可」にしていないか</strong>、操作のたびに確認が出る設定か、見る</li>
+            </ul>
+
+            <p><strong>点検する</strong>（約30分）</p>
+            <ul>
+              <li>自分のリポジトリを開いて、<strong>8項目を上から</strong>、◎△✕・対象外・未確認でメモする（ノートか、メモ帳に表を書く）。確かめられない項目は、<strong>「未確認」と書いて、そのままにしてよい</strong></li>
+              <li>AIエージェントに点検を手伝わせてもよい。そのときは、<strong>関係するファイルの名前と、確かめてほしい項目だけ</strong>を渡す。<strong>鍵・パスワード・個人情報の実物は貼らない</strong>。AIの答えは<strong>人が実際のファイルで確かめる</strong>（項目③と同じ）</li>
+              <li>先生が席をまわる。<strong>先生は、学生の鍵や個人情報の中身を見に行きません</strong>。「どの項目に◎△✕をつけたか」を聞くだけ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+          <p>授業時間には含めません。</p>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>点検で見つけた1つを直す</h3>
+          <div class="timeline-body">
+            <figure class="vz-fig" aria-labelledby="cap-n14-fix">
+              <p class="vz-fig-title" id="cap-n14-fix">1つを選んで、小さく直して、確かめる</p>
+              <svg class="vz-svg" viewBox="0 0 360 262" role="img" aria-labelledby="n14-fix-t n14-fix-d">
+                <title id="n14-fix-t">1つを選んで、小さく直して、確かめる</title>
+                <desc id="n14-fix-d">1 選ぶ。✕と△の中から、いちばん影響が大きいものを1つ選ぶ。鍵が見つかったら、それが最優先。2 直す。小さく直す。AIには小さく頼む。3 動かす。ローカルで、ダミーデータで動かす。4 残す。結果を一言メモに書く。動かせないときは、確認できた範囲と、未確認の範囲を書く。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 選ぶ</text>
+                <text class="t-sm" x="22" y="47">✕と△から、影響が大きい1つ</text>
+                <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="90">2 直す</text>
+                <text class="t-sm" x="22" y="109">小さく直す。AIには小さく頼む</text>
+                <line class="line" x1="180" y1="120" x2="180" y2="128" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="130" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="152">3 動かす</text>
+                <text class="t-sm" x="22" y="171">ローカルで、ダミーデータで</text>
+                <line class="line" x1="180" y1="182" x2="180" y2="190" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="192" width="344" height="60" rx="10"/>
+                <text class="t-b" x="22" y="214">4 一言メモに残す</text>
+                <text class="t-sm" x="22" y="232">動かせないときは「確認できた範囲」と</text>
+                <text class="t-sm" x="22" y="246">「未確認の範囲」を書く</text>
+              </svg>
+              <figcaption>4つの手順は、<strong>この授業用の整理</strong>です。<strong>確認できた範囲と未確認の範囲を書けば、完了</strong>です。</figcaption>
+            </figure>
+            <ul>
+              <li>✕と△から、<strong>影響が大きいもの1つ</strong>を選ぶ。<strong>鍵・トークンがコードに入っていた（①が✕）</strong>ときは、それを最優先にする（下の囲み）</li>
+              <li>直し方の例（道具に依存しない言い方）: ①鍵を、コードから<strong>環境の設定（secret）に移す</strong>／②SQLを、<strong>値を別に渡す書き方（bind）</strong>に直す／③AIの出力を<strong>動かして確かめる手順</strong>を、READMEに1行書く／⑧AIエージェントの設定を、<strong>操作のたびに確認が出る</strong>形に戻す</li>
+              <li>AIエージェントに頼むときは、<a href="week08.html">第8回</a>の型で、<strong>小さく頼み、出てきたものは人が実際に動かして確かめる</strong></li>
+              <li><strong>動かして確かめるのは、ローカル（自分のPC・Codespaces）で、ダミーデータで</strong>。<strong>本物の公開先のデータベースには、つながない</strong>。ローカル用のデータベース（例: <code>wrangler dev</code> のローカルのD1）や、仮の値を使う</li>
+            </ul>
+            <div class="lesson-tip">
+              <strong>鍵・個人情報が見つかったとき（すべての人に共通）</strong><br>
+              ①<strong>まず、共有とプッシュを止める</strong>。②<strong>プッシュ予定のコミット（まだ送っていない履歴）</strong>にも入っていないか、見る。③すでに<strong>公開してしまっていたら</strong>、中身を見せずに、先生へ知らせる。④公開してしまった鍵は、<strong>コードから消すだけでは足りません</strong>。履歴に残るので、<strong>先に、その鍵を失効・再発行</strong>する（GitHub公式: 秘密の値は「まず失効または再発行」。そのあとなら、通常は履歴の書き換えは要らない。確認日 2026-12-16）。⑤GitHubの<strong>プッシュ保護（push protection）</strong>が、秘密の値を見つけて<strong>プッシュを止めたときは、プッシュせずに</strong>先生を呼ぶ。<br>
+              <strong>先生は、学生の鍵の中身を見に行きません</strong>。失効・再発行の操作は、本人がサービスの画面で行います。
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>確かめて、結果を残す＋任意の見せ合い</h3>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>確かめる・仕上げる</strong>（約22分）: 直したものを、<strong>ダミーデータで動かして</strong>確かめる。ほかの項目を直したい人は、続けてよい</li>
+              <li><strong>完了の目安</strong>: ①ローカルでの修正 ②ダミーデータでの確認 ③結果の一言メモ。<strong>動かせなかったときは、「確認できた範囲」と「未確認の範囲」をメモすれば完了</strong>です</li>
+              <li><strong>プッシュについて</strong>: プッシュは、<strong>公開先と、自動デプロイの設定を、自分で確かめられた場合に限る</strong>。Cloudflare Workers Buildsは、<strong>本番ブランチへのコミットで本番ビルドが動く</strong>（公式、確認日 2026-12-16）。<strong>確かめられないときは、プッシュせずに、ローカルのまま</strong>授業を終えてよい。<code>wrangler secret put</code> は<strong>実行した瞬間に、新しいバージョンが本番にデプロイされる</strong>（公式）ので、<strong>今日は授業中に実行せず</strong>、やり方を知るまでにとどめる</li>
+              <li><strong>任意の見せ合い</strong>（約8分、できる人だけ）: 隣の人に、<strong>点検で何が見つかり、何を直したか</strong>を、<strong>説明か、コードの一部</strong>で一言話す。<strong>画面全体は映さず</strong>、<strong>実際のデータ・鍵は見せない</strong>。結果の良し悪しを比べない</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>今日の結果を残し、次回を知る</h3>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>先生のひとこと</strong>（約2分）: 責任あるAI開発を、「作ったものを人に渡す前の点検」としてまとめる</li>
+              <li><strong>一言メモ</strong>（約5分）: ①点検で、◎だった項目・✕か△だった項目 ②今日直した1つと、<strong>確かめた範囲・未確認の範囲</strong> ③残りの課題。<strong>鍵・パスワード・個人情報は書かない</strong></li>
+              <li><strong>コミット・プッシュ</strong>（約2分）: 上の条件を満たす人だけ。<strong>鍵・個人情報が入っていないか、コミットの前に、変更内容を目で確かめる</strong></li>
+              <li>次回（第15回、約1分）：<a href="../natural-language-dev-2.html">授業計画一覧</a>を見てください。授業計画の第15回以降は、授業後に先生が見直します</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>今日の一言メモ（点検の結果、直した1つ、確かめた範囲・未確認の範囲）を、メモに残す</strong>
+            <p>次の回の最初に開きます。<strong>鍵・パスワード・個人情報は書かない</strong>。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>点検シートの✕・△のうち、残りの項目を、1つずつ直す</strong>
+            <p>直したら、<strong>ダミーデータで動かして</strong>確かめる。鍵が見つかっていたら、<strong>先に失効・再発行</strong>する（先生に相談してよい）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <p class="lesson-note">すべて<strong>公式のページ</strong>です（確認日 2026-12-16。リンクの生存も同日に確認）。内容と画面は、変わることがあります。</p>
+      <ul>
+        <li><a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_1.pdf" target="_blank" rel="noopener">AI事業者ガイドライン（第1.2版）本編（総務省・経済産業省、PDF）</a> — 共通の指針10項目・AIエージェントの定義</li>
+        <li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2026（OWASP Gen AI Security Project）</a></li>
+        <li><a href="https://developers.cloudflare.com/workers/configuration/secrets/" target="_blank" rel="noopener">Secrets（Cloudflare Workers docs）</a> — 鍵の登録・<code>.dev.vars</code> を git に入れない</li>
+        <li><a href="https://developers.cloudflare.com/d1/worker-api/prepared-statements/" target="_blank" rel="noopener">Prepared statement methods（Cloudflare D1 docs）</a> — <code>bind()</code></li>
+        <li><a href="https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/" target="_blank" rel="noopener">Build branches（Cloudflare Workers docs）</a> — 本番ブランチとプレビュー</li>
+        <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">Removing sensitive data from a repository（GitHub Docs）</a> — まず失効・再発行</li>
+        <li><a href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection" target="_blank" rel="noopener">Push protection（GitHub Docs）</a></li>
+        <li><a href="week12.html">第12回 FDEという仕事を知ろう＋無料枠と課金を可視化しよう（本サイト）</a> — 無料枠</li>
+        <li><a href="week08.html">第8回 AIエージェントに効率よく働いてもらう、指示の4つの型（本サイト）</a> — 小さく頼み、人が確かめる</li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week13.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第13回 Googleの新しいゲーム作成ツール Playground と Pillowfort を知ろう</span>
+      </a>
+      <a href="../natural-language-dev-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">自然言語開発 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第15回 最終仕上げ（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
