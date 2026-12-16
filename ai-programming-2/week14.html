@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第14回 仕上げ③：最終審査のリハーサル（3回目）と、気づきを直す | AI活用プログラミング基礎 II</title>
+  <title>第14回 仕上げ③：最終審査のリハーサル（3回目）と、Renderを基礎から公開まで | AI活用プログラミング基礎 II</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../styles.css?v=26">
-  <!-- 第14回（2026-12-16作成、授業は2026-12-17。先生の指示「木曜日の授業もお願い」。親ページの第14回の記述どおりに作った。親ページ第14行は題の週ページへのリンク化だけ）。ページ・コメント・コミットに、学生の名前や学籍番号、リポジトリ名、Renderのサービス名を書かない。 -->
-  <!-- 時間配分: 1チーム約25分（発表8・質疑4・3年生の一言6・直す点メモ4・入れ替え3）。1限前半40=準備10（冒頭のニュース共有を含む）+Renderの挙手と要点5+チーム①25、1限後半50=チーム②③（25分枠×2）、休憩10分は枠外、2限前半50=チーム④⑤（25分枠×2）、2限後半30=気づきを並べて優先順位8+直す22、まとめ10。合計180分。チーム数・持ち時間・順番・受けるチームは先生が当日知らせる。全体で発表するのは5チームまで。6チーム以上のときは、先生が当日決める（1チームを約20分に縮める=発表6・質疑3・一言5・メモ3・入れ替え3、または入りきらないチームを次回に回す）。チームが少ないときは、空いた枠を気づきの整理に前倒しする。 -->
-  <!-- 「前回のRender」は、第13回ページの節（#cap-a13-render）へのリンク＋要点の再掲だけ。第13回の実施結果: リハーサルだけで終わり、Renderの共有は行っていない。学生がどこまでできたかは把握していない。公式の確認日は第13回ページのとおり（2026-12-02に生取得、2026-12-10にリンク生存を確認）。今日（2026-12-16）は外部リンクの生存だけ再確認した。 -->
+  <!-- 第14回（2026-12-16作成、授業は2026-12-17。先生の指示「木曜日の授業もお願い」→親ページの記述どおり）。ページ・コメント・コミットに、学生の名前や学籍番号、リポジトリ名、Renderのサービス名を書かない。 -->
+  <!-- 2026-12-17に先生の指示で改訂: 「リハーサルは1限目にします。2チームだけです。Renderは前回できなかったので、前回分を今回分に入れてやろうと思います。Renderのお作法が基礎的なところからあると思うので、その解説から段階的にした方が良い」。親ページ第14行（html・md）と第13回のナビの題を先に差し替えた。時間配分: 1限前半40=準備10（ニュース共有を含む）+チーム①30、1限後半50=チーム②30+気づきを並べて優先順位8+直す12、休憩10分は枠外、2限前半50=Renderを基礎から（①公開の基礎8・②GitHub PagesとRender7・③Renderの言葉8・④無料の制限と点検8・⑤動く作りの確認12・⑥サインインからWeb Service 7）、2限後半30=ソースを選んでConnect8・設定と Deploy 10・Liveの確認とつまずき12、まとめ10。合計180分。1チーム約30分（発表10・質疑5・3年生の一言7・直す点メモ4・入れ替え4）。チームの数・順番・持ち時間は先生が当日知らせる。チームが3つ以上になったときは、1チームを約25分に縮めるか、先生が当日決める。Renderを実際に試すのは任意（①〜④は全員、⑤以降は試す人。試さない人は個人制作）。 -->
+  <!-- Renderの内容は、第12回ページ（2026-12-02〜03の公式確認と先生の実機確認）と第13回ページを再構成したもの。新しい事実は足していない。「公開の4つの段階」「Renderの言葉5つ」は授業用の整理で、公式の分類ではない。今日（2026-12-17）はRenderの公式ページ（free・web-services・deploys・websocket・cli・pricing）のリンク生存だけ再確認した（すべて200）。実際の学生の結果は把握していない。 -->
 </head>
 <body>
   <div class="grain-overlay"></div>
@@ -27,7 +27,7 @@
       </nav>
       <div class="page-title-area">
         <div>
-          <h1 class="page-title">仕上げ③：最終審査のリハーサル（3回目）と、<wbr>気づきを直す</h1>
+          <h1 class="page-title">仕上げ③：最終審査のリハーサル（3回目）と、<wbr>Renderを基礎から公開まで</h1>
           <div class="page-meta-badges">
             <span class="page-badge">Week 14</span>
             <span class="page-badge">木曜 1・2限</span>
@@ -59,15 +59,15 @@
       <div class="lesson-overview-grid">
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">テーマ</div>
-          <div class="lesson-overview-value">第12回から数えて<strong>3回目（最後）</strong>の、卒業進級制作の<strong>最終審査の発表リハーサル</strong>。受けるチームは、最終審査の日程で変わる。可能であれば<strong>3年生（システム専攻）</strong>が見に来て、発表のあとに<strong>一言アドバイス</strong>をする。リハーサルのあとの時間は、<strong>気づきを並べ、優先順位をつけて、直す</strong>。第13回で時間が足りず共有できなかった、<strong>Renderのつまずきと直し方</strong>も、最初に短く共有する</div>
+          <div class="lesson-overview-value"><strong>1限</strong>は、第12回から数えて<strong>3回目（最後）</strong>の、卒業進級制作の<strong>最終審査の発表リハーサル</strong>（今回は<strong>2チーム</strong>）。可能であれば<strong>3年生（システム専攻）</strong>が見に来て、発表のあとに<strong>一言アドバイス</strong>をする。リハーサルのあとは、<strong>気づきを並べ、優先順位をつけて、直す</strong>。<strong>2限</strong>は、第12・13回で進められなかった<strong>Render</strong>を、<strong>基礎から段階的に</strong>進める（公開とは何か → Renderの言葉 → 無料の制限と公開前の点検 → 動く作りの確認 → サインインから公開まで）</div>
         </div>
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">キーワード</div>
-          <div class="lesson-overview-value">最終審査リハーサル（3回目）/ 一言アドバイス / 聞き手の3つの観点 / 直す点メモ / 気づきの優先順位 / 今日直す1つ / Render（つまずきと直し方）</div>
+          <div class="lesson-overview-value">最終審査リハーサル（3回目）/ 一言アドバイス / 直す点メモ / 今日直す1つ / 公開の4つの段階 / Web Service / Build Command・Start Command / PORT / Deploy → Live / 無料の制限 / 公開前の点検 / 動く作りの確認</div>
         </div>
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">必要な準備</div>
-          <div class="lesson-overview-value"><strong>発表するチーム</strong>: 発表の資料・メモと、見せる画面（動く作品）を開ける状態にしておく。発表の<strong>順番と持ち時間は、先生が当日知らせる</strong>。ネットワークが不安なときは、<strong>動画や画面写真の予備</strong>を用意する。<strong>聞き手</strong>: ノートを開く。<strong>Renderを試した人</strong>: 自分の公開ページとダッシュボードを開けること</div>
+          <div class="lesson-overview-value"><strong>発表するチーム</strong>: 発表の資料・メモと、見せる画面（動く作品）を開ける状態にしておく。ネットワークが不安なときは、<strong>動画や画面写真の予備</strong>を用意する。<strong>聞き手</strong>: ノートを開く。<strong>Renderを試す人（2限）</strong>: 自分の作品のGitHubのリポジトリと、Codespacesを開けること。<strong>クレジットカードは、用意しない・入力しない</strong></div>
         </div>
       </div>
     </div>
@@ -75,14 +75,14 @@
     <div class="syllabus-section">
       <h2>この回のゴール</h2>
       <ul>
-        <li>（発表するチーム）<strong>本番のつもりで発表</strong>し、もらった意見から<strong>直す点を1つ以上</strong>書ける</li>
-        <li>（聞き手・発表しないチーム）発表を聞いて、<strong>3つの観点</strong>（何を作ったか分かったか・一番よかった所・質問したいこと）で一言を伝え、<strong>自分たちが直す点を、聞き手のノートから1つ選べる</strong></li>
-        <li>リハーサルの気づきを<strong>並べて、優先順位をつけ</strong>、<strong>今日直せる1つ</strong>を決めて、着手できる</li>
-        <li>Renderを試した人は、出うる<strong>つまずきの症状</strong>から、<strong>次の一手</strong>を選べる</li>
+        <li>（1限・発表するチーム）<strong>本番のつもりで発表</strong>し、もらった意見から<strong>直す点を1つ以上</strong>書ける</li>
+        <li>（1限・聞き手・発表しないチーム）発表を聞いて、<strong>3つの観点</strong>（何を作ったか分かったか・一番よかった所・質問したいこと）で一言を伝え、<strong>自分たちが直す点を1つ選べる</strong></li>
+        <li>（2限・全員）Renderが<strong>何をしてくれるサービスか</strong>を、<strong>「手元 → GitHub → Render → URL」</strong>の流れで、自分の言葉で説明できる</li>
+        <li>（2限・試す人）自分の作品を、<strong>Freeで公開</strong>し、公開URLを開いて確かめられる。うまくいかないときは、<strong>症状から次の一手</strong>を選べる</li>
       </ul>
       <div class="lesson-tip">
-        <strong>リハーサルは、うまく見せる場ではなく、直す点を見つける場です。</strong>今回が<strong>3回目（最後）</strong>です。<strong>他のチームの気づきも、自分たちの準備に使えます</strong>。<br>
-        <strong>1チームの時間は、約25分が目安です。</strong>持ち時間と順番は、先生が当日知らせます。<strong>全体で発表するのは5チームまで</strong>を想定しています。6チーム以上のときは、先生が当日、1チームを約20分に縮めるか、入りきらないチームを次回に回します。チームが少ないときは、空いた時間を、気づきの整理に前倒しします。
+        <strong>リハーサルは、うまく見せる場ではなく、直す点を見つける場です。</strong>今回が<strong>3回目（最後）</strong>で、<strong>1限に2チーム</strong>が発表します。順番と持ち時間は、先生が当日知らせます。<br>
+        <strong>2限のRenderは、基礎から順に進みます。</strong>前半の①〜④（公開の基礎・GitHub PagesとRenderの違い・Renderの言葉・無料の制限と点検）は<strong>全員で聞きます</strong>。⑤以降（実際にRenderにつなぐ）は<strong>試す人だけ</strong>で、<strong>全部終わらなくてよい</strong>です。試さない人は、自分の個人制作を進めます。
       </div>
     </div>
 
@@ -91,33 +91,33 @@
       <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
 
       <figure class="vz-fig" aria-labelledby="cap-a14-map">
-        <p class="vz-fig-title" id="cap-a14-map">今日の流れ：3回目のリハーサル → 気づきを直す</p>
-        <svg class="vz-svg" viewBox="0 0 360 290" role="img" aria-labelledby="a14-map-t a14-map-d">
-          <title id="a14-map-t">今日の流れ：3回目のリハーサル → 気づきを直す</title>
-          <desc id="a14-map-d">1 準備。流れと順番を知り、発表を整える。冒頭のニュース共有を含む。1限前半。2 Renderの共有。挙手と要点を約5分。3 リハーサル。チーム1が1限前半、チーム2と3が1限後半、チーム4と5が2限前半。1チーム約25分の枠。4 気づきと対応。直す点を並べ、優先順位をつけ、今日直せる1つに着手する。2限後半。5 まとめ。一言メモとコミット。</desc>
-          <rect class="box-white" x="8" y="6" width="344" height="46" rx="10"/>
-          <text class="t-b" x="22" y="27">1 準備</text>
-          <text class="t-sm" x="22" y="44">流れ・順番を知り、発表を整える</text>
-          <text class="t-sm" x="342" y="27" text-anchor="end">約10分</text>
-          <line class="line" x1="180" y1="54" x2="180" y2="62" marker-end="url(#mk-s)"/>
-          <rect class="box-white" x="8" y="64" width="344" height="46" rx="10"/>
-          <text class="t-b" x="22" y="85">2 前回のRenderの共有</text>
-          <text class="t-sm" x="22" y="102">挙手と要点だけ</text>
-          <text class="t-sm" x="342" y="85" text-anchor="end">約5分</text>
-          <line class="line" x1="180" y1="112" x2="180" y2="120" marker-end="url(#mk-s)"/>
-          <rect class="box-orange box-key" x="8" y="122" width="344" height="62" rx="10"/>
-          <text class="t-b" x="22" y="143">3 リハーサル（3回目）</text>
-          <text class="t-sm" x="22" y="162">①1限前半　②③1限後半　④⑤2限前半</text>
-          <text class="t-sm" x="22" y="178">1チーム約25分の枠</text>
-          <line class="line" x1="180" y1="186" x2="180" y2="194" marker-end="url(#mk-s)"/>
-          <rect class="box-orange box-key" x="8" y="196" width="344" height="46" rx="10"/>
-          <text class="t-b" x="22" y="217">4 気づきと対応</text>
-          <text class="t-sm" x="22" y="234">並べる → 優先順位 → 今日の1つを直す</text>
-          <text class="t-sm" x="342" y="217" text-anchor="end">約30分</text>
-          <rect class="band" x="8" y="252" width="344" height="30" rx="10"/>
-          <text class="t-b" x="22" y="272">5 まとめ：一言メモ・コミット</text>
+        <p class="vz-fig-title" id="cap-a14-map">今日の流れ：1限 リハーサル → 2限 Renderを基礎から</p>
+        <svg class="vz-svg" viewBox="0 0 360 332" role="img" aria-labelledby="a14-map-t a14-map-d">
+          <title id="a14-map-t">今日の流れ：1限 リハーサル → 2限 Renderを基礎から</title>
+          <desc id="a14-map-d">1 準備。流れと順番を知り、発表を整える。冒頭のニュース共有を含む。1限前半、約10分。2 リハーサル（3回目）。チーム1が1限前半、チーム2が1限後半。1チーム約30分。3 気づきと対応。直す点を並べ、優先順位をつけ、今日直せる1つに着手する。1限後半。4 Renderを基礎から。公開の基礎、GitHub PagesとRenderの違い、Renderの言葉、無料の制限と点検、動く作りの確認、サインインからWeb Serviceまで。2限前半。5 Renderにつなぐ。ソースを選んでConnect、設定、Deploy、Liveの確認とつまずき。2限後半。6 まとめ。一言メモとコミット。</desc>
+          <rect class="box-white" x="8" y="6" width="344" height="40" rx="10"/>
+          <text class="t-b" x="22" y="31">1 準備</text>
+          <text class="t-sm" x="342" y="31" text-anchor="end">1限前半 約10分</text>
+          <line class="line" x1="180" y1="48" x2="180" y2="54" marker-end="url(#mk-s)"/>
+          <rect class="box-orange box-key" x="8" y="56" width="344" height="56" rx="10"/>
+          <text class="t-b" x="22" y="78">2 リハーサル（3回目）：2チーム</text>
+          <text class="t-sm" x="22" y="100">①1限前半　②1限後半（1チーム約30分）</text>
+          <line class="line" x1="180" y1="114" x2="180" y2="120" marker-end="url(#mk-s)"/>
+          <rect class="box-white" x="8" y="122" width="344" height="44" rx="10"/>
+          <text class="t-b" x="22" y="142">3 気づきと対応</text>
+          <text class="t-sm" x="22" y="159">並べる → 優先順位 → 今日の1つ（1限後半）</text>
+          <line class="line" x1="180" y1="168" x2="180" y2="174" marker-end="url(#mk-s)"/>
+          <rect class="box-orange box-key" x="8" y="176" width="344" height="56" rx="10"/>
+          <text class="t-b" x="22" y="198">4 Renderを基礎から（2限前半）</text>
+          <text class="t-sm" x="22" y="220">公開の基礎 → 言葉 → 制限と点検 → 動く作り</text>
+          <line class="line" x1="180" y1="234" x2="180" y2="240" marker-end="url(#mk-s)"/>
+          <rect class="box-white" x="8" y="242" width="344" height="44" rx="10"/>
+          <text class="t-b" x="22" y="262">5 Renderにつなぐ（2限後半）</text>
+          <text class="t-sm" x="22" y="279">Connect → 設定 → Deploy → Live</text>
+          <rect class="band" x="8" y="294" width="344" height="30" rx="10"/>
+          <text class="t-b" x="22" y="314">6 まとめ：一言メモ・コミット</text>
         </svg>
-        <figcaption>リハーサルが延びたときは、<strong>4の「直す」の時間を縮めて</strong>合わせます。2の挙手は、<strong>最初に5分だけ</strong>で終えます。</figcaption>
+        <figcaption>リハーサルが延びたときは、<strong>1限後半の「直す」の時間を縮めて</strong>合わせます。2限のRenderは、<strong>基礎①〜④を先に</strong>やり、時間が足りなければ、⑤以降は<strong>途中まで</strong>で構いません。</figcaption>
       </figure>
 
       <div class="timeline">
@@ -127,34 +127,34 @@
             <span class="timeline-time">1限 前半</span>
             <span class="timeline-duration">約40分</span>
           </div>
-          <h3>流れを確かめ、Renderを一言共有し、チーム①のリハーサルを行う</h3>
+          <h3>流れを確かめ、準備をして、チーム①のリハーサルを行う</h3>
           <div class="timeline-body">
             <figure class="vz-fig" aria-labelledby="cap-a14-time">
               <p class="vz-fig-title" id="cap-a14-time">180分の使い方（休憩10分は別）</p>
               <svg class="vz-svg" viewBox="0 0 360 252" role="img" aria-labelledby="a14-time-t a14-time-d">
                 <title id="a14-time-t">180分の使い方</title>
-                <desc id="a14-time-d">1限前半40分は、準備10分、Renderの挙手と要点5分、チーム1のリハーサル25分。1限後半50分は、チーム2と3。休憩10分。2限前半50分は、チーム4と5。2限後半30分は、気づきを並べて優先順位をつける8分と、直す22分。まとめ10分。</desc>
-                <rect class="box-white" x="8" y="6" width="344" height="40" rx="10"/>
-                <text class="t-b" x="22" y="31">1限前半（40分）準備10＋Render5＋①25</text>
+                <desc id="a14-time-d">1限前半40分は、準備10分と、チーム1のリハーサル30分。1限後半50分は、チーム2のリハーサル30分、気づきを並べて優先順位をつける8分、直す12分。休憩10分。2限前半50分は、Renderを基礎から。2限後半30分は、Renderにつないで公開して確かめる。まとめ10分。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="31">1限前半（40分）準備10＋チーム①30</text>
                 <rect class="box-orange box-key" x="8" y="52" width="344" height="40" rx="10"/>
-                <text class="t-b" x="22" y="77">1限後半（50分）チーム②③</text>
+                <text class="t-b" x="22" y="77">1限後半（50分）②30＋並べる8＋直す12</text>
                 <rect class="band" x="8" y="98" width="344" height="28" rx="10"/>
                 <text class="t-sm" x="22" y="117">休憩（10分）授業の時間に含めない</text>
-                <rect class="box-orange box-key" x="8" y="132" width="344" height="40" rx="10"/>
-                <text class="t-b" x="22" y="157">2限前半（50分）チーム④⑤</text>
+                <rect class="box-white" x="8" y="132" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="157">2限前半（50分）Renderを基礎から</text>
                 <rect class="box-white" x="8" y="178" width="344" height="40" rx="10"/>
-                <text class="t-b" x="22" y="203">2限後半（30分）並べる8＋直す22</text>
+                <text class="t-b" x="22" y="203">2限後半（30分）つないで、公開</text>
                 <rect class="box-white" x="8" y="224" width="344" height="24" rx="10"/>
                 <text class="t-b" x="22" y="241">まとめ（10分）</text>
               </svg>
-              <figcaption>1チーム約25分は、<strong>発表8・質疑4・3年生の一言6・直す点メモ4・入れ替え3</strong>の目安です。持ち時間とチーム数は、先生が当日知らせます。</figcaption>
+              <figcaption>1チーム約30分は、<strong>発表10・質疑5・3年生の一言7・直す点メモ4・入れ替え4</strong>の目安です。持ち時間とチーム数は、先生が当日知らせます。</figcaption>
             </figure>
 
             <p><strong>① 今日の流れと順番</strong>（約3分）</p>
             <ul>
-              <li><strong>チーム数・順番・持ち時間</strong>を、先生が知らせる。発表のあと、<strong>3年生（システム専攻）</strong>が<strong>一言アドバイス</strong>をする。<strong>来られないときは、先生が代わりに一言</strong>伝える</li>
+              <li><strong>リハーサルは1限だけ</strong>で、<strong>今回は2チーム</strong>。順番と持ち時間を、先生が知らせる。発表のあと、<strong>3年生（システム専攻）</strong>が<strong>一言アドバイス</strong>をする。<strong>来られないときは、先生が代わりに一言</strong>伝える</li>
               <li><strong>今日が、3回目（最後）のリハーサル</strong>。次回の第15回は、<strong>リハーサルの直しと最終調整</strong>（全体は全17回）</li>
-              <li><strong>全体で発表するのは5チームまで</strong>を想定している。6チーム以上のときは、先生が当日、<strong>1チームを約20分に縮める</strong>（目安: 発表6・質疑3・一言5・メモ3・入れ替え3）か、<strong>入りきらないチームは次回（第15回）に回す</strong></li>
+              <li><strong>2限は、Renderを基礎から</strong>進める。第12・13回で、<strong>Renderの共有まで進めなかった</strong>ので、前回分も含めて、今日まとめて行う</li>
             </ul>
 
             <p><strong>② 準備</strong>（約7分。このなかで、冒頭の最新ニュース・トピックの共有を行う）</p>
@@ -165,9 +165,9 @@
             <ul>
               <li><strong>発表するチーム</strong>: ①<strong>誰が何を話すか</strong>（順番・役割）②<strong>見せる画面</strong>を開いておく。ネットワークが不安なときは、<strong>動画や画面写真の予備</strong>③<strong>声に出して1回通す</strong>④<strong>聞いてほしいこと</strong>を1つ決める（準備の4つは<a href="week12.html">第12回</a>と同じ。この授業用の整理）</li>
               <li><strong>聞き手のチーム</strong>: 下の<strong>3つの観点</strong>を確かめ、ノートに<strong>発表チームごとの欄</strong>を作る。<strong>発表のあいだは、顔を上げて聞く</strong></li>
-              <li><strong>今回、発表しないチーム</strong>: 聞き手のノートに、<strong>自分たちにも当てはまる気づき</strong>を、発表を聞きながら書いておく（2限後半で使う）</li>
+              <li><strong>今回、発表しないチーム</strong>: 聞き手のノートに、<strong>自分たちにも当てはまる気づき</strong>を、発表を聞きながら書いておく（1限後半で使う）</li>
             </ul>
-            <figure class="vz-fig" aria-labelledby="cap-a14-ear">
+<figure class="vz-fig" aria-labelledby="cap-a14-ear">
               <p class="vz-fig-title" id="cap-a14-ear">聞き手の3つの観点</p>
               <svg class="vz-svg" viewBox="0 0 360 194" role="img" aria-labelledby="a14-ear-t a14-ear-d">
                 <title id="a14-ear-t">聞き手の3つの観点</title>
@@ -185,19 +185,10 @@
               <figcaption><strong>3つの観点は、この授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
             </figure>
 
-            <p><strong>③ 前回のRender：挙手と要点だけ</strong>（約5分。ここで終える）</p>
-            <div class="lesson-tip">
-              <strong>前回（第13回）は、リハーサルだけで終わり、Renderの共有はしていません。</strong>前回、Renderを試した人が、実際にどこまでできたかは、まだ把握できていません。<strong>要点は、<a href="week13.html#cap-a13-render">第13回ページの図と折りたたみ</a>にまとまっています</strong>（先生の実機と、Renderの公式の説明で分かっていること）。
-            </div>
-            <ul>
-              <li>先生が、次の<strong>要点</strong>を読み上げる（画面は出さなくてよい）: ①Computeの初めの設定が<strong>月7ドル</strong>のときは、<strong>無料のFree</strong>に選び直す ②Deployは成功なのに<strong>Cannot GET /</strong>と出るときは、<strong>画面を出す作品なら</strong>、配るフォルダがGitHubにあるかを見る（<strong>APIやWebSocketだけの作品なら、/ で出ても正常</strong>。作品が実際に使う接続先で確かめる） ③<strong>最初のアクセスだけ遅い</strong>のは、無料の再開（公式は約1分）なので、まず待つ ④<strong>カードの登録を求められたら</strong>、先に進まず先生へ</li>
-              <li>全員が<strong>「できた／途中／試していない」</strong>のどれか1つで、手を挙げる（先生が人数を数える。<strong>記録は残さない</strong>）。<strong>うまくいかなかった人</strong>は、休憩時間などに、症状を先生へ伝える</li>
-              <li>それ以上の相談は、<strong>2限後半の「直す」の時間</strong>に回す。リハーサルを先に進める</li>
-            </ul>
-
-            <p><strong>④ チーム①のリハーサル</strong>（約25分）</p>
+            <p><strong>③ チーム①のリハーサル</strong>（約30分）</p>
             <ul>
               <li>先生が知らせた順に、最初のチームが発表する。進め方は、1限後半の図のとおり</li>
+              <li>発表の分数は<strong>目安</strong>。2チームだけなので、<strong>質疑や一言が少し延びても</strong>、この30分の中で受け止める</li>
             </ul>
           </div>
         </div>
@@ -207,28 +198,28 @@
             <span class="timeline-time">1限 後半</span>
             <span class="timeline-duration">約50分</span>
           </div>
-          <h3>リハーサル：チーム②③（発表 → 質問 → 一言アドバイス → 直す点）</h3>
+          <h3>リハーサル：チーム②、気づきを並べて、今日の1つを直す</h3>
           <div class="timeline-body">
             <figure class="vz-fig" aria-labelledby="cap-a14-cycle">
-              <p class="vz-fig-title" id="cap-a14-cycle">1チームの進み方（約25分）</p>
+              <p class="vz-fig-title" id="cap-a14-cycle">1チームの進み方（約30分）</p>
               <svg class="vz-svg" viewBox="0 0 360 248" role="img" aria-labelledby="a14-cycle-t a14-cycle-d">
                 <title id="a14-cycle-t">1チームの進み方</title>
-                <desc id="a14-cycle-d">1 発表。約8分。本番のつもりで話す。2 質問。約4分。聞き手が3つの観点から質問する。3 一言アドバイス。約6分。3年生が、来られないときは先生が、一言伝える。4 直す点のメモ。約4分。発表したチームが、直す点を1つ以上、その場で書く。そのあと入れ替え約3分。</desc>
+                <desc id="a14-cycle-d">1 発表。約10分。本番のつもりで話す。2 質問。約5分。聞き手が3つの観点から質問する。3 一言アドバイス。約7分。3年生が、来られないときは先生が、一言伝える。4 直す点のメモ。約4分。発表したチームが、直す点を1つ以上、その場で書く。そのあと入れ替え約4分。</desc>
                 <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
-                <text class="t-b" x="22" y="28">1 発表（約8分）</text>
+                <text class="t-b" x="22" y="28">1 発表（約10分）</text>
                 <text class="t-sm" x="22" y="47">本番のつもりで、止まっても最後まで</text>
                 <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
                 <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
-                <text class="t-b" x="22" y="90">2 質問（約4分）</text>
+                <text class="t-b" x="22" y="90">2 質問（約5分）</text>
                 <text class="t-sm" x="22" y="109">聞き手が、3つの観点から</text>
                 <line class="line" x1="180" y1="120" x2="180" y2="128" marker-end="url(#mk-s)"/>
                 <rect class="box-white" x="8" y="130" width="344" height="50" rx="10"/>
-                <text class="t-b" x="22" y="152">3 一言アドバイス（約6分）</text>
+                <text class="t-b" x="22" y="152">3 一言アドバイス（約7分）</text>
                 <text class="t-sm" x="22" y="171">3年生（いなければ先生）が、一言</text>
                 <line class="line" x1="180" y1="182" x2="180" y2="190" marker-end="url(#mk-s)"/>
                 <rect class="box-white" x="8" y="192" width="344" height="50" rx="10"/>
                 <text class="t-b" x="22" y="214">4 直す点のメモ（約4分）＋入れ替え</text>
-                <text class="t-sm" x="22" y="233">1つ以上、その場で。入れ替えは約3分</text>
+                <text class="t-sm" x="22" y="233">1つ以上、その場で。入れ替えは約4分</text>
               </svg>
               <figcaption>分数は<strong>目安</strong>です。実際の持ち時間は、先生が当日知らせます。</figcaption>
             </figure>
@@ -240,52 +231,15 @@
               <img src="images/week12-advice.jpg" alt="発表のあと、先輩の学生が、発表した二人の横で、手を広げて一言アドバイスをしている。発表した二人は、うなずきながらメモを取っている。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
               <figcaption><strong>3 一言アドバイスを聞く</strong><br>3年生（いなければ先生）の一言を、まずメモする（絵の例）</figcaption>
             </figure>
+            <p><strong>① チーム②のリハーサル</strong>（約30分）</p>
             <ul>
               <li><strong>発表するチーム</strong>: 止まっても、<strong>やり直さず最後まで</strong>通す（どこで詰まったかが、直す点になる）。もらった意見は、<strong>その場で言い返さず</strong>、まずメモする。<strong>直す点を1つ以上</strong>書いてから、席に戻る</li>
               <li><strong>聞き手のチーム</strong>: 3つの観点を、<strong>一言ずつ</strong>伝える。<strong>責めるのではなく、本番までに直せること</strong>を言う</li>
-              <li><strong>聞き手のノート</strong>: 発表チームごとの欄に、<strong>他のチームの気づき</strong>も書いておく。<strong>自分たちの発表にも当てはまること</strong>は、2限後半の「気づきと対応」で使う</li>
+              <li><strong>聞き手のノート</strong>: 発表チームごとの欄に、<strong>他のチームの気づき</strong>も書いておく。<strong>自分たちの発表にも当てはまること</strong>は、このあとの「気づきを並べる」で使う</li>
             </ul>
-          </div>
-        </div>
 
-        <div class="timeline-block timeline-block--break">
-          <div class="timeline-header">
-            <span class="timeline-time">休憩</span>
-            <span class="timeline-duration">10分</span>
-          </div>
-          <p>授業時間には含めません。</p>
-        </div>
-
-        <div class="timeline-block">
-          <div class="timeline-header">
-            <span class="timeline-time">2限 前半</span>
-            <span class="timeline-duration">約50分</span>
-          </div>
-          <h3>リハーサル：チーム④⑤（発表 → 質問 → 一言アドバイス → 直す点）</h3>
-          <div class="timeline-body">
-            <ul>
-              <li>進め方は、1限後半と同じ。先生が知らせた順に、チーム④、チーム⑤が発表する</li>
-              <li><strong>発表を終えたチームは</strong>、入れ替えのあいだに、直す点メモを<strong>読み返す</strong>。<strong>聞き手のチームは</strong>、顔を上げて聞き、3つの観点を一言ずつ伝える</li>
-            </ul>
-            <figure style="margin:1.4rem 0">
-              <img src="images/week12-listen.jpg" alt="教室の客席に座った三人の学生が、それぞれカードを持っている。カードの絵は、電球、星、吹き出しに入ったはてなの印。奥の演壇では、発表者が小さく話している。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
-              <figcaption><strong>聞き手は、3つの観点を持って聞く</strong><br>電球＝分かったか、星＝よかった所、吹き出し＝質問（絵の例）</figcaption>
-            </figure>
-            <div class="lesson-tip">
-              <strong>チームが少なくて、リハーサルが予定より早く終わったとき</strong>は、空いた時間を、2限後半の「気づきを並べる」に前倒しします。<strong>延びたとき</strong>は、2限後半の「直す」の時間を縮めます。
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-block">
-          <div class="timeline-header">
-            <span class="timeline-time">2限 後半</span>
-            <span class="timeline-duration">約30分</span>
-          </div>
-          <h3>リハーサルの気づきを整理して、今日の1つを直す</h3>
-          <div class="timeline-body">
-            <p><strong>① 気づきを並べて、優先順位をつける</strong>（約8分）</p>
-            <figure class="vz-fig" aria-labelledby="cap-a14-prior">
+            <p><strong>② 気づきを並べて、優先順位をつける</strong>（約8分）</p>
+<figure class="vz-fig" aria-labelledby="cap-a14-prior">
               <p class="vz-fig-title" id="cap-a14-prior">気づきを、優先順位をつけて直す</p>
               <svg class="vz-svg" viewBox="0 0 360 262" role="img" aria-labelledby="a14-prior-t a14-prior-d">
                 <title id="a14-prior-t">気づきを、優先順位をつけて直す</title>
@@ -315,14 +269,524 @@
               <li><strong>最終審査までの日数で、直せるもの</strong>から、<strong>今日直す1つ</strong>を決める。大きすぎる直しは、<strong>小さく分けて</strong>、最初の1つだけにする</li>
             </ul>
 
-            <p><strong>② 今日の1つを直す</strong>（約22分）</p>
+            <p><strong>③ 今日の1つを直す</strong>（約12分）</p>
             <ul>
               <li>直す。AIエージェントに頼むときは、<a href="week10.html">第10回</a>と同じく、<strong>小さく頼み、出てきたものは人が実際に動かして確かめる</strong></li>
-              <li>発表の資料・メモの手直しも、ここで行ってよい</li>
+              <li>発表の資料・メモの手直しも、ここで行ってよい。<strong>時間が足りなければ、着手と、次の一歩のメモまで</strong>でよい</li>
               <li>直せなかった分は、<strong>次回（第15回）までの課題</strong>として、一覧に残す</li>
-              <li><strong>Renderでつまずいている人</strong>は、この時間に、症状（<a href="week13.html#cap-a13-render">第13回の図</a>のどれか）を先生に伝える。<strong>Renderは任意</strong>で、大事な発表の本番用に、<strong>無料プランを当てにしない</strong>（公式: 「Do not use them for production applications.」）</li>
               <li>失敗したときに、AIエージェントへ聞く場合は、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・個人情報</strong>が入っていないか目で確かめる</li>
             </ul>
+            <figure style="margin:1.4rem 0">
+              <img src="images/week12-listen.jpg" alt="教室の客席に座った三人の学生が、それぞれカードを持っている。カードの絵は、電球、星、吹き出しに入ったはてなの印。奥の演壇では、発表者が小さく話している。" width="800" height="597" loading="lazy" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px">
+              <figcaption><strong>聞き手は、3つの観点を持って聞く</strong><br>電球＝分かったか、星＝よかった所、吹き出し＝質問（絵の例）</figcaption>
+            </figure>
+            <div class="lesson-tip">
+              <strong>リハーサルが予定より早く終わったとき</strong>は、空いた時間を、③の「直す」に回します。<strong>延びたとき</strong>は、③の「直す」の時間を縮めます（<strong>2限のRenderの時間は、動かしません</strong>）。
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分</span>
+          </div>
+          <p>授業時間には含めません。</p>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>Renderを、基礎から順に：公開の基礎 → 言葉 → 制限と点検 → 動く作りの確認</h3>
+          <div class="timeline-body">
+            <p class="lesson-note"><strong>①〜④は全員</strong>で聞きます（約31分）。<strong>⑤以降は、Renderを試す人だけ</strong>です。試さない人は、<strong>自分の個人制作</strong>を進めます。<strong>Renderを試すのは任意</strong>です。時間が足りなければ、<strong>手順は途中まででよい</strong>です。</p>
+
+            <p><strong>① そもそも「公開する」とは</strong>（約8分）</p>
+<figure class="vz-fig" aria-labelledby="cap-a14-stage">
+              <p class="vz-fig-title" id="cap-a14-stage">公開までの4つの段階</p>
+              <svg class="vz-svg" viewBox="0 0 360 244" role="img" aria-labelledby="a14-stage-t a14-stage-d">
+                <title id="a14-stage-t">公開までの4つの段階</title>
+                <desc id="a14-stage-d">1 手元で動く。ふつうは、自分のPCの中だけで見える。2 GitHubに置く。コードを、手元と同じ構成で、コミットしてプッシュする。3 Renderが、取って、作って、動かす。GitHubから取り、Build Commandで作り、Start Commandで動かす。4 URLが出る。onrender.comで終わるURLで、知っている人は誰でも開ける。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="28">1 手元で動く</text>
+                <text class="t-sm" x="22" y="46">ふつうは、自分のPCの中だけで見える</text>
+                <line class="line" x1="180" y1="56" x2="180" y2="64" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="66" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="88">2 GitHubに置く（コミット・プッシュ）</text>
+                <text class="t-sm" x="22" y="106">手元と同じフォルダ構成で上げる</text>
+                <line class="line" x1="180" y1="116" x2="180" y2="124" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="126" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="148">3 Renderが、取って・作って・動かす</text>
+                <text class="t-sm" x="22" y="166">GitHubから取り、Build → Start の順に実行</text>
+                <line class="line" x1="180" y1="176" x2="180" y2="184" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="186" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="208">4 URLが出る（onrender.com）</text>
+                <text class="t-sm" x="22" y="226">URLを知る人は、誰でも開ける</text>
+              </svg>
+              <figcaption><strong>4つの段階は、この授業用の整理</strong>です（公式の分類ではありません）。「Renderが取る」のは、<strong>GitHubにある中身</strong>です。手元だけで直したものは、入りません。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>手元で動く</strong>のは、まだ<strong>公開ではありません</strong>。ふつうは、自分のPCの中（<code>localhost</code>のようなアドレス）だけで見えていて、<strong>ほかの人は開けません</strong></li>
+              <li>公開するには、<strong>誰でも開けるURLを持つ場所</strong>で、作品を動かし続ける必要がある。<strong>Render</strong>は、その場所を貸してくれるサービス（Web Service）</li>
+              <li>公開すると、<strong>URLを知る人は誰でも開けます</strong>。<strong>公開してよい作品か</strong>を、先に自分で確かめる</li>
+              <li><strong>Renderの仕事</strong>は、<strong>GitHubから作品を取って、作って、動かす</strong>こと。だから、<strong>GitHubの中身が、手元と同じ構成</strong>でないと、動かない（2限後半の「Cannot GET /」の実例で見ます）</li>
+            </ul>
+
+            <p><strong>② GitHub Pages と Render：どちらを使うか</strong>（約7分）</p>
+<figure class="vz-fig" aria-labelledby="cap-a14-vs">
+              <p class="vz-fig-title" id="cap-a14-vs">GitHub Pages と Render の違い</p>
+              <svg class="vz-svg" viewBox="0 0 360 184" role="img" aria-labelledby="a14-vs-t a14-vs-d">
+                <title id="a14-vs-t">GitHub Pages と Render の違い</title>
+                <desc id="a14-vs-d">GitHub Pagesは、HTML、CSS、JavaScriptのファイルをそのまま見せる、静的な公開。Renderは、サーバーも動かせる。Nodeの作品を試せる。WebSocketは、公式の説明に出てくる。公式サンプルでは未確認だが、先生の別の作品では、直したあとにつながることを確認した（下のCannot GET /の実例）。どちらが上ということではなく、作品に合う方を選ぶ。</desc>
+                <rect class="box-white" x="8" y="6" width="168" height="120" rx="10"/>
+                <text class="t-b" x="20" y="28">GitHub Pages</text>
+                <text class="t-sm" x="20" y="50">HTML・CSS・JSの</text>
+                <text class="t-sm" x="20" y="68">ファイルを、</text>
+                <text class="t-sm" x="20" y="86">そのまま見せる</text>
+                <text class="t-sm" x="20" y="104">（静的な公開）</text>
+                <rect class="box-orange box-key" x="184" y="6" width="168" height="120" rx="10"/>
+                <text class="t-b" x="196" y="28">Render</text>
+                <text class="t-sm" x="196" y="50">サーバーも</text>
+                <text class="t-sm" x="196" y="68">動かせる</text>
+                <text class="t-sm" x="196" y="86">Nodeの作品</text>
+                <text class="t-sm" x="196" y="104">の作品も試せる</text>
+                <rect class="band" x="8" y="136" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="161">どちらが上、ではなく、作品に合う方</text>
+              </svg>
+              <figcaption>GitHub Pagesは「静的なサイトのホスティングサービス」（GitHub Pages is a static site hosting service）と、公式（GitHub Docs）にあります。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>GitHub Pages</strong>は、HTML・CSS・JavaScriptの<strong>静的なファイル</strong>を見せる公開（GitHub Docs）。<strong>サーバー側のプログラム</strong>（NodeやWebSocketのサーバー）は、Pagesの上では動かせない</li>
+              <li><strong>Render</strong>は、サーバーも動かして公開できるサービス（<strong>Web Service</strong>）。公式のFreeの説明にも、WebSocketが出てくる（止まる条件・再起動の条件。<strong>公式サンプルでは未確認。先生の別の作品では、直したあとにつながった</strong>（下の「Cannot GET /」の実例）。<strong>自分の作品で動くかは、2台で確かめる</strong>）。公開すると、<code>onrender.com</code>のURLができる</li>
+              <li>「作品がサーバーを必要とするか」を、自分で確かめる。<strong>必要でないなら、無理に使わなくてよい</strong>（このシラバスのページも、GitHub Pagesで公開している）</li>
+            </ul>
+<figure class="vz-fig" aria-labelledby="cap-a14-fork">
+              <p class="vz-fig-title" id="cap-a14-fork">Renderを使うか：2つの分かれ道</p>
+              <svg class="vz-svg" viewBox="0 0 360 262" role="img" aria-labelledby="a14-fork-t a14-fork-d">
+                <title id="a14-fork-t">Renderを使うか：2つの分かれ道</title>
+                <desc id="a14-fork-d">1 サーバーが要る作品か。いいえなら、GitHub Pagesで足りる。はいなら次へ。2 Renderが標準で対応している言語か。Node.js、Bun、Python、Ruby、Go、Rust、Elixir。はいなら、この資料の画面の手順で進める。いいえ、たとえばJavaやPHPや.NETなら、Dockerが必要なので、先生に相談する。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="48" rx="10"/>
+                <text class="t-b" x="22" y="28">1 サーバーが要る作品か</text>
+                <text class="t-sm" x="22" y="45">ボタンを押すと動く、だけでなく、サーバーが必要か</text>
+                <line class="line" x1="94" y1="56" x2="94" y2="64" marker-end="url(#mk-s)"/>
+                <line class="line" x1="266" y1="56" x2="266" y2="64" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="66" width="168" height="52" rx="10"/>
+                <text class="t-b" x="20" y="88">いいえ</text>
+                <text class="t-sm" x="20" y="108">GitHub Pagesで足りる</text>
+                <rect class="box-white" x="184" y="66" width="168" height="52" rx="10"/>
+                <text class="t-b" x="196" y="88">はい</text>
+                <text class="t-sm" x="196" y="108">下へ進む</text>
+                <line class="line" x1="268" y1="120" x2="268" y2="128" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="130" width="344" height="60" rx="10"/>
+                <text class="t-b" x="22" y="152">2 Render が標準で対応している言語か</text>
+                <text class="t-sm" x="22" y="170">Node.js/Bun・Python・Ruby・Go・Rust・Elixir</text>
+                <line class="line" x1="94" y1="192" x2="94" y2="200" marker-end="url(#mk-s)"/>
+                <line class="line" x1="266" y1="192" x2="266" y2="200" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="202" width="168" height="52" rx="10"/>
+                <text class="t-b" x="20" y="224">はい</text>
+                <text class="t-sm" x="20" y="244">この資料の手順（画面）</text>
+                <rect class="box-white" x="184" y="202" width="168" height="52" rx="10"/>
+                <text class="t-b" x="196" y="224">いいえ（Javaなど）</text>
+                <text class="t-sm" x="196" y="244">Dockerが要る → 先生へ</text>
+              </svg>
+              <figcaption>出典: Render Docs「Supported Languages」（確認日 2026-12-03）。</figcaption>
+            </figure>
+
+            <p><strong>③ Renderの言葉5つ</strong>（約8分）</p>
+<figure class="vz-fig" aria-labelledby="cap-a14-terms">
+              <p class="vz-fig-title" id="cap-a14-terms">Renderの言葉5つ</p>
+              <svg class="vz-svg" viewBox="0 0 360 352" role="img" aria-labelledby="a14-terms-t a14-terms-d">
+                <title id="a14-terms-t">Renderの言葉5つ</title>
+                <desc id="a14-terms-d">1 Web Service。サーバーを動かして公開する種類。Newで選ぶ。2 Build Command。動かす前の準備を行う命令。公式の例はnpm install。3 Start Command。サーバーを起動する命令。公式の例はnpm start。4 PORT。環境変数の番号で、0.0.0.0に待ち受ける。番号を決め打ちしない。5 DeployとLive。Deployは公開の作業。成功するとStatusがLiveになる。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="28">1 Web Service</text>
+                <text class="t-sm" x="22" y="46">サーバーを動かして、公開する種類</text>
+                <text class="t-sm" x="22" y="61">New の中から選ぶ</text>
+                <rect class="box-white" x="8" y="74" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="96">2 Build Command</text>
+                <text class="t-sm" x="22" y="114">動かす前の、準備を行う命令</text>
+                <text class="t-sm" x="22" y="129">例: npm install（公式の例）</text>
+                <rect class="box-white" x="8" y="142" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="164">3 Start Command</text>
+                <text class="t-sm" x="22" y="182">サーバーを起動する命令</text>
+                <text class="t-sm" x="22" y="197">例: npm start（公式の例）</text>
+                <rect class="box-white" x="8" y="210" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="232">4 PORT（環境変数）</text>
+                <text class="t-sm" x="22" y="250">この番号で、0.0.0.0 に待ち受ける</text>
+                <text class="t-sm" x="22" y="265">番号を決め打ちしない</text>
+                <rect class="box-white" x="8" y="278" width="344" height="62" rx="10"/>
+                <text class="t-b" x="22" y="300">5 Deploy → Live</text>
+                <text class="t-sm" x="22" y="318">Deploy ＝ 公開の作業</text>
+                <text class="t-sm" x="22" y="333">成功すると、Status が Live に</text>
+              </svg>
+              <figcaption>Build と Start は、<strong>自分の作品を、手元で動かしている手順</strong>と同じにします。ここでの分け方は、この授業用の整理です。</figcaption>
+            </figure>
+            <ul>
+              <li>Renderの画面は、<strong>この5つの言葉</strong>で進みます。<strong>「どの設定が何のためか」</strong>が分かると、つまずいたときに、直す場所が分かる</li>
+              <li><strong>Renderは、つないだGitのブランチから作る</strong>（公式）。だから、<strong>手元で直しても、コミットとプッシュをしていなければ、公開には入りません</strong></li>
+              <li><strong>自動で入る値は、便利な下書き</strong>です。Nodeの作品は、<strong>Language・Build・Startが自動で入る</strong>（先生の実機）。<strong>合っている保証はない</strong>ので、自分の作品の実際の手順と、見比べる</li>
+            </ul>
+            <p class="lesson-note"><strong>「公開の4つの段階」「Renderの言葉5つ」は、この授業用の整理</strong>です（公式の分類ではありません）。</p>
+
+            <p><strong>④ 無料の制限と、公開前の点検</strong>（約8分）</p>
+<figure class="vz-fig" aria-labelledby="cap-a14-free">
+              <p class="vz-fig-title" id="cap-a14-free">無料のインスタンス（Free）の4つの制限</p>
+              <svg class="vz-svg" viewBox="0 0 360 248" role="img" aria-labelledby="a14-free-t a14-free-d">
+                <title id="a14-free-t">無料のインスタンス（Free）の4つの制限</title>
+                <desc id="a14-free-d">無料のインスタンスのWeb Serviceの制限。1 15分間アクセスがないと止まり、再び開くと起動に約1分かかる。2 月750時間は、ワークスペース全体で共通。超えると翌月まで止まる。3 ファイルは、再デプロイ、再起動、停止のたびに消える。4 いつでも再起動されることがあり、本番の用途には使わないよう、公式が注意している。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">15分アクセスがないと止まる</text>
+                <text class="t-sm" x="22" y="47">再び開くと、起動に約1分かかる</text>
+                <text class="t-sm" x="342" y="28" text-anchor="end">止まる</text>
+                <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="90">月750時間（全体で共通）</text>
+                <text class="t-sm" x="22" y="109">動いている時間の合計。止まっている間は数えない</text>
+                <text class="t-sm" x="342" y="90" text-anchor="end">時間</text>
+                <rect class="box-white" x="8" y="130" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="152">ファイルが消える</text>
+                <text class="t-sm" x="22" y="171">再デプロイ・再起動・停止のたびに</text>
+                <text class="t-sm" x="342" y="152" text-anchor="end">消える</text>
+                <rect class="box-white" x="8" y="192" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="214">いつでも再起動される</text>
+                <text class="t-sm" x="22" y="233">本番の用途には、使わないよう公式が注意</text>
+                <text class="t-sm" x="342" y="214" text-anchor="end">再起動</text>
+              </svg>
+              <figcaption>出典: Render Docs「Free」（確認日 2026-12-02）。数字は変わることがあります。</figcaption>
+            </figure>
+            <ul>
+              <li>公式の説明: <strong>「Render spins down a Free web service that goes 15 minutes without receiving any inbound traffic.」</strong>（15分アクセスがないと止まる）、再び開くと<strong>「about one minute」</strong>かかる。Renderの画面にも「Your free instance will spin down with inactivity, which can delay requests by 50 seconds or more.」と出る（手順 13の画面）</li>
+              <li><strong>「Do not use them for production applications.」</strong>（本番用途には使わないでください）。だから、<strong>大事な発表や展示の本番は、いつもの方法で動かせる準備をしておく</strong>。Renderは、予備や、試しの公開として使う</li>
+              <li>数字や条件は、<strong>変わることがあります</strong>（確認日 2026-12-03）。公式に書かれているのは、最初のデプロイの説明の「No payment is required」まで。<strong>新規登録直後の画面でカードを求められるかは、確認できていません</strong>（先生の実機は、カード未登録の既存アカウント）。<strong>実際に求められるかは、画面で確かめます</strong></li>
+            </ul>
+<figure class="vz-fig" aria-labelledby="cap-a14-check">
+              <p class="vz-fig-title" id="cap-a14-check">公開前の4つの点検</p>
+              <svg class="vz-svg" viewBox="0 0 360 248" role="img" aria-labelledby="a14-check-t a14-check-d">
+                <title id="a14-check-t">公開前の4つの点検</title>
+                <desc id="a14-check-d">1 公開してよいか。サイトのURLは誰でも開ける。2 秘密を書いていないか。APIキー、環境変数のファイル、パスワードは、コードに書かない。3 個人情報がないか。名前、住所、メールなどを、画面にも出さない。4 Freeで、支払いの登録がないか。金額の表示が月7ドルのままなら選び直し、登録済みなら先生に聞く。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 公開してよいか</text>
+                <text class="t-sm" x="22" y="47">サイトのURLは、誰でも開ける</text>
+                <rect class="box-white" x="8" y="68" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="90">2 秘密を書いていないか</text>
+                <text class="t-sm" x="22" y="109">APIキー・.env・パスワードは、コードに書かない</text>
+                <rect class="box-white" x="8" y="130" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="152">3 個人情報がないか</text>
+                <text class="t-sm" x="22" y="171">名前・住所・メールなどを、画面にも出さない</text>
+                <rect class="box-orange box-key" x="8" y="192" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="214">4 Freeで、支払いの登録がないか</text>
+                <text class="t-sm" x="22" y="233">$7/月のままなら選び直す。登録済みなら先生へ</text>
+              </svg>
+              <figcaption><strong>4つの点検は、この授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
+            </figure>
+            <ul>
+              <li>公開すると、<strong>URLを知る人は誰でも開けます</strong>。ほかの人と作った作品なら、その人にも確認する</li>
+              <li><strong>登録の前</strong>に、Renderの<strong>利用規約とプライバシーポリシー</strong>（2026-07-10更新）を読む。<strong>16歳未満は使えない</strong>（利用規約）。本校の学生は全員18歳以上なので、この年齢の条項には当てはまりません。規約には、サーバー上のデータは、Renderの判断で、<strong>いつでも消されたり変えられたりすることがある</strong>（責任は負わない）という条項もある。<strong>大事なデータの置き場所には、しません</strong></li>
+              <li>APIキーなどの<strong>秘密</strong>は、コードに書かず、<strong>環境変数</strong>（Renderの画面の「Environment Variables」）に入れる</li>
+              <li><strong>非公開のリポジトリは、Public Git Repository（公開リポジトリ向けの方法）では使えない</strong>と考えられます（公式の説明から）。<strong>非公開のものを、このために公開に変えません</strong>（それまでの履歴も、公開されてしまう）。迷ったら先生へ</li>
+            </ul>
+
+            <p class="lesson-note"><strong>ここまでが全員（約31分）</strong>です。<strong>ここから先は、Renderを試す人だけ</strong>。試さない人は、<strong>自分の個人制作</strong>を進めます（AIエージェントを使うときは、<strong>小さく頼み、出てきたものは人が確かめる</strong>。<a href="week10.html">第10回</a>）。</p>
+
+            <p><strong>⑤ 試す人：動く作りの確認</strong>（約12分）</p>
+            <ul>
+              <li>下の<strong>6つ</strong>を、自分の作品で確かめる。<strong>1つでも「いいえ」なら、先に進まず、先生へ</strong>。<strong>2の「公開」が必要なのは、Public Git Repository（URLを貼る方法）のとき</strong>だけ。<strong>非公開のリポジトリは、Git Provider（GitHub連携）で進められる</strong>（公式）ので、先生と一緒にその方法を選ぶ。<strong>非公開を公開に変えない</strong></li>
+              <li><strong>アカウントは、自分のものを使う</strong>（人と共有しない）。無料の時間（月750時間）は、<strong>ワークスペース全体で共通</strong>（公式）。パスワードは、だれにも教えない</li>
+            </ul>
+<figure class="vz-fig" aria-labelledby="cap-a14-ready">
+              <p class="vz-fig-title" id="cap-a14-ready">Renderを試す人：動く作りの確認（6つ）</p>
+              <svg class="vz-svg" viewBox="0 0 360 358" role="img" aria-labelledby="a14-ready-t a14-ready-d">
+                <title id="a14-ready-t">Renderを試す人：動く作りの確認（6つ）</title>
+                <desc id="a14-ready-d">1 サーバーが要る作品か。画面だけの作品は、GitHub Pagesで足りる。サーバーが要るなら、使っている言語と、起動のコマンドを、作った道具（AI Studio Build や agy）に聞いて確かめる。2 リポジトリは公開か。公開リポジトリだけが、この授業の方法で使える。非公開なら先生へ。3 起動のコマンド（start）が決まっていて、手元で動くか。Node なら package.json の scripts の start。4 サーバーは、環境変数 PORT の番号で、0.0.0.0 に待ち受けているか。5 GitHub の中身が、手元と同じ構成か。サーバーが public などのフォルダから画面のファイルを配る作りなら、そのフォルダが GitHub に実在し、index.html などが入っているか。6 秘密の情報と、.env や node_modules を、GitHub に上げていないか。</desc>
+                <rect class="box-orange box-key" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 サーバーが要る作品か</text>
+                <text class="t-sm" x="22" y="47">画面だけなら、GitHub Pagesで足りる</text>
+                <rect class="box-white" x="8" y="64" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="86">2 リポジトリは「公開」か</text>
+                <text class="t-sm" x="22" y="105">非公開なら、先生へ（公開に変えない）</text>
+                <rect class="box-white" x="8" y="122" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="144">3 起動のコマンドで動くか</text>
+                <text class="t-sm" x="22" y="163">Node なら package.json の start</text>
+                <rect class="box-white" x="8" y="180" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="202">4 PORT と 0.0.0.0 で待ち受けるか</text>
+                <text class="t-sm" x="22" y="221">番号を決め打ちしない（既定は10000）</text>
+                <rect class="box-white" x="8" y="238" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="260">5 GitHub の中身が、手元と同じ構成か</text>
+                <text class="t-sm" x="22" y="279">public などのフォルダが崩れていないか</text>
+                <rect class="box-white" x="8" y="296" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="318">6 秘密・.env・node_modules を上げていないか</text>
+                <text class="t-sm" x="22" y="337">秘密は Render の環境変数へ。.gitignore を確かめる</text>
+              </svg>
+              <figcaption><strong>確認の6つは、この授業用の整理</strong>です（公式の分類ではありません）。3〜4は、下の「つまずきやすい点」の公式の説明がもとです。5は、実際に起きた例（下の「Cannot GET / と出たとき」）から足しました。</figcaption>
+            </figure>
+            <ul>
+              <li><strong>作品の言語は、作った道具（AI Studio Build や agy）が決めたもの</strong>で、人によって違う（Node のこともあれば、Go など別のこともある）。<strong>Language と Build・Start は、自分の作品に合わせる</strong>。<strong>Render が標準で対応している言語は、Node.js／Bun、Python、Ruby、Go、Rust、Elixir</strong>（公式）。<strong>画面の Language の欄は、作品の言語名と同じとは限らない</strong>（例: Bun の作品は、公式のガイドで <strong>Language は「Node」</strong>）。<strong>Java・PHP・.NET などは Docker が要り、画面の入力欄では進められない</strong>ので、<strong>設定の画面に入る前に、先生へ</strong>。<strong>先生が実機で確認したのは Node の公式サンプルだけ</strong>で、ほかの言語は未確認なので、<strong>出てきたコマンドは、人が確かめてから使い</strong>、迷ったら先生へ</li>
+              <li><strong>道具に聞く文の例</strong>: <code>この作品を、Renderの Web Service（無料のFree）に公開したいです。まず、ファイルは一切変更せず、調べて教えてください。使っている言語、Renderの画面の Language の欄に選ぶもの、Build Command、Start Command、サーバーが環境変数 PORT の番号で 0.0.0.0 に待ち受けているか、手元で動かす手順を、提案だけしてください。直すべき所があれば、どこをどう直すかを説明して、私が「直してよい」と言うまで、変更しないでください。</code>（出てきた答えと、Renderの画面の自動入力を<strong>見比べる</strong>。食い違ったら、先生へ）</li>
+              <li><strong>直したら、手元で動かして確かめ、コミットとプッシュ</strong>してから、Renderで Deploy する。<strong>プッシュしていない直しは、公開に入らない</strong></li>
+            </ul>
+
+            <p><strong>⑥ 試す人：サインインから Web Service まで</strong>（約7分）</p>
+            <ul>
+              <li>下の画像の<strong>手順 1〜5</strong>を、自分の画面と見比べながら進める（サインイン → New → Web Service）。<strong>クレジットカードの登録を求められたら、先に進まず先生へ</strong></li>
+              <li>先生が席をまわって、画面を確認します</li>
+            </ul>
+            <p class="lesson-note">手順の画像は、学生の画面です。黒い四角は、アカウントやリポジトリの名前を隠した部分です。</p>
+
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-01.jpg" target="_blank" rel="noopener"><img src="images/week12-render-01.jpg" alt="Renderのトップページ。大きな見出しの下の「Start for free」のボタンがオレンジの枠で囲まれ、その横に注釈で「サインイン」と書かれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 1　Start for free</strong><br>トップページの <strong>Start for free</strong> を押す（注釈: 「サインイン」）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-02.jpg" target="_blank" rel="noopener"><img src="images/week12-render-02.jpg" alt="Renderのサインイン画面。「Continue with GitHub」のボタンの右に、注釈で「GitHub以外もある」と書かれている。その下に「Sign in with another method」がある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 2　サインイン</strong><br><strong>GitHub以外の方法</strong>もある（注釈）。画面の「Sign in with another method」から選ぶ。登録画面には、メール・GitHub・Google・GitLab・Bitbucket などが並ぶ（2026-11-26に画面で確認）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-03.jpg" target="_blank" rel="noopener"><img src="images/week12-render-03.jpg" alt="Renderのダッシュボードの「Overview」画面。右上の「New」のボタンがオレンジの枠で囲まれ、矢印と「New を押す」の文字が付いている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 3　ダッシュボードの New</strong><br>ダッシュボード右上の <strong>New</strong> を押す<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-04.jpg" target="_blank" rel="noopener"><img src="images/week12-render-04.jpg" alt="「New」を押したメニュー。「Static Site」「Web Service」などが並び、「Web Service」がオレンジの枠で囲まれ、矢印が付いている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 4　Web Service</strong><br>メニューから <strong>Web Service</strong> を選ぶ<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-09.jpg" target="_blank" rel="noopener"><img src="images/week12-render-09.jpg" alt="「Create a new Static Site」の画面。Static Sites、Web Services、Private Services、Background Workersなどのカードが並ぶ。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 5　右上にNewが無いとき</strong><br>この画面が出ることもある。<strong>Web Services</strong> のカードの「New Web Service」を押す。以降は同じ（学生のメモ。学生の画面で見た表示で、公式では確認していない）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>Renderにつなぎ、公開して確かめる（試さない人は個人制作）</h3>
+          <div class="timeline-body">
+            <p><strong>Renderを試す人</strong>（約30分。<strong>全部終わらなくてよい</strong>）</p>
+            <ul>
+              <li><strong>⑦ ソースを選んで Connect</strong>（約8分）: 手順 6〜9。<strong>自分たちのリポジトリは、手順6で Git Provider（GitHub連携）を選ぶのが、公式の案内</strong>。画像の手順 7〜9（URLを貼る方法）は、<strong>公開リポジトリだけ</strong>。連携は、公式では、Account Settings の Account Security で、Git Deployment Credentials に GitHub を追加する（画面は確認できていないので、先生と一緒に進める）。<strong>非公開のリポジトリも選べる</strong>（公式）</li>
+              <li><strong>⑧ 設定と Deploy</strong>（約10分）: 手順 10〜12。特に、<strong>Compute は Free</strong>（学生の画面では、初めは $7/月）</li>
+              <li><strong>⑨ Live の確認とつまずき</strong>（約12分）: <strong>Deploy web service</strong> を押す（手順 12）。手順 13 の画面の<strong>ログ</strong>を見て、終わったら出る<strong>URL</strong>を開く。うまくいかないときは、下の「症状 → 次の一手」へ</li>
+            </ul>
+
+<figure class="vz-fig" aria-labelledby="cap-a14-src">
+              <p class="vz-fig-title" id="cap-a14-src">ソースの渡し方：2通り</p>
+              <svg class="vz-svg" viewBox="0 0 360 194" role="img" aria-labelledby="a14-src-t a14-src-d">
+                <title id="a14-src-t">ソースの渡し方：2通り</title>
+                <desc id="a14-src-d">Git Provider、GitHub連携。pushすると、既定で自動デプロイされる。公式が、自分のリポジトリに案内している方法。Public Git Repository。URLを貼るだけで、自動デプロイはなく、手動で更新する。公式は、自分が属していない公開リポジトリのための方法と説明している。画像の手順の7から9は、後者のPublic URLの方法。自分たちのリポジトリは、前者のGit Providerで。</desc>
+                <rect class="box-white" x="8" y="6" width="168" height="130" rx="10"/>
+                <text class="t-b" x="20" y="28">Git Provider</text>
+                <text class="t-sm" x="20" y="48">（GitHub連携）</text>
+                <text class="t-sm" x="20" y="70">pushすると</text>
+                <text class="t-sm" x="20" y="88">自動で再デプロイ</text>
+                <text class="t-sm" x="20" y="106">（自分のリポジトリ向け）</text>
+                <rect class="box-orange box-key" x="184" y="6" width="168" height="130" rx="10"/>
+                <text class="t-b" x="196" y="28">Public Git</text>
+                <text class="t-b" x="196" y="46">Repository</text>
+                <text class="t-sm" x="196" y="68">URLを貼るだけ</text>
+                <text class="t-sm" x="196" y="88">自動デプロイなし</text>
+                <text class="t-sm" x="196" y="106">手動で更新する</text>
+                <rect class="band" x="8" y="146" width="344" height="40" rx="10"/>
+                <text class="t-b" x="22" y="171">画像の手順 7〜9 は、右（Public URL）</text>
+              </svg>
+              <figcaption>公式: Public Git Repositoryは「自分が属していない公開リポジトリ」向けで、自動デプロイは使えません。自分たちのリポジトリは Git Provider で（確認日 2026-12-02）。</figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-05.jpg" target="_blank" rel="noopener"><img src="images/week12-render-05.jpg" alt="「New Web Service」の画面。上の「Git Provider」「Public Git Repository」「Existing Image」のタブのうち、「Public Git Repository」がオレンジの枠で囲まれ、矢印が付いている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 6　ソースを選ぶ（2通り）</strong><br>上のタブは<strong>3つ</strong>（Git Provider・Public Git Repository・Existing Image）。この授業で使うのは、次の<strong>2通り</strong>（Existing Image は使わない）。<strong>Git Provider</strong>（GitHub連携）は、<strong>自分たちのリポジトリには、公式が案内している方法</strong>で、一覧から選ぶ。<strong>Public Git Repository</strong> は「自分が属していない公開リポジトリ」向け（公式）で、学生の手順はこちら。以降の手順 7〜9 は、この方法<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-06.jpg" target="_blank" rel="noopener"><img src="images/week12-render-06.jpg" alt="Public Git Repositoryのタブ。URLを入れる欄があり、その下に注釈で「GitHub のリンクを入れる」と書かれ、欄を指す矢印がある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 7　URLを入れる欄</strong><br>欄に、<strong>GitHubのリポジトリのURL</strong>を入れる（注釈: 「GitHub のリンクを入れる」）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-07.jpg" target="_blank" rel="noopener"><img src="images/week12-render-07.jpg" alt="GitHubの「Code」のボタンを押して開いたメニュー。HTTPSのURLの欄がオレンジの枠で囲まれ、矢印と「これ」の注釈がある。URLは黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 8　GitHubでURLをコピー</strong><br>GitHubで <strong>Code → HTTPS</strong> のURLをコピーする（注釈: 「これ」）。名前は隠してある<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-08.jpg" target="_blank" rel="noopener"><img src="images/week12-render-08.jpg" alt="URLを入れた画面。右の「Connect」のボタンがオレンジの枠で囲まれ、矢印が付いている。URLは黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 9　Connect</strong><br><strong>Connect</strong> を押す。画面には「PR Previews and Auto-Deploy are available only for repositories configured with Blueprints」とある。この方法は<strong>手動デプロイのみ</strong>（公式）。作成後の Settings には Auto-Deploy「On Commit」と出たが、<strong>実際に自動で動くかは確認できていない</strong>。確実にするため、<strong>更新は手動で Deploy</strong> する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure class="vz-fig" aria-labelledby="cap-a14-set3">
+              <p class="vz-fig-title" id="cap-a14-set3">設定の画面で、必ず見る3か所</p>
+              <svg class="vz-svg" viewBox="0 0 360 244" role="img" aria-labelledby="a14-set3-t a14-set3-d">
+                <title id="a14-set3-t">設定の画面で、必ず見る3か所</title>
+                <desc id="a14-set3-d">設定の画面で見る3か所。1 Languageを、自分の作品に合わせる。Bunの作品はNode。2 Build CommandとStart Command。自動で入った値も、自分の作品と見比べる。空欄や薄い文字だけなら、自分のコマンドを書く。3 Computeは Free を選び、画面下の金額が0ドルになったことを確かめる。この3つを見てから、Deploy を押す。支払い方法がすでに登録されているときは、先に進まず、先生に聞く。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="28">1 Language（言語）</text>
+                <text class="t-sm" x="22" y="47">自分の作品に合わせる。Bun は「Node」</text>
+                <rect class="box-white" x="8" y="66" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="88">2 Build・Start Command</text>
+                <text class="t-sm" x="22" y="107">自動入力も作品と見比べる。空なら自分で</text>
+                <rect class="box-orange box-key" x="8" y="126" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="148">3 Compute は Free</text>
+                <text class="t-sm" x="22" y="167">画面下の金額が「$0 / month」に</text>
+                <rect class="band" x="8" y="186" width="344" height="50" rx="10"/>
+                <text class="t-b" x="22" y="204">Deploy は、この3つを見てから</text>
+                <text class="t-sm" x="22" y="223">支払い方法が登録済みなら、先生へ</text>
+              </svg>
+              <figcaption>金額が「$7 / month」のままなら、Deploy を押しません。</figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-10.jpg" target="_blank" rel="noopener"><img src="images/week12-render-10.jpg" alt="設定の画面の上半分。Name、Project、Language、Branch、Regionの欄がある。注釈で、Projectは「なし」、Languageは「Node」、Branchは「main」、Regionは「Singapore」と書かれている。リポジトリ名は黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 10　設定（1）</strong><br><strong>Name</strong>、<strong>Project</strong>=なし、<strong>Language</strong>=Node（この画像の学生の画面。<strong>Language は、自分の作品の言語に合わせる</strong>。リポジトリを調べて自動で選ばれ、<strong>人によって違う</strong>。<strong>次の画像11のコマンドは Go 用に見え、この画像の Node と合っていない</strong>。同じ画面か、あとで直したのかは未確認。<strong>自分の画面では、Language と Build・Start が合っているか</strong>を確かめる）、<strong>Branch</strong>=main、<strong>Region</strong>=Singapore（学生の画面。選べるのは Oregon・Ohio・Virginia・Frankfurt・Singapore。<strong>作成後は変えられない</strong>と公式にある）。Regionは自分の画面で確認する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-11.jpg" target="_blank" rel="noopener"><img src="images/week12-render-11.jpg" alt="設定の画面の下半分。Root Directoryは注釈で「なし」。Start Commandの欄に注釈で「同じ文字を書く（ランダム）」。Computeの欄では、月0ドルのFreeの行がオレンジの枠で囲まれ、「これを選ぶ」と書かれている。初めは月7ドルの行が選ばれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 11　設定（2）：Compute</strong><br><strong>Compute は、$0 / month の Free を選ぶ</strong>（学生の画面では、初めは <strong>$7 / month</strong> が選ばれていた）。Build Command・Start Command の欄は、<strong>リポジトリを調べて自動で入る</strong>（2026-12-03の実機で、Nodeの公式サンプルでは <code>yarn install --frozen-lockfile</code>／<code>yarn start</code> が入った）。<strong>自動入力は、あくまで便利な下書き</strong>で、合っている保証はない。<strong>Build Command と Start Command を、別々に</strong>、自分の作品の実際の手順と見比べる（Nodeの作品なら、<code>package.json</code>の<code>scripts</code>や、READMEの手順と同じか。公式の例: <code>npm install</code>／<code>npm start</code>）。画像の注釈「同じ文字を書く（ランダム）」は、<strong>Start Command に、Build Command の <code>-o</code> で付けた名前と同じ文字を書く</strong>（Goの作品の場合）という意味だと<strong>推測</strong>しているが、<strong>未確認</strong>（Nodeでは自動で入る）。この画像の Build Command は<strong>Go用</strong>で、Start Command の欄は<strong>空で薄い文字（入力例）だけ</strong>に見える。<strong>欄が空のときや、薄い文字だけのとき</strong>（薄い文字は<strong>入力例で、値ではない</strong>）は、<strong>道具に聞いて確かめた自分のコマンドを、自分で書き入れる</strong>。<strong>画面下の金額が <code>$0 / month</code> になったことも確かめる</strong><br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-12.jpg" target="_blank" rel="noopener"><img src="images/week12-render-12.jpg" alt="設定の最後。Environment Variablesの欄は、注釈で「なし」。左下の「Deploy web service」のボタンがオレンジの枠で囲まれ、「できたら押す」と書かれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 12　環境変数と Deploy</strong><br><strong>Environment Variables</strong> は、なければ空欄でよい（学生のメモ）。APIキーなどがあれば、コードではなくここに入れる（公式: 環境変数は、サービスの Environment の画面で設定する。ローカルで <code>.env</code> を使っている作品は、<code>.env</code> を Git に上げず、この画面で設定する）。<strong>Deploy web service</strong> を押す（注釈: 「できたら押す」）。下の金額が <strong>$7</strong> のままなら、押さずに戻る<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<figure style="margin:1.4rem 0">
+              <a href="images/week12-render-13.jpg" target="_blank" rel="noopener"><img src="images/week12-render-13.jpg" alt="デプロイが始まった画面。上に紫色の帯で「Your free instance will spin down with inactivity, which can delay requests by 50 seconds or more.」と出ている。Statusは「Building」。下のログの欄の下に、注釈で「終わったら、最後にURLが出る」と書かれている。名前の部分は黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
+              <figcaption><strong>手順 13　デプロイ中の画面</strong><br><strong>Deploy</strong> を押すと、この画面になる。Statusが <strong>Building</strong> の間は、ログを見て待つ（注釈: 「終わったら、最後にURLが出る」）。上の帯には「Your free instance will spin down with inactivity, which can delay requests by 50 seconds or more.」とある（無料のインスタンスは、使われないと止まり、再開に<strong>50秒以上</strong>かかることがある）<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+            </figure>
+<div class="lesson-tip">
+              <strong>止まる合図:</strong> ①<strong>クレジットカードの登録</strong>や<strong>Upgrade</strong>を求められた ②金額が <strong>$7/月</strong> のまま ③<strong>支払い方法が、すでに登録されている</strong>（左の <strong>Billing</strong> の画面の <strong>Payment Method</strong> が <strong>「No card on file.」</strong>なら未登録。登録済みだと、<strong>帯域</strong>を使い切ったときは<strong>請求される</strong>。未登録だと、その月の残りは<strong>Freeのサービスが止まる</strong>（公開が落ちる）。<strong>ビルド時間</strong>を使い切ったときは、登録済みだと<strong>請求される</strong>。未登録だと<strong>新しいビルドができなくなる</strong>が、<strong>動いているサービスは、前のビルドのまま動き続ける</strong>（公式 Free のページ）） ④公開してよいか迷う。この4つは、<strong>先に進まず、先生を呼びます</strong>。
+            </div>
+<figure class="vz-fig" aria-labelledby="cap-a14-ok">
+              <p class="vz-fig-title" id="cap-a14-ok">うまくいったときの、3つのしるし</p>
+              <svg class="vz-svg" viewBox="0 0 360 194" role="img" aria-labelledby="a14-ok-t a14-ok-d">
+                <title id="a14-ok-t">うまくいったときの、3つのしるし</title>
+                <desc id="a14-ok-d">1 画面の Status が Live になり、Deploy succeeded と出る。2 画面の上のほうに、onrender.com で終わる公開URLが出る。3 そのURLを開くと、自分の作品のページが開く。先生の実機（公式サンプル）では、約36秒で Live になった。作品の大きさで変わる。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="29">1 Status が「Live」になる</text>
+                <text class="t-sm" x="22" y="50">ログの最後に、成功の文が出る</text>
+                <rect class="box-white" x="8" y="70" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="93">2 URL（onrender.com）が出る</text>
+                <text class="t-sm" x="22" y="114">画面の上のほうに出る。コピーする</text>
+                <rect class="box-orange box-key" x="8" y="134" width="344" height="54" rx="10"/>
+                <text class="t-b" x="22" y="157">3 URLを開いて、作品が見える</text>
+                <text class="t-sm" x="22" y="178">見えたら成功。見えなければ、下の注を読む</text>
+              </svg>
+              <figcaption>先生の実機（公式サンプル）では、Deploy を押してから約36秒で Live になりました（2026-12-03）。作品の大きさで変わります。<br>サービスの画面の上には、言語（<strong>Node</strong>）、プラン（<strong>Free</strong>）、<strong>公開URL</strong>（コピーのマーク付き）が出る（先生の実機）。<br><strong>注</strong>: ページを返さない作品（APIや、WebSocketだけのサーバー）は、<code>onrender.com</code>のURLをそのまま開くと <strong>404</strong> でも、<strong>動いていることがあります</strong>。<strong>画面があるはずの作品</strong>で「<code>Cannot GET /</code>」と出たら、<strong>画面のファイルの場所と、配る設定</strong>を疑います（下の折りたたみ）。その場合は、<strong>作品が実際に使うページや接続先</strong>で確かめます（WebSocketは<strong>wss://</strong>で、<a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render</a>）。Live なのに開かない／動かないときは、ログを読みます。</figcaption>
+            </figure>
+<details class="vz-more">
+              <summary>先生が実機で確認したこと（2026-12-03）</summary>
+              <ul>
+                <li><strong>手順</strong>: New → Web Service → <strong>Public Git Repository</strong> → 公式サンプル（Node・Express）のURLを Connect → Compute を <strong>$0 の Free</strong> に選び直す → Deploy。<strong>約36秒で Live</strong>、公開URLは<strong>正しく開いた</strong>（HTTP 200）</li>
+                <li><strong>カード</strong>: 確認したアカウントは、Billing の Payment Method が<strong>「No card on file.」</strong>のまま、Free のデプロイが通った。<strong>ただし、すでにあるアカウントで確認したため、新規登録直後の画面は確認していない</strong>（公式の最初のデプロイの説明には「No payment is required」とある）</li>
+                <li><strong>Compute</strong>: 初期値は <strong>$7 / month</strong> で、Free（<strong>$0 / month</strong>）に選び直す必要がある。画面の下の金額も、<strong>$7 → $0</strong> に変わる</li>
+                <li><strong>自動入力</strong>: Node の作品は、<strong>言語・Build・Start が自動で入る</strong></li>
+                <li><strong>止まったあとの再開</strong>: 15分以上（約17分）アクセスしなかったあとの<strong>最初のアクセスは、16秒</strong>かかって開いた（公式は「約1分」、画面は「50秒以上」と書く）。<strong>次のアクセスは、1秒未満</strong>。最小のサンプルで1回だけはかった値なので、<strong>作品の大きさで変わる</strong>。「待たされることがある」ことが分かればよい</li>
+                <li><strong>まだ確認できていないこと</strong>: 新規登録直後の画面／Git Provider（GitHub連携）の手順／<strong>公式サンプルでWebSocketが動くか</strong>（公式の説明だけ。先生の別の作品では、つながるのを確認済み）／<strong>Public Git Repository で作ったサービスの Auto-Deploy が、Settings では「On Commit」と出るのに、実際に自動で動くか</strong>（公式は非対応と説明。更新は手動で Deploy する）／学校ネットワークでの表示。<strong>授業中に学生の画面が違っていたら、その画面を優先して、先生に聞く</strong></li>
+              </ul>
+            </details>
+<figure class="vz-fig" aria-labelledby="cap-a14-trouble">
+              <p class="vz-fig-title" id="cap-a14-trouble">うまくいかないとき：症状 → 次の一手</p>
+              <svg class="vz-svg" viewBox="0 0 360 324" role="img" aria-labelledby="a14-trouble-t a14-trouble-d">
+                <title id="a14-trouble-t">うまくいかないとき：症状 → 次の一手</title>
+                <desc id="a14-trouble-d">症状と次の一手。最初のアクセスだけ遅いときは、しばらく使わなかったあとの、無料のインスタンスの再開かもしれないので、待つ（約1分。50秒以上かかることもある）。ずっと遅いままなら、ログと状態を見る。Cannot GET / と出たときは、サーバーは動いているが、/ で画面が返らない。画面があるはずの作品なら、画面のファイルの場所を疑う（下の例）。APIだけの作品なら正常なので、実際の接続先で確かめる。URLが404のときは、画面を持たないAPIだけの作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
+                <rect class="box-white" x="8" y="6" width="150" height="64" rx="10"/>
+                <text class="t-b" x="18" y="43">最初だけ遅い</text>
+                <line class="line" x1="158" y1="38" x2="168" y2="38" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="6" width="182" height="64" rx="10"/>
+                <text class="t-sm" x="180" y="25">しばらく使わなかった後の</text>
+                <text class="t-sm" x="180" y="42">再開なら、待つ（約1分）</text>
+                <text class="t-sm" x="180" y="59">ずっと遅いなら、ログへ</text>
+                <rect class="box-orange box-key" x="8" y="78" width="150" height="64" rx="10"/>
+                <text class="t-b" x="18" y="115">Cannot GET /</text>
+                <line class="line" x1="158" y1="110" x2="168" y2="110" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="78" width="182" height="64" rx="10"/>
+                <text class="t-sm" x="180" y="97">サーバーは動いている。</text>
+                <text class="t-sm" x="180" y="114">/ で画面が返らない。画面の</text>
+                <text class="t-sm" x="180" y="131">作品なら、下の例を読む</text>
+                <rect class="box-white" x="8" y="150" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="180">URLが 404</text>
+                <line class="line" x1="158" y1="175" x2="168" y2="175" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="150" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="170">API だけの作品かも。</text>
+                <text class="t-sm" x="180" y="187">実際の接続先で確かめる</text>
+                <rect class="box-white" x="8" y="208" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="238">Deploy が失敗</text>
+                <line class="line" x1="158" y1="233" x2="168" y2="233" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="208" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="228">ログの最後の文を読む。</text>
+                <text class="t-sm" x="180" y="245">前の版は動き続ける</text>
+                <rect class="box-white" x="8" y="266" width="150" height="50" rx="10"/>
+                <text class="t-b" x="18" y="296">Port scan timeout</text>
+                <line class="line" x1="158" y1="291" x2="168" y2="291" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="170" y="266" width="182" height="50" rx="10"/>
+                <text class="t-sm" x="180" y="286">0.0.0.0 と PORT を</text>
+                <text class="t-sm" x="180" y="303">確認する</text>
+              </svg>
+              <figcaption>出典: Render Docs（Free、Troubleshooting deploys。確認日 2026-12-03）。「Cannot GET /」は、先生が実際の作品で、原因を特定して直し、確認した例です。迷ったら、ログの画面を先生に見せます。</figcaption>
+            </figure>
+            <p><strong>うまくいかなかったとき</strong></p>
+            <ul>
+              <li><strong>失敗したときは、ログの最後</strong>の文を読む。AIエージェントに聞くときは、<strong>関係するエラーの数行だけ</strong>を貼る。貼る前に、<strong>APIキー・パスワード・URLに含まれる秘密・個人情報</strong>が入っていないか<strong>目で確かめ</strong>、あれば消す。迷ったら先生へ（下の「つまずきやすい点」も見る）</li>
+            </ul>
+<details class="vz-more">
+              <summary>「Cannot GET /」と出たとき（Express の作品。実例）</summary>
+              <ul>
+                <li><strong>意味</strong>: Node の Express（フレームワーク）が「<code>/</code> に返すものがない」と答えている。<strong>サーバーは動いている</strong>ので、Deploy succeeded になり、<code>PORT</code> や <code>0.0.0.0</code> の問題ではない</li>
+                <li><strong>よくある原因</strong>: ①画面のファイル（<code>index.html</code> など）を配る設定がない ②<strong>配る設定の場所と、ファイルの実際の場所が違う</strong></li>
+                <li><strong>実例</strong>（先生が、実際の作品で、原因を特定して直し、確認した。2026-12-03）: <code>server.js</code> に <code>express.static("public")</code> と書いてあり、元の構成は <code>public/index.html</code>・<code>public/game.js</code>・<code>public/style.css</code>。ところが GitHub には <code>public</code> フォルダがなく、3つのファイルが<strong>一番上の階層</strong>にあった。<strong>ファイルを1つずつ画面から上げたときに、フォルダの階層が失われた</strong>とみられる。<code>public</code> が無いので、<code>/</code> で返すファイルが無く、<code>Cannot GET /</code> になった。<strong>直す前</strong>は、<code>/</code>・<code>/index.html</code>・<code>/game.js</code> が 404 で、<code>/health</code> だけ 200 だった（サーバーは動いている）。<strong>3つのファイルを <code>public/</code> に移したところ</strong>（GitHub の画面で3回コミット。Render は自動で3回デプロイ）、<code>/</code> で画面が出て、<strong>WebSocket もつながった</strong>（画面の表示は「ONLINE」）</li>
+                <li><strong>見分け方</strong>: GitHub のリポジトリで、①<code>server.js</code> の <code>express.static(…)</code> の中のフォルダ名 ②そのフォルダが<strong>実在するか</strong> ③中に <code>index.html</code> があるか、を見る</li>
+                <li><strong>直し方</strong>（GitHub の画面。公式の手順は <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a>）: ファイルを開いて鉛筆（Edit）→ ファイル名の欄に、<strong>フォルダ名と <code>/</code></strong> を足して（<code>public/index.html</code>）移す → <strong>Commit changes</strong>。残りのファイルも同じようにする → Render で <strong>Manual Deploy → Deploy latest commit</strong></li>
+                <li><strong>勧めない直し方</strong>: <code>server.js</code> を、一番上の階層をそのまま配る形（<code>express.static(__dirname)</code> など）に変える。<code>server.js</code> や <code>package.json</code> まで、<strong>外から読める</strong>ようになる</li>
+                <li><strong>予防</strong>: GitHub の画面で1つずつ上げると、フォルダが崩れやすい。<strong>Codespaces から commit と push で上げる</strong>と、構成は変わらない。上げたあと、<strong>GitHub 上のフォルダ構成が手元と同じか</strong>、目で確かめる（上の確認の5）</li>
+                <li>画面を持たない作品（API や WebSocket だけ）なら、<code>/</code> が <code>Cannot GET /</code> でも正常。<strong>作品が実際に使う接続先</strong>（たとえば <code>/health</code> のような道）で確かめる</li>
+              </ul>
+            </details>
+            <p><strong>公開できたら（時間があれば）</strong></p>
+            <ul>
+              <li>スマホや、隣の人のPCで、公開URLを開いてもらう（<strong>URLは、そのとき見せる人以外へ広げない</strong>）。<strong>マルチプレイなど WebSocket を使う作品は、2台で、1つの操作を実際に行って</strong>確かめる。接続先が <code>localhost</code> のままだと動かない。公開では <strong>wss://</strong> を使うよう、公式が書いている（公式: 「Always use the wss protocol for WebSocket connections over the public internet.」）</li>
+            </ul>
+<details class="vz-more">
+              <summary>つまずきやすい点（公式で確認できたもの。確認日 2026-12-02）</summary>
+              <ul>
+                <li><strong>ポート</strong>: サーバーは、<code>PORT</code>という環境変数のポートで、<code>0.0.0.0</code>に待ち受ける必要がある（既定は10000）。作品のコードが別のポートに固定されていないか、確認する</li>
+                <li><strong>Nodeのバージョン</strong>: 指定しないと、2026-10-21以降に作ったサービスでは、<strong>24.22.1</strong>が使われる（公式）。ローカルと違うと動かないことがあるので、<code>NODE_VERSION</code>か<code>.node-version</code>か<code>package.json</code>の<code>engines</code>で指定する。範囲で指定するときは、<strong>上限を付ける</strong>（公式）</li>
+                <li><strong>失敗したとき</strong>: まず<strong>ログ</strong>を見る（Deploys のページ）。ビルドや起動が失敗しても、<strong>前に成功した版は動き続ける</strong>（公式）。起動の失敗でよくあるのは「Port scan timeout reached」で、<code>0.0.0.0</code>と<code>PORT</code>を確認する</li>
+                <li><strong>ファイルの保存</strong>: 無料のWeb Serviceでは、<strong>ファイルは、再デプロイ・再起動・停止で消えます</strong>。ゲームの記録などをファイルに書く作りは、消えるものとして扱う</li>
+                <li><strong>更新のしかた</strong>: <strong>Public Git Repository</strong>で作ったサービスは、<strong>自動デプロイが使えず、手動で更新</strong>します（公式）。コードを直したら、<strong>サービスの画面の右上の「Manual Deploy」→「Deploy latest commit」</strong>を押す（先生の実機で確認。ほかに「Deploy a specific commit」「Clear build cache & deploy」「Restart service」がある）。<strong>Git Provider</strong>（GitHub連携）で作ると、既定では、pushで自動デプロイ（公式。切ることもできる）</li>
+              </ul>
+            </details>
+<figure class="vz-fig" aria-labelledby="cap-a14-after">
+              <p class="vz-fig-title" id="cap-a14-after">公開したあと：直す → 公開 → 消す</p>
+              <svg class="vz-svg" viewBox="0 0 360 276" role="img" aria-labelledby="a14-after-t a14-after-d">
+                <title id="a14-after-t">公開したあと：直す → 公開 → 消す</title>
+                <desc id="a14-after-d">公開したあとの流れ。1 直して、手元で動かす。2 コミットして、プッシュする。プッシュしていない直しは、公開に入らない。3 サービスの画面の右上の Manual Deploy から、Deploy latest commit を押す。4 URLを開いて確かめる。5 やめるときは、Settings の Delete Web Service で消す。</desc>
+                <rect class="box-white" x="8" y="6" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="24">1 直して、手元で動かす</text>
+                <text class="t-sm" x="22" y="41">動いたことを、人が確かめる</text>
+                <line class="line" x1="180" y1="49" x2="180" y2="59" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="60" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="78">2 コミットして、プッシュ</text>
+                <text class="t-sm" x="22" y="95">プッシュしない直しは、公開に入らない</text>
+                <line class="line" x1="180" y1="103" x2="180" y2="113" marker-end="url(#mk-s)"/>
+                <rect class="box-orange box-key" x="8" y="114" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="132">3 Manual Deploy</text>
+                <text class="t-sm" x="22" y="149">右上「Manual Deploy」→「Deploy latest commit」</text>
+                <line class="line" x1="180" y1="157" x2="180" y2="167" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="168" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="186">4 URLを開いて確かめる</text>
+                <text class="t-sm" x="22" y="203">Live になってから</text>
+                <line class="line" x1="180" y1="211" x2="180" y2="221" marker-end="url(#mk-s)"/>
+                <rect class="box-white" x="8" y="222" width="344" height="42" rx="10"/>
+                <text class="t-b" x="22" y="240">5 やめるとき：消す</text>
+                <text class="t-sm" x="22" y="257">Settings → Delete Web Service</text>
+              </svg>
+              <figcaption>Public Git Repository のサービスは、自動では更新されません（公式）。確実にするため、手動で Deploy します。</figcaption>
+            </figure>
+<details class="vz-more">
+              <summary>公開をやめる・消す（画面の手順。先生が実機で確認、2026-12-03）</summary>
+              <ul>
+                <li><strong>消すと、公開URLは開かなくなる</strong>（404）。<strong>元に戻せない</strong>（画面の説明）。審査や展示のあとなど、<strong>公開が要らなくなったら消す</strong>。公開してよいか迷う作品は、早めに消す</li>
+                <li>手順: 作ったサービスの画面 → 左の <strong>Settings</strong> → いちばん下の <strong>「Delete or suspend」</strong> → <strong>「Delete Web Service」</strong> → 出てきた画面に、<strong>「sudo delete web service ＋サービスの名前」</strong>（画面に赤い字で出る）を<strong>そのまま入力</strong>して、もう一度「Delete Web Service」</li>
+                <li>その隣の <strong>「Suspend Web Service」</strong>は、<strong>止めるだけで、消さない</strong>（画面の名前から。動きは未確認）</li>
+                <li><strong>消す前に、サービスの名前が、自分たちのものか</strong>を確かめる（ほかの人のサービスと間違えない）</li>
+              </ul>
+            </details>
+            <p><strong>Renderを試さない人</strong>（約30分）</p>
+            <ul>
+              <li><strong>自分の個人制作</strong>の、次の一歩を1つ決めて進める（卒業進級制作ではなく、自分の作品）。直したら、<strong>人が確かめる</strong>（画面を開いて、実際に動かす）。進んだ分は、<strong>コミット</strong>する</li>
+            </ul>
+            <p class="lesson-note">コマンド（CLI）でも、Renderの操作はできます。<strong>授業の必須ではありません</strong>。気になる人は、<a href="week12.html">第12回ページ</a>の折りたたみを見てください。</p>
           </div>
         </div>
 
@@ -334,8 +798,8 @@
           <h3>今日の結果を残し、次回を知る</h3>
           <div class="timeline-body">
             <ul>
-              <li><strong>先生のひとこと</strong>（約2分）: 3回目のリハーサルの全体の感想と、次回（第15回）の予定</li>
-              <li><strong>一言メモ</strong>（約4分）: <strong>直す点（または聞いて気づいたこと）</strong>、<strong>今日直した1つ</strong>、<strong>最終審査までにやること</strong>を、一言ずつ。個人情報・パスワードは書かない</li>
+              <li><strong>先生のひとこと</strong>（約2分）: 3回目のリハーサルの全体の感想と、Renderの全体の様子、次回（第15回）の予定</li>
+              <li><strong>一言メモ</strong>（約4分）: <strong>直す点（または聞いて気づいたこと）</strong>、<strong>Renderの結果</strong>（動いた・動かなかったと理由。①〜④だけで終わった人は、<strong>分かったこと・まだ分からないこと</strong>。試さなかったら、<strong>個人制作</strong>で進んだこと）、<strong>最終審査までにやること</strong>を、一言ずつ。個人情報・パスワードは書かない</li>
               <li><strong>コミット・プッシュ</strong>（約2分）: 進んだ分を<strong>コミットして、プッシュ</strong>する。やり方が分からない人は、先生へ</li>
               <li>次回（第15回、約1分）：<a href="../ai-programming-2.html">授業計画一覧</a>を見てください。<strong>次回の第15回は、リハーサルの直しと最終調整</strong>です（授業は全17回。第16回=発表準備、第17回=最終発表会＆総括。内容は先生が知らせます）</li>
               <li>メモが残っているか、最後に確かめて退出（約1分）</li>
@@ -352,7 +816,7 @@
         <div class="lesson-task">
           <span class="lesson-task-badge lesson-task-badge--required">必須</span>
           <div>
-            <strong>今日の一言メモ（直す点、今日直した1つ、最終審査までにやること）を、メモに残す</strong>
+            <strong>今日の一言メモ（直す点、Renderの結果、最終審査までにやること）を、メモに残す</strong>
             <p>次の回の最初に開きます。<strong>個人情報とパスワードは書かない</strong>。</p>
           </div>
         </div>
@@ -367,7 +831,14 @@
           <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
           <div>
             <strong>Renderを試した人は、料金が発生していないか、ダッシュボードで確かめる</strong>
-            <p>Computeが Free のままか、<strong>Upgrade や支払い方法の登録をしていないか</strong>を確認する。<strong>Freeに選び直す前に有料のままだった時間がある人</strong>は、Computeの設定だけでは請求済みの分が分からないので、<strong>ワークスペースの請求（Billing）の画面で、利用状況と請求書</strong>も見る（画面の名前は変わることがある）。分からなければ、次回、先生へ。</p>
+            <p>Computeが Free のままか、<strong>Upgrade や支払い方法の登録をしていないか</strong>を確認する。<strong>Freeに選び直す前に有料のままだった時間がある人</strong>は、Computeの設定だけでは請求済みの分が分からないので、<strong>ワークスペースの請求（Billing）の画面で、利用状況と請求書</strong>も見る（画面の名前は変わることがある）。公開できた人は、<strong>全部の端末で公開ページを閉じて15分ほど待ち</strong>、もう一度開いて、<strong>再び動くまでの時間</strong>をはかる（公式: 約1分）。分からなければ、次回、先生へ。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>公開が要らなくなったら、サービスを消す</strong>
+            <p>公開してよいか迷う作品は、早めに消す。手順は、このページの折りたたみ「公開をやめる・消す」。消す前に、<strong>サービスの名前が自分たちのものか</strong>を確かめる。</p>
           </div>
         </div>
       </div>
@@ -375,12 +846,18 @@
 
     <div class="syllabus-section">
       <h2>参考リンク</h2>
-      <p class="lesson-note">Renderは<strong>公式のページ</strong>です（公式の内容は2026-12-02に確認。リンクの生存は2026-12-16に確認）。内容と画面は、変わることがあります。</p>
+      <p class="lesson-note">Renderは<strong>公式のページ</strong>です（公式の内容は2026-12-02〜03に確認。リンクの生存は2026-12-17に確認）。内容と画面は、変わることがあります。</p>
       <ul>
         <li><a href="https://render.com/docs/free" target="_blank" rel="noopener">Deploy for Free（Render Docs）</a> — 無料のWeb Serviceの制限</li>
+        <li><a href="https://render.com/pricing" target="_blank" rel="noopener">Pricing（Render）</a> — ワークスペースのプラン（Hobby）と、Compute（Free・$7/月）</li>
+        <li><a href="https://render.com/docs/web-services" target="_blank" rel="noopener">Web Services（Render Docs）</a> — Build Command・Start Command・Public Git Repository・ポート</li>
+        <li><a href="https://render.com/docs/deploys" target="_blank" rel="noopener">Deploying on Render（Render Docs）</a> — 自動デプロイと手動デプロイ</li>
+        <li><a href="https://render.com/docs/websocket" target="_blank" rel="noopener">WebSockets on Render（Render Docs）</a></li>
+        <li><a href="https://render.com/docs/cli" target="_blank" rel="noopener">Render CLI（Render Docs）</a> — コマンドでの操作（任意）</li>
+        <li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/moving-a-file-to-a-new-location" target="_blank" rel="noopener">Moving a file to a new location（GitHub Docs）</a> — ファイルをフォルダの中へ移す（Cannot GET / の直し方）</li>
+        <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">About GitHub Pages（GitHub Docs）</a> — 静的なサイトのホスティング</li>
         <li><a href="week13.html#cap-a13-render">第13回 最終審査のリハーサル（5チーム）と、気づきを直す（本サイト）</a> — Renderのつまずきと直し方（図と折りたたみ）</li>
-        <li><a href="week12.html">第12回 最終審査のリハーサルと、Renderで公開してみよう（本サイト）</a> — Renderの手順と、Cannot GET / の実例</li>
-        <li><a href="week11.html">第11回 先輩に聞く：卒業進級制作の最終審査に向けて（本サイト）</a></li>
+        <li><a href="week12.html">第12回 最終審査のリハーサルと、Renderで公開してみよう（本サイト）</a> — Renderの手順（CLIを含む）と、Cannot GET / の実例</li>
         <li><a href="week10.html">第10回 進級制作に小さな改善を加える①（本サイト）</a> — 小さく頼み、人が確かめる</li>
       </ul>
     </div>
