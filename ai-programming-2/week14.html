@@ -423,10 +423,10 @@
               <figcaption>たとえは、<a href="../autumn-intensive/day02.html">秋の集中講座 Day2</a>と同じです（この授業用のたとえ）。</figcaption>
             </figure>
             <ul>
-              <li><strong>何ができるか</strong>（公式）: WebSocket APIは、<strong>ブラウザとサーバーの、双方向の通信</strong>を開く。<strong>返事を取りに、何度も問い合わせる（ポーリング）必要なしに</strong>、メッセージを送ったり受け取ったりできる（MDN）。ブラウザでは、<code>new WebSocket(URL)</code>でつなぎ、<code>send</code>で送り、<code>message</code>のイベントで受け取る</li>
+              <li><strong>何ができるか</strong>（公式）: WebSocket APIは、<strong>ブラウザとサーバーの、双方向の通信</strong>を開く。<strong>返事を取りに、何度も問い合わせる（ポーリング）必要なしに</strong>、メッセージを送ったり受け取ったりできる（MDN）。ブラウザでは、<code>new WebSocket(URL)</code>でつなぎ、<code>send</code>で送り、<code>message</code>のイベントで受け取る。<strong>つながるまでには少し時間がかかる</strong>ので、<strong>最初の<code>send</code>は、<code>open</code>のイベントが来てから</strong>にする（つながる前に送ると、エラーになる）</li>
               <li><strong>便利になること</strong>: ①<strong>サーバーから先に知らせられる</strong>ので、相手の動きが<strong>すぐ</strong>画面に出る（対戦ゲーム）②<strong>問い合わせの無駄</strong>が減る ③<strong>1本の線で、送る・受けるが両方</strong>できる。Renderの公式は、<strong>チャット・株価などのダッシュボード・AIの音声アシスタント</strong>が、よく使われる例だと書いている</li>
               <li><strong>古い技術ではありません</strong>: 主要なブラウザで、<strong>2015年7月から</strong>使える（MDN）</li>
-              <li><strong>対戦ゲームの作り</strong>: <strong>サーバーが、同じ部屋の人どうしのメッセージを中継</strong>する（<a href="../autumn-intensive/day02.html">集中講座のbattle-base</a>と同じ考え方）。だから、<strong>サーバーを動かし続ける場所</strong>＝Renderが必要になる。<strong>GitHub Pagesは静的なファイル用</strong>なので、サーバー側のWebSocketは置けない</li>
+              <li><strong>対戦ゲームの作り</strong>: <strong>サーバーが、同じ部屋の人どうしのメッセージを中継</strong>する（<a href="../autumn-intensive/day02.html">集中講座のbattle-base</a>と同じ考え方）。だから、<strong>サーバーを動かし続ける場所</strong>が要る。集中講座では、<strong>Codespacesの中</strong>で動かした。<strong>今回は、公開して、ほかの人も遊べるようにする</strong>ために、Renderを使う（<strong>Renderは、この授業が選んだ場所</strong>で、WebSocketの必須条件ではありません）。<strong>GitHub Pagesは静的なファイル用</strong>なので、サーバー側のWebSocketは置けない</li>
             </ul>
             <figure class="vz-fig" aria-labelledby="cap-a14-wsc">
               <p class="vz-fig-title" id="cap-a14-wsc">線は切れることがある：3つの備え</p>
