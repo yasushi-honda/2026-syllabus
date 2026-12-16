@@ -339,7 +339,7 @@
               <p class="vz-fig-title" id="cap-a14-vs">GitHub Pages と Render の違い</p>
               <svg class="vz-svg" viewBox="0 0 360 184" role="img" aria-labelledby="a14-vs-t a14-vs-d">
                 <title id="a14-vs-t">GitHub Pages と Render の違い</title>
-                <desc id="a14-vs-d">GitHub Pagesは、HTML、CSS、JavaScriptのファイルをそのまま見せる、静的な公開。Renderは、サーバーも動かせる。Nodeの作品を試せる。WebSocketは、公式の説明に出てくるが、動くかは実機では未確認。どちらが上ということではなく、作品に合う方を選ぶ。</desc>
+                <desc id="a14-vs-d">GitHub Pagesは、HTML、CSS、JavaScriptのファイルをそのまま見せる、静的な公開。Renderは、サーバーも動かせる。Nodeの作品を試せる。WebSocketは、公式の説明に出てくる。公式サンプルでは未確認だが、先生の別の作品では、直したあとにつながることを確認した（下のCannot GET /の実例）。どちらが上ということではなく、作品に合う方を選ぶ。</desc>
                 <rect class="box-white" x="8" y="6" width="168" height="120" rx="10"/>
                 <text class="t-b" x="20" y="28">GitHub Pages</text>
                 <text class="t-sm" x="20" y="50">HTML・CSS・JSの</text>
@@ -359,7 +359,7 @@
             </figure>
             <ul>
               <li><strong>GitHub Pages</strong>は、HTML・CSS・JavaScriptの<strong>静的なファイル</strong>を見せる公開（GitHub Docs）。<strong>サーバー側のプログラム</strong>（NodeやWebSocketのサーバー）は、Pagesの上では動かせない</li>
-              <li><strong>Render</strong>は、サーバーも動かして公開できるサービス（<strong>Web Service</strong>）。公式のFreeの説明にも、WebSocketが出てくる（止まる条件・再起動の条件。<strong>実際に動くかは、先生の実機では未確認</strong>）。公開すると、<code>onrender.com</code>のURLができる</li>
+              <li><strong>Render</strong>は、サーバーも動かして公開できるサービス（<strong>Web Service</strong>）。公式のFreeの説明にも、WebSocketが出てくる（止まる条件・再起動の条件。<strong>公式サンプルでは未確認。先生の別の作品では、直したあとにつながった</strong>（下の「Cannot GET /」の実例）。<strong>自分の作品で動くかは、2台で確かめる</strong>）。公開すると、<code>onrender.com</code>のURLができる</li>
               <li>「作品がサーバーを必要とするか」を、自分で確かめる。<strong>必要でないなら、無理に使わなくてよい</strong>（このシラバスのページも、GitHub Pagesで公開している）</li>
             </ul>
 <figure class="vz-fig" aria-labelledby="cap-a14-fork">
@@ -491,7 +491,7 @@
 
             <p><strong>⑤ 試す人：動く作りの確認</strong>（約12分）</p>
             <ul>
-              <li>下の<strong>6つ</strong>を、自分の作品で確かめる。<strong>1つでも「いいえ」なら、先に進まず、先生へ</strong></li>
+              <li>下の<strong>6つ</strong>を、自分の作品で確かめる。<strong>1つでも「いいえ」なら、先に進まず、先生へ</strong>。<strong>2の「公開」が必要なのは、Public Git Repository（URLを貼る方法）のとき</strong>だけ。<strong>非公開のリポジトリは、Git Provider（GitHub連携）で進められる</strong>（公式）ので、先生と一緒にその方法を選ぶ。<strong>非公開を公開に変えない</strong></li>
               <li><strong>アカウントは、自分のものを使う</strong>（人と共有しない）。無料の時間（月750時間）は、<strong>ワークスペース全体で共通</strong>（公式）。パスワードは、だれにも教えない</li>
             </ul>
 <figure class="vz-fig" aria-labelledby="cap-a14-ready">
@@ -630,11 +630,11 @@
             </figure>
 <figure style="margin:1.4rem 0">
               <a href="images/week12-render-10.jpg" target="_blank" rel="noopener"><img src="images/week12-render-10.jpg" alt="設定の画面の上半分。Name、Project、Language、Branch、Regionの欄がある。注釈で、Projectは「なし」、Languageは「Node」、Branchは「main」、Regionは「Singapore」と書かれている。リポジトリ名は黒い四角で隠してある。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
-              <figcaption><strong>手順 10　設定（1）</strong><br><strong>Name</strong>、<strong>Project</strong>=なし、<strong>Language</strong>=Node（この画像の学生の画面。<strong>Language は、自分の作品の言語に合わせる</strong>。リポジトリを調べて自動で選ばれ、<strong>人によって違う</strong>）、<strong>Branch</strong>=main、<strong>Region</strong>=Singapore（学生の画面。選べるのは Oregon・Ohio・Virginia・Frankfurt・Singapore。<strong>作成後は変えられない</strong>と公式にある）。Regionは自分の画面で確認する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+              <figcaption><strong>手順 10　設定（1）</strong><br><strong>Name</strong>、<strong>Project</strong>=なし、<strong>Language</strong>=Node（この画像の学生の画面。<strong>Language は、自分の作品の言語に合わせる</strong>。リポジトリを調べて自動で選ばれ、<strong>人によって違う</strong>。<strong>次の画像11のコマンドは Go 用に見え、この画像の Node と合っていない</strong>。同じ画面か、あとで直したのかは未確認。<strong>自分の画面では、Language と Build・Start が合っているか</strong>を確かめる）、<strong>Branch</strong>=main、<strong>Region</strong>=Singapore（学生の画面。選べるのは Oregon・Ohio・Virginia・Frankfurt・Singapore。<strong>作成後は変えられない</strong>と公式にある）。Regionは自分の画面で確認する<br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
 <figure style="margin:1.4rem 0">
               <a href="images/week12-render-11.jpg" target="_blank" rel="noopener"><img src="images/week12-render-11.jpg" alt="設定の画面の下半分。Root Directoryは注釈で「なし」。Start Commandの欄に注釈で「同じ文字を書く（ランダム）」。Computeの欄では、月0ドルのFreeの行がオレンジの枠で囲まれ、「これを選ぶ」と書かれている。初めは月7ドルの行が選ばれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
-              <figcaption><strong>手順 11　設定（2）：Compute</strong><br><strong>Compute は、$0 / month の Free を選ぶ</strong>（学生の画面では、初めは <strong>$7 / month</strong> が選ばれていた）。Build Command・Start Command の欄は、<strong>リポジトリを調べて自動で入る</strong>（2026-12-03の実機で、Nodeの公式サンプルでは <code>yarn install --frozen-lockfile</code>／<code>yarn start</code> が入った）。<strong>自動入力は、あくまで便利な下書き</strong>で、合っている保証はない。<strong>Build Command と Start Command を、別々に</strong>、自分の作品の実際の手順と見比べる（Nodeの作品なら、<code>package.json</code>の<code>scripts</code>や、READMEの手順と同じか。公式の例: <code>npm install</code>／<code>npm start</code>）。<strong>欄が空のときや、薄い文字だけのとき</strong>（薄い文字は<strong>入力例で、値ではない</strong>）は、<strong>道具に聞いて確かめた自分のコマンドを、自分で書き入れる</strong>。<strong>画面下の金額が <code>$0 / month</code> になったことも確かめる</strong><br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
+              <figcaption><strong>手順 11　設定（2）：Compute</strong><br><strong>Compute は、$0 / month の Free を選ぶ</strong>（学生の画面では、初めは <strong>$7 / month</strong> が選ばれていた）。Build Command・Start Command の欄は、<strong>リポジトリを調べて自動で入る</strong>（2026-12-03の実機で、Nodeの公式サンプルでは <code>yarn install --frozen-lockfile</code>／<code>yarn start</code> が入った）。<strong>自動入力は、あくまで便利な下書き</strong>で、合っている保証はない。<strong>Build Command と Start Command を、別々に</strong>、自分の作品の実際の手順と見比べる（Nodeの作品なら、<code>package.json</code>の<code>scripts</code>や、READMEの手順と同じか。公式の例: <code>npm install</code>／<code>npm start</code>）。画像の注釈「同じ文字を書く（ランダム）」は、<strong>Start Command に、Build Command の <code>-o</code> で付けた名前と同じ文字を書く</strong>（Goの作品の場合）という意味だと<strong>推測</strong>しているが、<strong>未確認</strong>（Nodeでは自動で入る）。この画像の Build Command は<strong>Go用</strong>で、Start Command の欄は<strong>空で薄い文字（入力例）だけ</strong>に見える。<strong>欄が空のときや、薄い文字だけのとき</strong>（薄い文字は<strong>入力例で、値ではない</strong>）は、<strong>道具に聞いて確かめた自分のコマンドを、自分で書き入れる</strong>。<strong>画面下の金額が <code>$0 / month</code> になったことも確かめる</strong><br><span style="font-size:0.85em">（画像を押すと、大きく開きます）</span></figcaption>
             </figure>
 <figure style="margin:1.4rem 0">
               <a href="images/week12-render-12.jpg" target="_blank" rel="noopener"><img src="images/week12-render-12.jpg" alt="設定の最後。Environment Variablesの欄は、注釈で「なし」。左下の「Deploy web service」のボタンがオレンジの枠で囲まれ、「できたら押す」と書かれている。" style="width:100%;height:auto;border:1px solid #d8d2c4;border-radius:8px" loading="lazy"></a>
@@ -672,14 +672,14 @@
                 <li><strong>Compute</strong>: 初期値は <strong>$7 / month</strong> で、Free（<strong>$0 / month</strong>）に選び直す必要がある。画面の下の金額も、<strong>$7 → $0</strong> に変わる</li>
                 <li><strong>自動入力</strong>: Node の作品は、<strong>言語・Build・Start が自動で入る</strong></li>
                 <li><strong>止まったあとの再開</strong>: 15分以上（約17分）アクセスしなかったあとの<strong>最初のアクセスは、16秒</strong>かかって開いた（公式は「約1分」、画面は「50秒以上」と書く）。<strong>次のアクセスは、1秒未満</strong>。最小のサンプルで1回だけはかった値なので、<strong>作品の大きさで変わる</strong>。「待たされることがある」ことが分かればよい</li>
-                <li><strong>まだ確認できていないこと</strong>: 新規登録直後の画面／Git Provider（GitHub連携）の手順／<strong>WebSocketを使う作品が動くか</strong>（公式の説明だけ）／<strong>Public Git Repository で作ったサービスの Auto-Deploy が、Settings では「On Commit」と出るのに、実際に自動で動くか</strong>（公式は非対応と説明。更新は手動で Deploy する）／学校ネットワークでの表示。<strong>授業中に学生の画面が違っていたら、その画面を優先して、先生に聞く</strong></li>
+                <li><strong>まだ確認できていないこと</strong>: 新規登録直後の画面／Git Provider（GitHub連携）の手順／<strong>公式サンプルでWebSocketが動くか</strong>（公式の説明だけ。先生の別の作品では、つながるのを確認済み）／<strong>Public Git Repository で作ったサービスの Auto-Deploy が、Settings では「On Commit」と出るのに、実際に自動で動くか</strong>（公式は非対応と説明。更新は手動で Deploy する）／学校ネットワークでの表示。<strong>授業中に学生の画面が違っていたら、その画面を優先して、先生に聞く</strong></li>
               </ul>
             </details>
 <figure class="vz-fig" aria-labelledby="cap-a14-trouble">
               <p class="vz-fig-title" id="cap-a14-trouble">うまくいかないとき：症状 → 次の一手</p>
               <svg class="vz-svg" viewBox="0 0 360 324" role="img" aria-labelledby="a14-trouble-t a14-trouble-d">
                 <title id="a14-trouble-t">うまくいかないとき：症状 → 次の一手</title>
-                <desc id="a14-trouble-d">症状と次の一手。最初のアクセスだけ遅いときは、しばらく使わなかったあとの、無料のインスタンスの再開かもしれないので、待つ（約1分。50秒以上かかることもある）。ずっと遅いままなら、ログと状態を見る。Cannot GET / と出たときは、サーバーは動いているが、/ で返す画面のファイルがない。下の例を読む。URLが404のときは、画面を持たないAPIだけの作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
+                <desc id="a14-trouble-d">症状と次の一手。最初のアクセスだけ遅いときは、しばらく使わなかったあとの、無料のインスタンスの再開かもしれないので、待つ（約1分。50秒以上かかることもある）。ずっと遅いままなら、ログと状態を見る。Cannot GET / と出たときは、サーバーは動いているが、/ で画面が返らない。画面があるはずの作品なら、画面のファイルの場所を疑う（下の例）。APIだけの作品なら正常なので、実際の接続先で確かめる。URLが404のときは、画面を持たないAPIだけの作品かもしれないので、実際の接続先で確かめる。Deployが失敗したときは、ログの最後の文を読む。前に成功した版は動き続ける。Port scan timeout と出たときは、0.0.0.0 と PORT を確認する。</desc>
                 <rect class="box-white" x="8" y="6" width="150" height="64" rx="10"/>
                 <text class="t-b" x="18" y="43">最初だけ遅い</text>
                 <line class="line" x1="158" y1="38" x2="168" y2="38" marker-end="url(#mk-s)"/>
@@ -692,8 +692,8 @@
                 <line class="line" x1="158" y1="110" x2="168" y2="110" marker-end="url(#mk-s)"/>
                 <rect class="box-white" x="170" y="78" width="182" height="64" rx="10"/>
                 <text class="t-sm" x="180" y="97">サーバーは動いている。</text>
-                <text class="t-sm" x="180" y="114">/ で返す画面のファイルが</text>
-                <text class="t-sm" x="180" y="131">ない。下の例を読む</text>
+                <text class="t-sm" x="180" y="114">/ で画面が返らない。画面の</text>
+                <text class="t-sm" x="180" y="131">作品なら、下の例を読む</text>
                 <rect class="box-white" x="8" y="150" width="150" height="50" rx="10"/>
                 <text class="t-b" x="18" y="180">URLが 404</text>
                 <line class="line" x1="158" y1="175" x2="168" y2="175" marker-end="url(#mk-s)"/>
