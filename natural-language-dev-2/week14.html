@@ -164,7 +164,7 @@
               <figcaption>出典: <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2026</a>（確認日 2026-12-16）。番号は<strong>2026版</strong>のもの。2025版では Excessive Agency は LLM06 で、<strong>版が変わると番号も変わる</strong>。別の文書「Agentic Applications」とは別のものです。</figcaption>
             </figure>
             <ul>
-              <li>ここで見るのは、<strong>用語の暗記ではなく、「自分の制作のどこに当たるか」</strong>。例: <strong>Excessive Agency</strong>＝AIエージェントに、消せる・送れる・お金が動く権限を渡しすぎていないか／<strong>Improper Output Handling</strong>＝AIが書いたものを、確かめずにそのまま使っていないか</li>
+              <li>ここで見るのは、<strong>用語の暗記ではなく、「自分の制作のどこに当たるか」</strong>。例: <strong>Excessive Agency</strong>＝AIエージェントに、消せる・送れる・お金が動く権限を渡しすぎていないか／<strong>Improper Output Handling</strong>＝<strong>アプリが動いているとき</strong>、AIの出力を、確かめずに次の処理（画面への表示・SQL・コマンド）へ渡していないか（例: AIの返答をそのままHTMLに埋め込まず、文字として表示する）。<strong>開発中にAIが書いたコードを人が動かして確かめる</strong>こと（項目③）とは<strong>別の話</strong></li>
               <li>OWASPは<strong>セキュリティの国際的な非営利のコミュニティ</strong>。公式のリスクの一覧で、<strong>法律ではない</strong></li>
             </ul>
 
@@ -241,7 +241,7 @@
               <li><strong>② 入力の扱い</strong>: 画面から入った値を、<strong>文字列をつなげて</strong>SQLにしていないか。D1なら <code>prepare(…).bind(値)</code> で渡す（公式: 「prevents SQL injection attacks」）。<strong>AIに送る情報は、必要最小限</strong>にする</li>
               <li><strong>③ AIの出力を、人が確かめる</strong>: AIが書いたコードを、<strong>人が実際に動かして</strong>確かめたか。「動いたはず」で終えていないか</li>
               <li><strong>④ 個人情報をDB・プロンプトに入れない</strong>: 名前・連絡先など、<strong>本物の個人情報</strong>を、データベースにも、AIへの頼みにも入れていないか。授業中の確認は<strong>ダミーデータ</strong>で行う</li>
-              <li><strong>⑤ 公開範囲</strong>: 先に、<strong>「誰に見せる想定か」を一言書く</strong>。そのうえで、<strong>自分の作品の公開URL</strong>を、ログインしていない状態（別のブラウザや、ゲストの窓）で開いて、<strong>実際に何が見えるか</strong>を照合する。<strong>確かめるのは、自分の作品の公開URLだけ</strong>。他の人のURLは試さない</li>
+              <li><strong>⑤ 公開範囲</strong>: 先に、<strong>「誰に見せる想定か」を一言書く</strong>。そのうえで、<strong>自分の作品の公開URL</strong>を、ログインしていない状態（別のブラウザや、ゲストの窓）で開いて、<strong>実際に何が見えるか</strong>を照合する。<strong>限られた人だけに見せる作品</strong>は、「ログインしていない人に見えない」だけでは足りない。<strong>許可された人と、許可されていない人（別のアカウント）の両方</strong>で確かめる。両方できないときは「未確認」にする。<strong>確かめるのは、自分の作品の公開URLだけ</strong>。他の人のURLは試さない</li>
               <li><strong>⑥ 無料枠と上限を知っている</strong>: 使っているサービスの無料枠と上限を、<strong>公式の画面や文書で</strong>確かめたか（Cloudflareの数字は<a href="week12.html">第12回</a>に載せた。変わることがあるので、公式で確認する）</li>
               <li><strong>⑦ エラーのログを見られる</strong>: 動かなかったとき、<strong>エラーの文を、どこで見るか</strong>を知っているか（ローカルの端末の表示、サービスのログ画面など）</li>
               <li><strong>⑧ AIエージェントに与える権限を絞る</strong>: AIエージェントに、<strong>ファイルの削除・外部への送信・お金が動く操作</strong>を、確認なしでさせていないか。<strong>「常に許可」にしていないか</strong>、操作のたびに確認が出る設定か、見る</li>
@@ -250,7 +250,7 @@
             <p><strong>点検する</strong>（約30分）</p>
             <ul>
               <li>自分のリポジトリを開いて、<strong>8項目を上から</strong>、◎△✕・対象外・未確認でメモする（ノートか、メモ帳に表を書く）。確かめられない項目は、<strong>「未確認」と書いて、そのままにしてよい</strong></li>
-              <li>AIエージェントに点検を手伝わせてもよい。そのときは、<strong>関係するファイルの名前と、確かめてほしい項目だけ</strong>を渡す。<strong>鍵・パスワード・個人情報の実物は貼らない</strong>。AIの答えは<strong>人が実際のファイルで確かめる</strong>（項目③と同じ）</li>
+              <li><strong>鍵・個人情報が入りうるファイル（<code>.env</code>、<code>.dev.vars</code>、データの書き出しなど）は、まず自分の目で確かめる</strong>。リポジトリにつながったAIエージェントは、<strong>名前だけ渡しても、ファイルを自分で開けて読める</strong>ので、実物が入ったファイルがある場所では、点検を任せない。AIに手伝わせるなら、<strong>実物を消した写し・抜粋</strong>だけを渡し、AIの答えは<strong>人が実際のファイルで確かめる</strong>（項目③と同じ）</li>
               <li>先生が席をまわる。<strong>先生は、学生の鍵や個人情報の中身を見に行きません</strong>。「どの項目に◎△✕をつけたか」を聞くだけ</li>
             </ul>
           </div>
@@ -299,11 +299,11 @@
               <li>✕と△から、<strong>影響が大きいもの1つ</strong>を選ぶ。<strong>鍵・トークンがコードに入っていた（①が✕）</strong>ときは、それを最優先にする（下の囲み）</li>
               <li>直し方の例（道具に依存しない言い方）: ①鍵を、コードから<strong>環境の設定（secret）に移す</strong>／②SQLを、<strong>値を別に渡す書き方（bind）</strong>に直す／③AIの出力を<strong>動かして確かめる手順</strong>を、READMEに1行書く／⑧AIエージェントの設定を、<strong>操作のたびに確認が出る</strong>形に戻す</li>
               <li>AIエージェントに頼むときは、<a href="week08.html">第8回</a>の型で、<strong>小さく頼み、出てきたものは人が実際に動かして確かめる</strong></li>
-              <li><strong>動かして確かめるのは、ローカル（自分のPC・Codespaces）で、ダミーデータで</strong>。<strong>本物の公開先のデータベースには、つながない</strong>。ローカル用のデータベース（例: <code>wrangler dev</code> のローカルのD1）や、仮の値を使う</li>
+              <li><strong>動かして確かめるのは、ローカル（自分のPC・Codespaces）で、ダミーデータで</strong>。<strong>本物の公開先のデータベースには、つながない</strong>。ローカル用のデータベース（例: <code>wrangler dev</code> のローカルのD1）や、仮の値を使う。<strong>動かす前に、使うデータベースの設定が、ローカルのものか</strong>を確かめる（Wranglerの設定で、D1の接続が<strong>本番につながる設定（<code>remote</code>）になっていると、<code>wrangler dev</code> でも本番のデータを書き換えうる</strong>）。<strong>ローカルと確認できないときは、書き込みを伴う動作はせず</strong>、「未確認」とメモする</li>
             </ul>
             <div class="lesson-tip">
               <strong>鍵・個人情報が見つかったとき（すべての人に共通）</strong><br>
-              ①<strong>まず、共有とプッシュを止める</strong>。②<strong>プッシュ予定のコミット（まだ送っていない履歴）</strong>にも入っていないか、見る。③すでに<strong>公開してしまっていたら</strong>、中身を見せずに、先生へ知らせる。④公開してしまった鍵は、<strong>コードから消すだけでは足りません</strong>。履歴に残るので、<strong>先に、その鍵を失効・再発行</strong>する（GitHub公式: 秘密の値は「まず失効または再発行」。そのあとなら、通常は履歴の書き換えは要らない。確認日 2026-12-16）。⑤GitHubの<strong>プッシュ保護（push protection）</strong>が、秘密の値を見つけて<strong>プッシュを止めたときは、プッシュせずに</strong>先生を呼ぶ。<br>
+              ①<strong>まず、共有とプッシュを止める</strong>。②<strong>プッシュ予定のコミット（まだ送っていない履歴）</strong>にも入っていないか、見る。<strong>1つでも入っていたら、すべての該当コミットがきれいになるまで、プッシュしない</strong>（授業はローカルで終えてよい。先生を呼ぶ）。③すでに<strong>公開してしまっていたら</strong>、中身を見せずに、先生へ知らせる。④公開してしまった鍵は、<strong>コードから消すだけでは足りません</strong>。履歴に残るので、<strong>先に、その鍵を失効・再発行</strong>する（GitHub公式: 秘密の値は「まず失効または再発行」。そのあとなら、通常は履歴の書き換えは要らない。確認日 2026-12-16）。⑤GitHubの<strong>プッシュ保護（push protection）</strong>が、秘密の値を見つけて<strong>プッシュを止めたときは、プッシュせずに</strong>先生を呼ぶ。<br>
               <strong>先生は、学生の鍵の中身を見に行きません</strong>。失効・再発行の操作は、本人がサービスの画面で行います。
             </div>
           </div>
@@ -318,7 +318,7 @@
           <div class="timeline-body">
             <ul>
               <li><strong>確かめる・仕上げる</strong>（約22分）: 直したものを、<strong>ダミーデータで動かして</strong>確かめる。ほかの項目を直したい人は、続けてよい</li>
-              <li><strong>完了の目安</strong>: ①ローカルでの修正 ②ダミーデータでの確認 ③結果の一言メモ。<strong>動かせなかったときは、「確認できた範囲」と「未確認の範囲」をメモすれば完了</strong>です</li>
+              <li><strong>完了の目安</strong>: ①ローカルでの修正 ②ダミーデータでの確認 ③結果の一言メモ。<strong>動かせなかったときは、「確認できた範囲」と「未確認の範囲」をメモすれば完了</strong>です。<strong>✕も△も見つからなかった人</strong>は、◎にした項目から<strong>1つ、その証拠</strong>（何を見て◎と判断したか）を書くか、<strong>「未確認」の項目を1つ選び、確かめ方を書けば</strong>完了です</li>
               <li><strong>プッシュについて</strong>: プッシュは、<strong>公開先と、自動デプロイの設定を、自分で確かめられた場合に限る</strong>。Cloudflare Workers Buildsは、<strong>本番ブランチへのコミットで本番ビルドが動く</strong>（公式、確認日 2026-12-16）。<strong>確かめられないときは、プッシュせずに、ローカルのまま</strong>授業を終えてよい。<code>wrangler secret put</code> は<strong>実行した瞬間に、新しいバージョンが本番にデプロイされる</strong>（公式）ので、<strong>今日は授業中に実行せず</strong>、やり方を知るまでにとどめる</li>
               <li><strong>任意の見せ合い</strong>（約8分、できる人だけ）: 隣の人に、<strong>点検で何が見つかり、何を直したか</strong>を、<strong>説明か、コードの一部</strong>で一言話す。<strong>画面全体は映さず</strong>、<strong>実際のデータ・鍵は見せない</strong>。結果の良し悪しを比べない</li>
             </ul>
@@ -335,7 +335,7 @@
             <ul>
               <li><strong>先生のひとこと</strong>（約2分）: 責任あるAI開発を、「作ったものを人に渡す前の点検」としてまとめる</li>
               <li><strong>一言メモ</strong>（約5分）: ①点検で、◎だった項目・✕か△だった項目 ②今日直した1つと、<strong>確かめた範囲・未確認の範囲</strong> ③残りの課題。<strong>鍵・パスワード・個人情報は書かない</strong></li>
-              <li><strong>コミット・プッシュ</strong>（約2分）: 上の条件を満たす人だけ。<strong>鍵・個人情報が入っていないか、コミットの前に、変更内容を目で確かめる</strong></li>
+              <li><strong>コミット・プッシュ</strong>（約2分）: 上の条件を満たす人だけ。<strong>鍵・個人情報が入っていないか、コミットの前に変更内容を、プッシュの前に送る予定のコミットすべてを、目で確かめる</strong></li>
               <li>次回（第15回、約1分）：<a href="../natural-language-dev-2.html">授業計画一覧</a>を見てください。授業計画の第15回以降は、授業後に先生が見直します</li>
             </ul>
           </div>
