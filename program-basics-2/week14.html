@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14回 仕上げ①：作品の見直しと残課題の解消 | プログラム基礎 II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=27">
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <!-- 公式情報確認: 2026-12-21（外部サービスの事実・操作手順は扱わない。参考リンクのMDN「console」とChrome DevTools「Consoleの概要」の生存を2026-12-21に再確認。①「症状→予想→確かめる→直す」は第7回・第13回の再掲。②「残課題の現在地の3つ」「磨き込みの3つの問い」「初めて見る人テスト」「安心な状態の5点」は授業用の整理で、公式の分類ではない。③第13回の授業結果・学生がplan.mdに書いた残課題の中身は未把握。④年明けの授業再開日は未定で、ページには書かない（先生が知らせる）。⑤Codespacesの保存期間など、外部サービスの保持期間は扱わない） -->
+  <header class="page-header page-header--blue">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">シラバス一覧</a>
+        <span>/</span>
+        <a href="../program-basics-2.html">プログラム基礎 II</a>
+        <span>/</span>
+        <span>第14回</span>
+      </nav>
+      <div class="page-title-area">
+        <div>
+          <h1 class="page-title">仕上げ①：作品の見直しと残課題の解消</h1>
+          <div class="page-meta-badges">
+            <span class="page-badge">Week 14</span>
+            <span class="page-badge">火曜 1・2限</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container syllabus-content theme-blue">
+
+    <!-- 図解の矢印の部品（画面には表示されない） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mk-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d5a73"/></marker>
+      </defs>
+    </svg>
+
+    <div class="qr-box qr-box--pc">
+      <a class="qr-box__zoom" href="qr/week14-page.svg" target="_blank" rel="noopener" aria-label="QRコードを大きく表示する">
+        <img class="qr-box__img" src="qr/week14-page.svg" alt="この第14回のページを開くQRコード。スマートフォンのカメラで読み取ると、このページが開く。" width="180" height="180">
+      </a>
+      <div class="qr-box__body">
+        <p class="qr-box__heading">📱 スマホで開く</p>
+        <p class="qr-box__text">教室の画面を見ながら、自分のスマートフォンで、このページを開けます。スマートフォンの<strong>カメラ</strong>で、このQRコードを読み取ってください。QRコードを押すと、大きく表示されます。</p>
+      </div>
+    </div>
+
+    <div class="lesson-overview">
+      <div class="lesson-overview-grid">
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">テーマ</div>
+          <div class="lesson-overview-value">第13回で直せなかった<strong>残課題</strong>か、<strong>見せたい1つの磨き込み</strong>のどちらかを選んで進める。<strong>初めて見る人</strong>に公開URLを触ってもらい、迷った所を聞く。<strong>今年最後の授業</strong>なので、冬休みに入る前に、作品を<strong>いったん安心な状態</strong>にして、<code>plan.md</code>に<strong>年明けの最初にやること</strong>を残す。</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">キーワード</div>
+          <div class="lesson-overview-value">残課題の現在地 / 磨き込み / 初めて見る人テスト / 症状→予想→確かめる→直す / 公開前の4つの点検 / 安心な状態 / 年明けの最初にやること</div>
+        </div>
+        <div class="lesson-overview-card">
+          <div class="lesson-overview-label">必要な準備</div>
+          <div class="lesson-overview-value">第13回までに作った<strong><code>game.html</code>（EC班は<code>shop.html</code>）</strong>と<strong><code>plan.md</code></strong>（第13回の記録、第16回の欄の「見せる1つ」）。第13回に<code>push</code>していない人は、先に<code>commit</code>・<code>push</code>しておく。自分のスマートフォン（なくてもよい。DevToolsの幅375で代わりにする）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>この回のゴール</h2>
+      <ul>
+        <li><code>plan.md</code>の第13回の記録を見て、残課題を<strong>直った／まだ残る／新しく見つけた</strong>の3つに分け、<strong>今日の1つ</strong>を決められる</li>
+        <li>選んだ1つを、<strong>症状→予想→確かめる→直す</strong>（残課題）か、<strong>何を・誰が・どう確かめる</strong>（磨き込み）の順に、<strong>小さく1つだけ</strong>進められる</li>
+        <li>初めて見る人に公開URLを触ってもらい、<strong>迷った所を聞いて</strong>、<code>plan.md</code>に書ける</li>
+        <li>冬休みに入る前の<strong>安心な状態</strong>（公開前の4つの点検が済み、公開URLで動き、<code>push</code>済み）にできる</li>
+        <li><code>plan.md</code>に<strong>年明けの最初にやること</strong>を書き、<strong>見せる1つ</strong>を決め直せる</li>
+      </ul>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>授業の流れ</h2>
+      <p class="lesson-note">2コマ連続（90分 + 90分 = 計180分）。途中休憩あり。</p>
+
+      <figure class="vz-fig" aria-labelledby="cap-w14-map">
+        <p class="vz-fig-title" id="cap-w14-map">今日の地図</p>
+        <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="w14-map-t w14-map-d">
+          <title id="w14-map-t">今日の地図</title>
+          <desc id="w14-map-d">1 残課題の現在地を3つに分けて、今日の1つを決める（40分）。2 選んだ1つを小さく進める（50分）。3 初めて見る人に触ってもらい、迷った所を直す（50分）。4 冬休み前に安心な状態にして、plan.mdに年明けの最初にやることを書く（30分）。5 次回予告と振り返り（10分）。休憩は2と3のあいだ。</desc>
+          <rect class="box-blue" x="8" y="8" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="28">① 現在地を分けて、今日の1つを決める</text>
+          <text class="t-sm" x="22" y="46">1限前半。直す／磨くのどちらか</text>
+          <line class="line" x1="180" y1="58" x2="180" y2="66" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="68" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="88">② 選んだ1つを、小さく進める</text>
+          <text class="t-sm" x="22" y="106">1限後半。予想を先に書く・確かめるのは3回まで</text>
+          <line class="line" x1="180" y1="118" x2="180" y2="126" marker-end="url(#mk-s)"/>
+          <rect class="box-white box-key" x="8" y="128" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="148">③ 初めて見る人に触ってもらう</text>
+          <text class="t-sm" x="22" y="166">2限前半。迷った所を聞いて、1つ直す</text>
+          <line class="line" x1="180" y1="178" x2="180" y2="186" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="188" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="208">④ 冬休み前に、安心な状態にする</text>
+          <text class="t-sm" x="22" y="226">2限後半。点検・push・年明けの最初にやること</text>
+          <line class="line" x1="180" y1="238" x2="180" y2="246" marker-end="url(#mk-s)"/>
+          <rect class="box-blue" x="8" y="248" width="344" height="48" rx="10"/>
+          <text class="t-b" x="22" y="268">⑤ 次回予告と振り返り</text>
+          <text class="t-sm" x="22" y="286">まとめ</text>
+          <rect class="band" x="8" y="302" width="344" height="24" rx="8"/>
+          <text class="t-c" x="180" y="319">動く状態で、年を越す</text>
+        </svg>
+        <figcaption>今日の主役は、新しい機能ではなく、<strong>今ある作品を見直して、安心して冬休みに入れる状態にする</strong>ことです。</figcaption>
+      </figure>
+
+      <div class="timeline">
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 前半</span>
+            <span class="timeline-duration">約40分</span>
+          </div>
+          <h3>残課題の現在地を3つに分けて、今日の1つを決める</h3>
+          <div class="timeline-body">
+            <p><strong>環境を整える（5分）</strong></p>
+            <ul>
+              <li>Codespacesを<strong>再開（resume）</strong>する（新規作成しない）。<code>game.html</code>（EC班は<code>shop.html</code>）を開き、第13回の終わりの状態で動くか見る</li>
+              <li>第13回に<code>push</code>していない人は、先に<code>commit</code>・<code>push</code>する（手順は後期第4回と同じ）</li>
+              <li><code>plan.md</code>の<strong>第13回の記録</strong>（直せたもの・直せなかったもの）と、<strong>第16回の欄</strong>（見せる1つ）を開く</li>
+            </ul>
+
+            <p><strong>残課題の現在地を、3つに分ける（15分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w14-now">
+              <p class="vz-fig-title" id="cap-w14-now">残課題の現在地の3つ</p>
+              <svg class="vz-svg" viewBox="0 0 360 300" role="img" aria-labelledby="w14-now-t w14-now-d">
+                <title id="w14-now-t">残課題の現在地の3つ</title>
+                <desc id="w14-now-d">plan.mdの第13回の記録と今の作品を見て、残課題を3つに分ける。1 直った。公開URLでもう一度確かめて、記録を閉じる。2 まだ残る。症状を書き直して、今日直す候補にする。3 新しく見つけた。症状を1行書いて、候補に足す。そこから今日の1つを選ぶ。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="64" rx="10"/>
+                <text class="t-b" x="22" y="32">1　直った</text>
+                <text class="t-sm" x="22" y="52">公開URLで、もう一度だけ動かして確かめる</text>
+                <text class="t-sm" x="22" y="66">確かめたら、記録を閉じる</text>
+                <rect class="box-orange" x="8" y="80" width="344" height="64" rx="10"/>
+                <text class="t-b" x="22" y="104">2　まだ残る</text>
+                <text class="t-sm" x="22" y="124">症状を「何をしたら何が起きる」で書き直す</text>
+                <text class="t-sm" x="22" y="138">今日直す候補にする</text>
+                <rect class="box-blue" x="8" y="152" width="344" height="64" rx="10"/>
+                <text class="t-b" x="22" y="176">3　新しく見つけた</text>
+                <text class="t-sm" x="22" y="196">第13回のあとで気づいた崩れ・バグ</text>
+                <text class="t-sm" x="22" y="210">症状を1行書いて、候補に足す</text>
+                <line class="line" x1="180" y1="218" x2="180" y2="230" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="232" width="344" height="60" rx="10"/>
+                <text class="t-b" x="22" y="256">今日の1つ</text>
+                <text class="t-sm" x="22" y="278">困る順（第13回の2つの軸）で、1つ選ぶ</text>
+              </svg>
+              <figcaption>「現在地の3つ」は<strong>授業用の整理</strong>です（公式の分類ではありません）。</figcaption>
+            </figure>
+            <ul>
+              <li>残課題がもう1つもない人は、<strong>3つ目の「新しく見つけた」</strong>を探す。<strong>公開URLをスマホで開き</strong>、自分で遊ぶ・買い物をして、引っかかった所を1つ書く（なければ、次の「磨き込み」へ進んでよい）</li>
+              <li>直したつもりの課題は、<strong>公開URLで</strong>もう一度動かす。手元では動いても、公開URLでは古い表示のことがある</li>
+              <li>第13回の授業結果（何人が直せたか、どこで詰まったか）は、このページにはまだ反映していない。<strong>自分の<code>plan.md</code>の記録</strong>が、今日の出発点</li>
+            </ul>
+
+            <p><strong>今日の1つを決める：直す？ 磨く？（20分）</strong></p>
+            <ul>
+              <li><strong>残課題があるなら、残課題を直す</strong>のが先（困る人がいるため）。第13回と同じ<strong>症状→予想→確かめる→直す</strong>の順に進める（くわしくは<a href="week13.html">第13回</a>・<a href="week07.html">第7回</a>）</li>
+              <li><strong>残課題がなければ、「見せたい1つ」を磨く</strong>。第13回で決めた「見せる1つ」を、次の<strong>3つの問い</strong>で小さく磨く</li>
+            </ul>
+            <figure class="vz-fig" aria-labelledby="cap-w14-polish">
+              <p class="vz-fig-title" id="cap-w14-polish">磨き込みの3つの問い</p>
+              <svg class="vz-svg" viewBox="0 0 360 250" role="img" aria-labelledby="w14-polish-t w14-polish-d">
+                <title id="w14-polish-t">磨き込みの3つの問い</title>
+                <desc id="w14-polish-d">問い1: 何を磨くか。見せる1つのうち、一番目に入る所を1つ。問い2: 誰が見るか。初めて見る人が迷わないか。問い3: どう確かめるか。公開URLとスマホで、何をしたら良くなったと言えるか。この3つに1行ずつ答える。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="32">問い1　何を磨く？</text>
+                <text class="t-sm" x="22" y="54">例: 最初の画面で何をする作品か分かるように</text>
+                <line class="line" x1="180" y1="68" x2="180" y2="78" marker-end="url(#mk-s)"/>
+                <rect class="box-blue" x="8" y="80" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="104">問い2　誰が見る？</text>
+                <text class="t-sm" x="22" y="126">例: 説明なしで触る、初めて見る人</text>
+                <line class="line" x1="180" y1="140" x2="180" y2="150" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="152" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="176">問い3　どう確かめる？</text>
+                <text class="t-sm" x="22" y="198">例: 公開URLをスマホで開き、10秒で操作できる</text>
+                <rect class="band" x="8" y="218" width="344" height="26" rx="8"/>
+                <text class="t-c" x="180" y="236">磨くのは、1回に1つだけ</text>
+              </svg>
+              <figcaption>「3つの問い」は<strong>授業用の整理</strong>です（公式の分類ではありません）。第12回の確認シート（見切れない・文字・指で押せる・機能・縦横・保存）の<strong>◎△✕</strong>を、問い3の材料にしてよい。</figcaption>
+            </figure>
+            <ul>
+              <li>
+                <p>今日の1つ（型）</p>
+                <button class="copy-md-btn" data-md-source="plan-w14-today">
+                  <span class="btn-icon"></span> 今日の1つの型をコピー
+                </button>
+<pre id="plan-w14-today" class="md-preview">## 第14回 今日の1つ
+- 選んだもの：残課題を直す／見せる1つを磨く
+- 名前（1行）：
+- 症状、または、何を磨くか：
+- 予想、または、誰がどう確かめるか：</pre>
+              </li>
+              <li>書いたら、<code>plan.md</code>に貼る。<strong>広げすぎない</strong>。今日1つ進めば十分で、<strong>新しい機能は足さない</strong>（足したくなったら、<code>plan.md</code>の「年明けの最初にやること」に書く）</li>
+              <li>AIを使うかどうかは、<strong>第13回で決めた自分のAIルール</strong>に従う。ルールを変えたくなったら、<code>plan.md</code>のルールを書き直してから使う</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">1限 後半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>選んだ1つを、小さく進める</h3>
+          <div class="timeline-body">
+            <p><strong>残課題を直す人（50分）</strong></p>
+            <ul>
+              <li><strong>症状を3回再現</strong>する（毎回起きるか）→ <strong>予想を先に1行書く</strong> → <code>console.log</code>で<strong>値と型</strong>を見て確かめる → 直して、<strong>最初と同じ操作</strong>で試す（第13回と同じ）</li>
+              <li><strong>確かめるのは1つの課題で3回まで</strong>。3回で分からなければ、症状を3行で隣の人か先生に説明する。はずれた予想は、<code>plan.md</code>に1行残す</li>
+              <li>直した所に、<strong>なぜ直ったか</strong>をコメント1行で書き、<code>commit</code>する（メッセージは「何を直したか」）</li>
+              <li>どうしても直せないときは、<strong>第13回の3つの選び方</strong>（範囲を小さくする／機能を外す／理由つきで残す）から1つ選ぶ。外す前に、今の版を別の名前で保存する（例: <code>game-before.html</code>）</li>
+            </ul>
+
+            <p><strong>見せる1つを磨く人（50分）</strong></p>
+            <ul>
+              <li>問い1の<strong>1か所だけ</strong>を直す。例: 最初の画面に、何をする作品かを1行足す／ボタンの文字を分かりやすくする／得点や合計が、一目で見える位置にする</li>
+              <li>直したら、<strong>自分の問い3の確かめ方</strong>で見る。<strong>公開URLで</strong>、スマホ（または幅375）でも見る。第12回の確認シートで△だった所があれば、その1つでもよい</li>
+              <li>磨いた所が増えるほど、<strong>前からある機能が壊れやすい</strong>。直すたびに、ゲーム班は「遊べる」、EC班は「カートに入れて合計が出る」までを<strong>最後まで通して</strong>試す</li>
+              <li>1つ直すごとに<code>commit</code>する（メッセージは「何を磨いたか」）</li>
+            </ul>
+
+            <p><strong>（任意）詰まったときの気分転換（5分）</strong></p>
+            <div class="demo-cta demo-cta--blue">
+              <p>第11回の練習ゲーム<strong>バグハンター</strong>と、第12回の<strong>レスポンシブ修理ハンター</strong>は、何度でも遊べます。手が止まったときの、5分の気分転換にどうぞ。記録は残りません。</p>
+              <a href="bug-game.html" class="demo-cta__link">→ バグハンターを開く</a>
+              <a href="responsive-game.html" class="demo-cta__link">→ レスポンシブ修理ハンターを開く</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-block timeline-block--break">
+          <div class="timeline-header">
+            <span class="timeline-time">休憩</span>
+            <span class="timeline-duration">10分（授業時間に含めない）</span>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 前半</span>
+            <span class="timeline-duration">約50分</span>
+          </div>
+          <h3>初めて見る人に触ってもらい、迷った所を直す</h3>
+          <div class="timeline-body">
+            <p><strong>先に、公開し直す（10分）</strong></p>
+            <ul>
+              <li>公開前の4つの点検（名前・素材の出典・鍵・見せても困らない）を見てから、<code>commit</code>・<code>push</code>する。反映には、数十秒〜数分かかる</li>
+              <li>公開URLで、1限後半に直した所が<strong>動く</strong>ことを確かめる。反映されないときは、再読み込み（古い表示）を試す</li>
+            </ul>
+
+            <p><strong>初めて見る人テスト（20分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w14-test">
+              <p class="vz-fig-title" id="cap-w14-test">初めて見る人テストの進め方</p>
+              <svg class="vz-svg" viewBox="0 0 360 300" role="img" aria-labelledby="w14-test-t w14-test-d">
+                <title id="w14-test-t">初めて見る人テストの進め方</title>
+                <desc id="w14-test-d">1 作った人は、公開URLを相手に渡す。説明はしない。2 見る人は、自分のスマホで開いて、30秒から1分、自由に触る。迷った所を声に出す。3 作った人は、黙って見て、迷った所を3つまでメモする。直すのは、あとで。4 役割を交代する。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="32">① 公開URLを渡す（説明しない）</text>
+                <text class="t-sm" x="22" y="54">QRコードや、URLの文字で渡す</text>
+                <line class="line" x1="180" y1="68" x2="180" y2="78" marker-end="url(#mk-s)"/>
+                <rect class="box-white box-key" x="8" y="80" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="104">② 見る人は、30秒〜1分、自由に触る</text>
+                <text class="t-sm" x="22" y="126">迷った所・分からない所を、声に出す</text>
+                <line class="line" x1="180" y1="140" x2="180" y2="150" marker-end="url(#mk-s)"/>
+                <rect class="box-blue" x="8" y="152" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="176">③ 作った人は、黙って見てメモ</text>
+                <text class="t-sm" x="22" y="198">迷った所を3つまで。直すのは、あと</text>
+                <line class="line" x1="180" y1="212" x2="180" y2="222" marker-end="url(#mk-s)"/>
+                <rect class="box-blue" x="8" y="224" width="344" height="58" rx="10"/>
+                <text class="t-b" x="22" y="248">④ 役割を交代する</text>
+                <text class="t-sm" x="22" y="270">自分が見る側になると、気づくことも多い</text>
+              </svg>
+              <figcaption>「初めて見る人テスト」は<strong>授業用の整理</strong>です（公式の方法ではありません）。</figcaption>
+            </figure>
+            <ul>
+              <li>ペアで行う。<strong>1人あたり約10分</strong>（見る人が触る1分＋メモと話し合い）。相手がいない・やりたくない人は、<strong>自分のスマホで1分、説明を思い出さずに</strong>触って、迷った所を書く</li>
+              <li>見る人は、<strong>相手の作品を直さない</strong>。迷った所を伝えるだけ。作った人は、<strong>言い訳をしない</strong>（「そこはこう使うんだよ」と言いたくなったら、そこが直す所）</li>
+              <li>メモの型:「どこで（画面・ボタン）／何をしようとして／どうなって迷ったか」の3つを1行ずつ</li>
+            </ul>
+
+            <p><strong>迷った所を1つ直す（20分）</strong></p>
+            <ul>
+              <li>メモの中から、<strong>一番多くの人が迷いそうな1つ</strong>を選んで直す。<strong>ほかは、<code>plan.md</code>の「年明けの最初にやること」に回す</strong>。今日の目的は、全部直すことではなく、<strong>次の人が迷わない1つを直す</strong>こと</li>
+              <li>直したら、公開URLで確かめる。時間が余れば、2つ目も直してよい（ただし、<strong>作品が動く状態</strong>を優先する）</li>
+              <li>メモと、直したこと・直さなかったことは、<code>plan.md</code>の記録に使う（2限後半）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">2限 後半</span>
+            <span class="timeline-duration">約30分</span>
+          </div>
+          <h3>冬休み前に、作品を安心な状態にして、記録を残す</h3>
+          <div class="timeline-body">
+            <p><strong>安心な状態の5点を確かめる（10分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-w14-safe">
+              <p class="vz-fig-title" id="cap-w14-safe">冬休み前の、安心な状態の5点</p>
+              <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="w14-safe-t w14-safe-d">
+                <title id="w14-safe-t">冬休み前の、安心な状態の5点</title>
+                <desc id="w14-safe-d">1 公開前の4つの点検が済んでいる。名前・素材の出典・鍵・見せても困らない。2 公開URLで、最後まで動く。3 スマホでも見られる。4 commitとpushが済んでいる。5 plan.mdに、年明けの最初にやることが書いてある。</desc>
+                <rect class="box-blue" x="8" y="8" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="30">1　公開前の4つの点検が済んでいる</text>
+                <text class="t-sm" x="22" y="50">名前・素材の出典・鍵・見せても困らない</text>
+                <rect class="box-blue" x="8" y="66" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="88">2　公開URLで、最後まで動く</text>
+                <text class="t-sm" x="22" y="108">ゲーム班は遊べる、EC班は合計まで出る</text>
+                <rect class="box-blue" x="8" y="124" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="146">3　スマホ（または幅375）でも見られる</text>
+                <text class="t-sm" x="22" y="166">横にはみ出さない・ボタンが押せる</text>
+                <rect class="box-blue" x="8" y="182" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="204">4　commitとpushが済んでいる</text>
+                <text class="t-sm" x="22" y="224">GitHubのページに、今日の変更が見える</text>
+                <rect class="box-white box-key" x="8" y="240" width="344" height="52" rx="10"/>
+                <text class="t-b" x="22" y="262">5　年明けの最初にやることを書いた</text>
+                <text class="t-sm" x="22" y="282">plan.mdに、自分あての手紙として残す</text>
+                <rect class="band" x="8" y="298" width="344" height="24" rx="8"/>
+                <text class="t-c" x="180" y="315">1〜5がそろえば、安心して冬休みに入れる</text>
+              </svg>
+              <figcaption>「安心な状態の5点」は<strong>授業用の整理</strong>です（公式の基準ではありません）。</figcaption>
+            </figure>
+            <ul>
+              <li>5点を順に見て、<strong>◎△✕</strong>を付ける。✕や△は、<strong>今日直す</strong>か、「年明けの最初にやること」に回す</li>
+              <li>1の点検は<code>push</code>の<strong>前</strong>に見る（<code>push</code>すると公開され、あとで消しても履歴に残るため）。今日AIの出力を貼った人は、<strong>鍵や個人情報が混ざっていないか</strong>を特に見る</li>
+              <li><code>push</code>したものは、<strong>GitHubに残る</strong>。年明けは、そこから作業を再開できる。<code>push</code>していない変更は、手元のCodespacesの中にしかない（そのため4を確かめる）</li>
+            </ul>
+
+            <p><strong><code>plan.md</code>に記録する（15分）</strong></p>
+            <ul>
+              <li>
+                <p>第14回の記録の型</p>
+                <button class="copy-md-btn" data-md-source="plan-w14-log">
+                  <span class="btn-icon"></span> plan.mdの記録の型をコピー
+                </button>
+<pre id="plan-w14-log" class="md-preview">## 第14回（仕上げ①：作品の見直しと残課題の解消）
+- 今日の1つ：（直した残課題、または磨いた所。なぜ良くなったか）
+- 初めて見る人に触ってもらって、迷った所：（3つまで。直したもの・直さなかったもの）
+- 安心な状態の5点：1 ◎△✕ ／ 2 ◎△✕ ／ 3 ◎△✕ ／ 4 ◎△✕ ／ 5 ◎△✕
+- 公開URLで確かめた：PC／スマホ
+
+## 年明けの最初にやること（自分あての手紙）
+- 1つ目：（一番先にやること。症状か、磨きたい所）
+- 2つ目：（初めて見る人が迷った所のうち、直していないもの）
+- 見せる1つ（第16回）：（変えたなら、今の考え。変えないなら「変えない」）</pre>
+              </li>
+              <li>書いたら、<code>plan.md</code>を<code>commit</code>・<code>push</code>し、GitHub上で記録が見えることを確認する（<code>push</code>の前に、実名・鍵が入っていないか見る）</li>
+              <li>「年明けの最初にやること」は、<strong>冬休みを過ごしたあとの自分</strong>が読む手紙。<strong>何をしたら、どうなるはずか</strong>まで書くと、思い出しやすい</li>
+              <li>直せた数・直せなかった数は、<strong>評価に使わない</strong>。<strong>原因や改善を自分の言葉で説明できているか</strong>が、見られる所</li>
+            </ul>
+
+            <p><strong>見せる1つを、決め直す（5分）</strong></p>
+            <ul>
+              <li>第13回で決めた「見せる1つ」を、今日の初めて見る人テストを踏まえて、<strong>変えるか、変えないか</strong>を決める（変えなくてよい）</li>
+              <li>最終回（第16回）は簡単な発表会。次の第15回は、見せる1つと「作ったもの・工夫した所・次にやりたいこと」を決めて、1〜2分で通して練習する。話す中身は<strong>次の回で決める</strong>ので、今日はメモ程度でよい</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline-header">
+            <span class="timeline-time">まとめ</span>
+            <span class="timeline-duration">約10分</span>
+          </div>
+          <h3>今年最後の授業の振り返りと、次回予告</h3>
+          <div class="timeline-body">
+            <ul>
+              <!-- 親ページ program-basics-2.html Week 15 「仕上げ②：発表の準備と通し練習」と同期 -->
+              <li>次回（第15回）: <strong>仕上げ②：発表の準備と通し練習</strong>——見せる1つと、話す3つ（作ったもの・工夫した所・次にやりたいこと）を決め、1〜2分で通して練習する。<strong>年明けの最初の授業の日は、先生が知らせる</strong>（第15回の内容は仮置きで、先生が見直す）</li>
+              <li>今年最後の授業。前期から後期のここまで、<strong>作って、直して、公開して、人に見てもらう</strong>を一通り経験した。今日の<strong>「初めて見る人テスト」の迷った所</strong>は、次の作品でも使える見方</li>
+              <li>今日のキーワード「<strong>残課題の現在地</strong>」「<strong>初めて見る人テスト</strong>」「<strong>安心な状態の5点</strong>」を、口に出して言えるか確認して退出</li>
+              <li>退出前に、<strong>作品が動く状態</strong>で、<code>push</code>までできているかを、もう一度見る</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>課題・次回までにやること</h2>
+      <div class="lesson-tasks">
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--required">必須</span>
+          <div>
+            <strong>作品と<code>plan.md</code>を<code>push</code>して、安心な状態にする</strong>
+            <p>授業内で終わらなかった人は、家で<code>push</code>まで済ませる。<code>push</code>後に、公開URLに反映されていること、<code>plan.md</code>に第14回の記録と「年明けの最初にやること」が入っていることを確認する。公開前の4つの点検（名前・素材の出典・鍵・見せても困らない）は、<code>push</code>の<strong>前</strong>に見る。</p>
+          </div>
+        </div>
+        <div class="lesson-task">
+          <span class="lesson-task-badge lesson-task-badge--optional">推奨</span>
+          <div>
+            <strong>冬休みのあいだは、無理をしない</strong>
+            <p>作品を足したり直したりするのは、<strong>任意</strong>。やるなら、「年明けの最初にやること」の<strong>1つ目だけ</strong>を、小さく。やったら、<code>plan.md</code>に1行書いて、<code>push</code>する。冬休みのあいだの作業をどう扱うかは、授業が再開したら先生が知らせる。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="syllabus-section">
+      <h2>参考リンク</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/ja/docs/Web/API/console" target="_blank" rel="noopener">MDN — console</a> — <code>console.log</code>などの、確かめるための道具（確認日 2026-12-21）</li>
+        <li><a href="https://developer.chrome.com/docs/devtools/console" target="_blank" rel="noopener">Consoleの概要（Chrome DevTools公式）</a> — Consoleでエラーや値を見る（英語。確認日 2026-12-21）</li>
+        <li><a href="week13.html">第13回 デバッグ集中回／最終調整</a> — 残課題の優先順位・自分のAIルール・直せないときの3つの選び方</li>
+        <li><a href="week12.html">第12回 🎯ミニ完成② 公開＆スマホ確認</a> — 確認シート6項目・公開前の4つの点検</li>
+        <li><a href="bug-game.html">バグハンター（第11回の練習ゲーム）</a> — 原因の行と直し方を選ぶ練習</li>
+        <li><a href="responsive-game.html">レスポンシブ修理ハンター（第12回の練習ゲーム）</a> — スマホ幅の崩れを直す練習</li>
+      </ul>
+    </div>
+
+    <nav class="lesson-nav">
+      <a href="week13.html" class="lesson-nav-item">
+        <span class="lesson-nav-label">前の回</span>
+        <span class="lesson-nav-title">第13回 デバッグ集中回／最終調整</span>
+      </a>
+      <a href="../program-basics-2.html" class="lesson-nav-item lesson-nav-item--center">
+        <span class="lesson-nav-label">授業計画一覧</span>
+        <span class="lesson-nav-title">プログラム基礎 II</span>
+      </a>
+      <div class="lesson-nav-item lesson-nav-item--disabled" style="text-align:right">
+        <span class="lesson-nav-label">次の回</span>
+        <span class="lesson-nav-title">第15回（準備中）</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 本田 康志 — 清風情報工科学院 シラバス</p>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=5"></script>
+</body>
+</html>
