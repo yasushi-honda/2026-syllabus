@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第14回 最終調整・対話ログ整理 | AIコミュニケーション基礎 II</title>
+  <title>第14回 最終調整・対話ログ整理＋場所とモデルを変えて比べる | AIコミュニケーション基礎 II</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
   <div class="grain-overlay"></div>
 
-  <!-- 公式情報確認: 2026-12-21（外部サービスの操作手順・料金・機能の事実は扱わない。参考リンクはサイト内の過去回だけ。①「記録の4列（伝えたこと・できたこと・ずれたこと・直した伝え方）」「3文の型」「選ぶ3つ」「見せる候補3つ」は授業用の整理で、公式の分類ではない。②4列の例は、授業用の架空の例で、学生の実際の記録ではない。③第6〜13回の授業結果、学生が実際に何をどこに記録しているか（指示メモの形）は未把握のため、置き場所は「自分が記録を置いている所」と書いた。④AI倫理の再確認は第16回の内容で、今回は入口の確認（個人情報・鍵・他人の情報を記録に残さない）だけ。⑤旧第13回「最終調整・対話ログ整理」（2026-12-15作成、同日にPlayground・Pillowfortの回に差し替え）の4列・3文の型を、第14回として再構成した。⑥年明けの授業再開日は未定のため書かない（先生が知らせる）。冬休み中の作業は必須にしない。） -->
+  <!-- 公式情報確認: 2026-12-22（授業当日に先生の指示で改訂: 2限前半に「場所とモデルを変えて、同じ計画を渡す」実習を追加。Gemini Helium は、Google公式ブログ blog.google の記事「Gemini Helium」（2026-12-18）とAI Studioのドキュメント aistudio.google.com/docs/whats-new-gemini-helium を原文で確認（curlで本文を照合。HTTP 200）。事実: ①Gemini Hydrogen の後継で、速さと効率を重視するモデル（モデルID gemini-helium）②Gemini API・Google AI Studio・Google Antigravity・Gemini アプリなどで提供（AI Studioは無料枠・有料の両方）③Gemini アプリの無料ユーザーは「auto model selection」でそのプロンプトに合うときだけ使われる（自分で選べるとは限らない）④Hydrogenと比べて、既定の思考設定で出力トークンが40%以上少ない／社内のライブコーディングテストで、思考レベルxhighのとき、コーディングのターンが最大2倍速い、はGoogleの数字（社内テスト）。⑤公式ブログに、Google Playgroundで Helium がゲームを生成したデモ（Hydrogenとの比較）が載っているが、学生がPlaygroundでモデルを選べるか・無料で使えるかは記載なし。Pillowfort は両ページとも記載なし。⑥AI Studioのドキュメントに、Buildを Helium 指定で開くリンク（aistudio.google.com/apps?model=gemini-helium）がある。未確認（授業前に教員が確認）: AI Studio の Build mode のモデル選択画面で Helium が選べるか、学校のアカウントで使えるか。以下は、改訂前（2026-12-21）の注記: 外部サービスの操作手順・料金・機能の事実は扱わない。参考リンクはサイト内の過去回だけ。①「記録の4列（伝えたこと・できたこと・ずれたこと・直した伝え方）」「3文の型」「選ぶ3つ」「見せる候補3つ」は授業用の整理で、公式の分類ではない。②4列の例は、授業用の架空の例で、学生の実際の記録ではない。③第6〜13回の授業結果、学生が実際に何をどこに記録しているか（指示メモの形）は未把握のため、置き場所は「自分が記録を置いている所」と書いた。④AI倫理の再確認は第16回の内容で、今回は入口の確認（個人情報・鍵・他人の情報を記録に残さない）だけ。⑤旧第13回「最終調整・対話ログ整理」（2026-12-15作成、同日にPlayground・Pillowfortの回に差し替え）の4列・3文の型を、第14回として再構成した。⑥年明けの授業再開日は未定のため書かない（先生が知らせる）。冬休み中の作業は必須にしない。） -->
   <header class="page-header page-header--purple">
     <div class="container">
       <nav class="breadcrumb">
@@ -25,7 +25,7 @@
       </nav>
       <div class="page-title-area">
         <div>
-          <h1 class="page-title">最終調整・対話ログ整理</h1>
+          <h1 class="page-title">最終調整・対話ログ整理＋場所とモデルを変えて比べる</h1>
           <div class="page-meta-badges">
             <span class="page-badge">Week 14</span>
             <span class="page-badge">火曜 3・4限</span>
@@ -58,15 +58,15 @@
       <div class="lesson-overview-grid">
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">テーマ</div>
-          <div class="lesson-overview-value">第6回からの<strong>記録</strong>（指示ログ・すれ違いログ・計画・周回ログ・比べるメモ・4つの道具の比べる表）を集め、<strong>実名・個人情報・鍵が入っていないか</strong>を点検する。そのうえで、記録を<strong>「伝えたこと→できたこと→ずれたこと→直した伝え方」の4列</strong>に整理し、「<strong>どう伝えたら何ができたか</strong>」を、自分の言葉で<strong>3文</strong>にする。作品の最終調整は<strong>1周だけ</strong>。<strong>今日が今年最後の授業</strong>なので、記録と作品を<strong>冬休みの前に「いったん完成」</strong>させ、第15回（発表の準備）・第16回（発表）に見せる候補を決める。</div>
+          <div class="lesson-overview-value">第6回からの<strong>記録</strong>（指示ログ・すれ違いログ・計画・周回ログ・比べるメモ・4つの道具の比べる表）を集め、<strong>実名・個人情報・鍵が入っていないか</strong>を点検する。そのうえで、記録を<strong>「伝えたこと→できたこと→ずれたこと→直した伝え方」の4列</strong>に整理し、「<strong>どう伝えたら何ができたか</strong>」を、自分の言葉で<strong>3文</strong>にする。さらに、これまで試してきたPlayground・Pillowfortと比べるために、<strong>AI Studio Build</strong>で、同じ計画を<strong>最初から選ばれているモデル</strong>と、2026年12月18日に出た<strong>Gemini Helium</strong>（Build mode で選べる場合）に渡し（1周ずつ）、<strong>場所やモデルが変わると、何を調整するか</strong>、そして<strong>変わらない基本</strong>は何かを実感する。<strong>今日が今年最後の授業</strong>なので、記録と作品を<strong>冬休みの前に「いったん完成」</strong>させ、第15回（発表の準備）・第16回（発表）に見せる候補を決める。</div>
         </div>
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">キーワード</div>
-          <div class="lesson-overview-value">対話ログ / 記録の棚卸し / 個人情報の点検 / 伝えたこと・できたこと・ずれたこと・直した伝え方 / 3文の型 / 頼み先のメモ / 回数の上限 / 動く状態で終える / 年内にいったん完成 / 見せる候補</div>
+          <div class="lesson-overview-value">対話ログ / 記録の棚卸し / 個人情報の点検 / 伝えたこと・できたこと・ずれたこと・直した伝え方 / 3文の型 / 頼み先のメモ / 回数の上限 / 場所とモデル / Gemini Helium / 変わるもの・変わらない基本 / 1つだけ変えて比べる / 年内にいったん完成 / 見せる候補</div>
         </div>
         <div class="lesson-overview-card">
           <div class="lesson-overview-label">必要な準備</div>
-          <div class="lesson-overview-value">「agyへの指示メモ」と<strong>対話ログ</strong>（第6〜13回の記録が入っているもの）と、作品（<code>sakuhin-N.html</code>、またはBuildの作品）。第12〜13回に書いた<strong>頼み先のメモ</strong>・<strong>4つの道具の比べる表</strong>と、作品の仕上げの記録（◎△✕と、原因の切り分けの1行）も、すぐ見られる所に置く。記録が一部ない人は、あるものだけで進めてよい。</div>
+          <div class="lesson-overview-value">「agyへの指示メモ」と<strong>対話ログ</strong>（第6〜13回の記録が入っているもの）と、作品（<code>sakuhin-N.html</code>、またはBuildの作品）。第12〜13回に書いた<strong>頼み先のメモ</strong>・<strong>4つの道具の比べる表</strong>・<strong>Playground／Pillowfortに渡した同じ計画（計画の4項目）</strong>も、すぐ見られる所に置く。<strong>AI Studio Build</strong>を開けるアカウントも用意する。記録が一部ない人は、あるものだけで進めてよい。</div>
         </div>
       </div>
     </div>
@@ -78,7 +78,8 @@
         <li>記録に、<strong>実名・学校名・連絡先・他人の情報・鍵（APIキー）</strong>が入っていないか<strong>点検</strong>し、見つけたら<code>＊＊＊</code>に書き換えられる</li>
         <li>記録から<strong>3つ</strong>（うまくいった・ずれた・直して良くなった）を選び、<strong>4列</strong>に整理できる</li>
         <li>「どう伝えたら何ができたか」を、<strong>自分の記録の範囲で</strong>、3文で言葉にできる</li>
-        <li>作品の最終調整を、<strong>1周だけ・動く状態で</strong>終えられる。第15回・第16回に見せる候補を決められる</li>
+        <li><strong>同じ計画</strong>を、AI Studio Buildの<strong>2つのモデル</strong>に渡し、<strong>場所やモデルが変わると何が変わり、何を調整したか</strong>を、自分の記録で説明できる。<strong>変わらない基本</strong>も言える</li>
+        <li>第15回・第16回に見せる候補を決められる。作品は<strong>動く状態</strong>で年を越せる</li>
       </ul>
     </div>
 
@@ -90,7 +91,7 @@
         <p class="vz-fig-title" id="cap-a14-map">今日の地図</p>
         <svg class="vz-svg" viewBox="0 0 360 330" role="img" aria-labelledby="a14-map-t a14-map-d">
           <title id="a14-map-t">今日の地図</title>
-          <desc id="a14-map-d">1 記録を集めて、個人情報を点検し、4列の型を知る（40分）。2 3つを選んで4列に整理する（50分）。3 3文で言葉にし、作品の最終調整を1周する（50分）。4 頼み先のメモの最終版を書き、第15回・第16回に見せる候補を決め、年内最後の確認と保存をする（30分）。5 次回予告と振り返り（10分）。休憩は2と3のあいだ。</desc>
+          <desc id="a14-map-d">1 記録を集めて、個人情報を点検し、4列の型を知る（40分）。2 3つを選んで4列に整理する（50分）。3 3文で言葉にし、同じ計画を場所とモデルを変えて渡し、比べる（50分）。4 頼み先のメモの最終版を書き、第15回・第16回に見せる候補を決め、年内最後の確認と保存をする（30分）。5 次回予告と振り返り（10分）。休憩は2と3のあいだ。</desc>
           <rect class="box-purple" x="8" y="8" width="344" height="48" rx="10"/>
           <text class="t-b" x="22" y="28">① 記録を集める・点検する</text>
           <text class="t-sm" x="22" y="46">1限前半。4列の型を知る</text>
@@ -100,8 +101,8 @@
           <text class="t-sm" x="22" y="106">1限後半。うまくいった・ずれた・良くなった</text>
           <line class="line" x1="180" y1="118" x2="180" y2="126" marker-end="url(#mk-s)"/>
           <rect class="box-white box-key" x="8" y="128" width="344" height="48" rx="10"/>
-          <text class="t-b" x="22" y="148">③ 3文にする・作品を1周調整する</text>
-          <text class="t-sm" x="22" y="166">2限前半。どう伝えたら何ができたか</text>
+          <text class="t-b" x="22" y="148">③ 3文にする・場所とモデルを変えて比べる</text>
+          <text class="t-sm" x="22" y="166">2限前半。Build×Heliumで、何を調整するか</text>
           <line class="line" x1="180" y1="178" x2="180" y2="186" marker-end="url(#mk-s)"/>
           <rect class="box-purple" x="8" y="188" width="344" height="48" rx="10"/>
           <text class="t-b" x="22" y="208">④ メモ最終版・見せる候補・年内の保存</text>
@@ -128,7 +129,7 @@
             <p><strong>記録を開く（5分）</strong></p>
             <ul>
               <li>「agyへの指示メモ」と<strong>対話ログ</strong>を開く。第12〜13回に書いた<strong>頼み先のメモ</strong>と<strong>4つの道具の比べる表</strong>、<strong>作品の仕上げの記録</strong>も、すぐ見られる所に置く</li>
-              <li>作品（<code>sakuhin-N.html</code>、またはBuildの作品）も、開ける状態にする。<strong>2限前半に、最終調整で使う</strong></li>
+              <li>作品（<code>sakuhin-N.html</code>、またはBuildの作品）も、開ける状態にする（年内の保存確認で使う）。<strong>2限前半は、AI Studio Buildに新しく作る実習</strong>なので、Buildを開けるか、授業の最初に確かめておく</li>
             </ul>
 
             <p><strong>記録の棚卸し（10分）</strong></p>
@@ -237,7 +238,7 @@
                 </ul>
               </li>
               <li>3つが同じ回の記録でなくてよい。<strong>別の回から選んだほうが</strong>、あとで見比べやすい。第13回の<strong>比べる表</strong>で気づいたこと（例:「頼み方を変えたら、AIが補った物が変わった」）から選んでもよい</li>
-              <li>3つに当てはまる記録が見つからない人は、<strong>ある記録だけで進めてよい</strong>。足りない種類（うまくいった・ずれた・直して良くなった）は、型に「記録なし」と書いておく。2限前半の最終調整の周が済んだら、その周を<strong>足りない種類の4列</strong>に書き足してよい（◎でも△✕でも、そのまま書く。良くならなかったときは、「直した伝え方」に、試したことと結果を書く）。3文は、<strong>ある4列の範囲</strong>で書く</li>
+              <li>3つに当てはまる記録が見つからない人は、<strong>ある記録だけで進めてよい</strong>。足りない種類（うまくいった・ずれた・直して良くなった）は、型に「記録なし」と書いておく。2限前半の「場所とモデルを変えて比べる」実習が済んだら、A・Bの結果を<strong>足りない種類の4列</strong>に書き足してよい（Aの結果＝「伝えたこと→できたこと／ずれたこと」。Bで<strong>追加で頼み方を変えた</strong>ときだけ、その変えた頼み方と結果＝「直した伝え方」。<strong>モデルだけ変えた結果は、4列に入れず、比べる記録に書く</strong>（言い換えていないので、「言い換えたら良くなった」の証拠にしない）。◎でも△✕でも、そのまま書く）。3文は、<strong>ある4列の範囲</strong>で書く</li>
             </ul>
 
             <p><strong>4列に書く（30分）</strong></p>
@@ -293,9 +294,9 @@
             <span class="timeline-time">2限 前半</span>
             <span class="timeline-duration">約50分</span>
           </div>
-          <h3>「どう伝えたら何ができたか」を3文にして、作品の最終調整を1周する</h3>
+          <h3>「どう伝えたら何ができたか」を3文にして、場所とモデルを変えて同じ計画を渡す</h3>
           <div class="timeline-body">
-            <p><strong>4列から、3文をつくる（20分）</strong></p>
+            <p><strong>4列から、3文をつくる（15分）</strong></p>
             <figure class="vz-fig" aria-labelledby="cap-a14-three">
               <p class="vz-fig-title" id="cap-a14-three">「どう伝えたら何ができたか」の3文</p>
               <svg class="vz-svg" viewBox="0 0 360 270" role="img" aria-labelledby="a14-three-t a14-three-d">
@@ -336,14 +337,84 @@
               <li>書けたら、声に出して読んで、<strong>初めて聞く人にも通じるか</strong>を確かめる（専門用語が混ざったら、言い換える）</li>
             </ul>
 
-            <p><strong>作品の最終調整を、1周だけやる（30分・1周まで）</strong></p>
+            <p><strong>今日の新顔を知り、予想を書く（5分）</strong></p>
+            <figure class="vz-fig" aria-labelledby="cap-a14-place">
+              <p class="vz-fig-title" id="cap-a14-place">同じ計画を、場所やモデルを変えて渡す</p>
+              <img class="vz-fig-img" src="images/week14-place.jpg" alt="左に、設計図のような1枚の計画カードが光っている。そこから3本の矢印が、右の3つの場所に分かれて伸びる。上は、鉛筆と図面の置かれた作業机、中は、コードの映ったノートパソコンの机、下は、歯車と稲妻のついた力強い機械。それぞれの右には、少しずつ見た目の違うスマホ画面が出ている。同じ計画でも、場所やモデルが変わると、出てくるものが少しずつ違う、というイメージ。" width="800" height="450" loading="lazy">
+              <figcaption>絵の例です。第12〜13回は<strong>場所（Playground・Pillowfort）</strong>を変えました。今日は、AI Studio Buildの<strong>中で、モデルを変える</strong>ところまで試します。</figcaption>
+            </figure>
             <ul>
-              <li>使える記録が少なくて3文が書けなかった人は、<strong>今の作品で一番直したい所を1つ</strong>選んで、この1周の題材にする。この1周が済んだら、<strong>その結果を使って、3文を書く（書き直す）</strong>。</li>
-              <li>第12回の最後に書いた<strong>作品の仕上げの記録</strong>（◎△✕と、原因の切り分けの1行）を読む。△✕で終わっていた人は、<strong>その切り分けから</strong>始める。◎だった人は、<strong>今日の3文の「次に頼むときは」</strong>を使って、<strong>直す・足す・言葉を整える</strong>のどれか<strong>1つ</strong>を決める</li>
-              <li>短い計画を<strong>3行</strong>で書いてから送る: ①<strong>今日やること</strong>（1つ）②<strong>変えない物</strong>（前からある機能）③<strong>確かめ方</strong>。<strong>回数の上限は1周</strong></li>
-              <li>agyの人は、直す前の版を<strong>コピーしてから</strong>始める（第11回・第12回と同じ。<code>default</code>モードのまま、差分を読んでから承認する）。Buildの人は、直す前のコードをメモに貼っておくが、<strong>全体を確実に戻せる方法は確かめていない</strong>（Versionsで戻せるかも未確認）。戻せる自信がなければ、今日の周は<strong>作品を直さず</strong>、直したい所と次に頼む文を書くだけにするか、先生に聞く</li>
-              <li>送ったら、<strong>確かめ方（①足した所②前からある機能）</strong>を、自分の目で見て、◎△✕を決める。◎で止める。△✕なら、<strong>直さずに、原因の切り分け（計画・送り方・AIのぶれ）を1行書く</strong>。<strong>発表の前でも、無理に◎にしない</strong></li>
-              <li>今日の周は、<strong>4列の4つ目（直した伝え方）</strong>にも使える。記録に、1行足す。作品は、<strong>動く状態で</strong>終える（動かなくなったら、直す前の版に戻す）</li>
+              <li>2026年12月18日、Googleが新しいモデル<strong>Gemini Helium</strong>を発表した（公式ブログ、確認日2026-12-22）。前のモデル（Gemini Hydrogen）の後継で、<strong>速さと効率</strong>を売りにしている。Gemini API・<strong>Google AI Studio</strong>・Google Antigravity・Geminiアプリなどで使えるとされる。AI Studioでは無料枠でも有料でも使える（AI Studioのドキュメント）</li>
+              <li>注意: Geminiアプリの無料ユーザーは、<strong>自動のモデル選択</strong>で、そのプロンプトに合うときだけ使われる（自分で選べるとは限らない）。Googleは、<strong>前のモデル（Hydrogen）と比べて</strong>、「既定の思考設定で、出力トークンが40%以上少ない」「社内のコーディングテストで、思考レベルがxhighのとき、最大2倍速い」と説明している。これは<strong>Googleの社内テストの数字</strong>で、自分の作品で同じとは限らない（今日の比べは、BuildのA・Bどうし）。<strong>AI Studio Buildのモデル選択画面にHeliumが出るか、学校のアカウントで使えるかは、教員も未確認</strong>（AI Studioのドキュメントには、BuildをHelium指定で開くリンクがあるが、学校のアカウントで使えるかは別）（出なければ、「出なかった」と記録する。それも今日の発見）</li>
+              <li>今日の使い方は、<strong>1つだけ変えて、同じ計画で比べる</strong>こと。第12〜13回にPlayground・Pillowfortへ渡した<strong>同じ計画（計画の4項目）</strong>を、手元に出す</li>
+              <li>使う前の<strong>5つの約束</strong>は、第12回と同じ: ①個人情報を入れない ②他人の物（絵・文章・コード）を入れない ③公開しない ④回数の上限を守る（今日は<strong>それぞれ1周まで</strong>）⑤出力は自分の目で確かめる</li>
+              <li>先に、<strong>予想を1行ずつ</strong>書く: 「モデルを変えたら、<strong>変わりそうなこと</strong>」と「<strong>変わらないはずのこと</strong>」</li>
+            </ul>
+
+            <p><strong>A：Buildで、最初から選ばれているモデルに渡す（10分・1周）</strong></p>
+            <ul>
+              <li>AI Studioの<strong>Build mode</strong>を開き、<strong>新しいプロジェクト</strong>として、第13回にPlayground・Pillowfortへ渡した<strong>「送る文」＋同じ計画</strong>を、<strong>そのまま</strong>渡す（比べるために、送る文も同じにする）。モデルは<strong>いじらない</strong>（今、選ばれているモデル名を、記録に写す）</li>
+              <li>
+                <p>Buildに送る文（第13回と同じ。計画を最後に貼る）</p>
+                <button class="copy-md-btn" data-md-source="send-build-w14">
+                  <span class="btn-icon"></span> Buildへ渡す文をコピー
+                </button>
+<pre id="send-build-w14" class="md-preview">次の計画のとおりに、ブラウザで遊べる小さなゲームを1つ作ってください。
+計画にないことは、足さないでください。
+「作らないもの」は、入れないでください。
+
+（ここに、第13回と同じ計画を貼る）</pre>
+              </li>
+              <li><strong>第13回の計画が手元にない人</strong>は、<a href="week13.html">第13回</a>の「計画の4項目」の見本を使って、A・Bとも同じものを渡す。第13回に同じ計画を渡した記録がない場合は、Playground・Pillowfortとの比べは<strong>「比べられない」</strong>と書き、A・Bの比べだけ進める</li>
+              <li><strong>Buildを開けない・生成できない人</strong>は、できなかった画面と時間を、1行で記録する（「開けなかった」など）。<strong>隣の人のAや、先生の実演を見た場合は、「見た（自分の記録ではない）」と書いて</strong>、自分の結果とは区別する。どれもなければ、Aは「見ていない」と書く（空欄にしない）。比べる所は、<strong>第12〜13回のPlayground・Pillowfortの記録</strong>だけで進める</li>
+              <li>出てきた作品を、計画の<strong>「確かめ方」</strong>で見て、◎△✕を付ける。かかった時間と、<strong>AIが想像で補った所</strong>（計画に書いていないのに入っていたもの）も1行で書く</li>
+            </ul>
+
+            <p><strong>B：同じ計画を、モデルだけ変えて渡す（10分・1周）</strong></p>
+            <ul>
+              <li><strong>Aのプロジェクトは使わず</strong>、もう1つ<strong>新しいプロジェクト</strong>を作る（Aの続きにすると、Aのコードと会話を引き継ぎ、「直し」になってしまうため）。モデルを選べる所を探し、<strong>Gemini Helium</strong>が選べたら、それに変える。<strong>送る文も計画も、Aと1文字も変えない</strong>（変えるのは、モデルだけ）。送る前に、<strong>モデル名がAと違うこと</strong>を確かめる（Aが最初からHeliumだった人は、選べる別のモデルを使う）</li>
+              <li><strong>Heliumが選べない・使えない人は</strong>、選べなかった画面を、1行で記録（「選択肢に出なかった」など）して、先生に伝える。そのうえで、<strong>別のモデルが選べるなら、それ</strong>に変えて進める。1つも選べない人は、<strong>Aの結果と、第12〜13回のPlayground・Pillowfortの記録</strong>を並べて比べる（場所の違い）</li>
+              <li>Aと同じ見方で、◎△✕・かかった時間・補った所を書く</li>
+            </ul>
+
+            <figure class="vz-fig" aria-labelledby="cap-a14-change">
+              <p class="vz-fig-title" id="cap-a14-change">変わるもの、変わらない基本</p>
+              <img class="vz-fig-img" src="images/week14-change.jpg" alt="2つに分かれた絵。左は、手が、場所・モデル・頼み方の手段を表す3つのつまみとスライダーを回していて、波の形が変わっている。右は、レンガの土台の上に、チェックリスト・虫めがね・鍵・ノートと鉛筆・止まれの手の標識の5つが、しっかり並んで立っている。変わるものと、変わらない基本のイメージ。" width="800" height="450" loading="lazy">
+              <figcaption>左が「変わるもの」、右が「変わらない基本」のイメージです（絵の例）。</figcaption>
+            </figure>
+
+            <p><strong>比べて、調整を1つ決める（10分）</strong></p>
+            <ul>
+              <li>次の記録の型を使って、<strong>A・B</strong>と、<strong>第13回のPlayground・Pillowfortの1周目（直す前。同じ送る文・同じ計画で渡したもの）</strong>を並べる。第12回など、計画や送る文が違う記録は、比べる材料ではなく<strong>背景</strong>として書く。<strong>変わったこと</strong>と<strong>変わらなかったこと</strong>を、それぞれ書く</li>
+              <li>
+                <button class="copy-md-btn" data-md-source="log-w14-compare">
+                  <span class="btn-icon"></span> 場所・モデルを変えた記録の型をコピー
+                </button>
+<pre id="log-w14-compare" class="md-preview">## 第14回 場所とモデルを変えて、同じ計画を渡す
+- 同じ計画（4項目）：
+- 予想（変わりそう／変わらないはず）：
+- A 場所＝AI Studio Build／モデル＝（名前を写す）：◎△✕／時間／AIが想像で補った所：
+- B 場所＝AI Studio Build／モデル＝（Heliumが選べたか・選んだモデル名）：◎△✕／時間／補った所：
+- 第12〜13回の記録と並べて、変わったこと：
+- 第12〜13回の記録と並べて、変わらなかったこと：
+- 予想は当たったか／外れたか：
+- 次に場所やモデルを変えるとき、調整するのは1つだけ。それは：</pre>
+              </li>
+              <li>ずれた所があれば、<strong>頼み方を1つだけ</strong>変えて、<strong>もう1回だけ</strong>送ってよい（<strong>上限は追加で1回</strong>。何を変えたかを記録する）。一度に2つ変えると、何が効いたか分からなくなる</li>
+              <li>◎で止める。△✕でも、<strong>無理に◎にしない</strong>。原因の切り分け（計画・送り方・AIのぶれ）を1行書く。作品は<strong>動く状態</strong>で終える（動かなければ、いつもの作品を、元のまま残す）</li>
+            </ul>
+
+            <figure class="vz-fig" aria-labelledby="cap-a14-adjust">
+              <p class="vz-fig-title" id="cap-a14-adjust">調整の4ステップ</p>
+              <img class="vz-fig-img" src="images/week14-adjust.jpg" alt="丸い輪になった4つの段階が、矢印でつながっている。はてなマークの付いた吹き出し（予想する）、虫めがねで見る目（観察する）、チェックの入ったノート（記録する）、つまみにあてたレンチ（1つだけ調整する）。そして、また最初に戻る。右では、笑顔の学生がノートパソコンを膝に置き、輪を手で示している。" width="800" height="450" loading="lazy">
+              <figcaption>予想 → 観察 → 記録 → <strong>1つだけ</strong>調整、の輪です（授業用の整理で、公式の分類ではありません）。</figcaption>
+            </figure>
+
+            <p><strong>変わるものと、変わらない基本（まとめ。時間は上の10分の中）</strong></p>
+            <ul>
+              <li><strong>変わるもの（3つ）</strong>: ①<strong>場所</strong>（agy・Build・Playground・Pillowfort）②<strong>モデル</strong>（同じ場所でも、選べるモデルが変われば出方が変わる）③<strong>伝え方の手段</strong>（文章だけか、描き込みもできるか）。ここが変わると、<strong>待ち時間・補う量・直しやすさ・戻しやすさ</strong>が変わる（第13回の5つの軸）</li>
+              <li><strong>変わらない基本（5つ）</strong>: ①<strong>計画の4項目</strong>（作るもの・画面に出るもの・作らないもの・確かめ方）を先に書く ②<strong>1周を小さく</strong>、回数の上限を決める ③<strong>人が確かめる</strong>（◎△✕、無理に◎にしない）④<strong>個人情報・鍵を入れない</strong>、公開しない ⑤<strong>記録を残す</strong>（何を変えたか・何が起きたか）</li>
+              <li>調整のコツは、<strong>1つだけ変えて、変えたものと結果を並べる</strong>こと。「変わる3つ」と「変わらない5つ」は<strong>授業用の整理</strong>で、公式の分類ではない</li>
             </ul>
           </div>
         </div>
@@ -365,6 +436,8 @@
                 </button>
 <pre id="memo-w14-final" class="md-preview">## 頼み先のメモ（第14回・最終版）
 - 道具ごとの使い分け：
+- 場所やモデルが変わったとき、調整すること（1つだけ変える）：
+- 場所やモデルが変わっても、変わらない基本：
 - 伝えるときに、必ず書くこと：
 - 伝えるときに、書かないこと：
 - 確かめ方の決め方：
@@ -407,7 +480,7 @@
             <ul>
               <!-- 親ページ ai-communication-2.html Week 15「発表の準備」・Week 16「🎯発表・振り返り」と同期 -->
               <li>今日が<strong>今年最後の授業</strong>。年明けの最初の授業は、<strong>第15回 発表の準備</strong>——見せる作品の1画面、3文、「AIエージェントと一緒に作るとき大事だと思うこと」を決め、1〜2分で通して練習する。その次の第16回が<strong>🎯発表・振り返り</strong>（AI倫理の再確認も）。授業の日は、先生が知らせる。今日決めた<strong>見せる候補</strong>が、出発点になる</li>
-              <li>今日のキーワード「<strong>記録を4列に整理する</strong>」「<strong>3文は、自分の記録の範囲で</strong>」「<strong>人に見せる記録は、点検する</strong>」を、口に出して言えるか確認して退出</li>
+              <li>今日のキーワード「<strong>記録を4列に整理する</strong>」「<strong>3文は、自分の記録の範囲で</strong>」「<strong>人に見せる記録は、点検する</strong>」「<strong>場所やモデルが変わったら、1つだけ変えて比べる。基本は変わらない</strong>」を、口に出して言えるか確認して退出</li>
               <li>今日で今年の授業は最後です。おつかれさまでした。<strong>今日の整理を、年内にいったん完成</strong>させておくと、年明けの第15回が楽になる</li>
               <li>退出前に、<strong>指示メモ・対話ログを保存した</strong>か、見る</li>
             </ul>
@@ -424,7 +497,7 @@
           <span class="lesson-task-badge lesson-task-badge--required">必須</span>
           <div>
             <strong>指示メモに、今日の整理を保存する</strong>
-            <p>授業内で書ききれなかった人は、冬休み前に（または年明けの第15回の前に）仕上げる。指示メモには、<strong>4列の整理（3つ）・3文・頼み先のメモ（最終版）・見せる候補3つ</strong>が入っている状態にする。冬休み中の作業は必須にしない。<strong>実名・学校名・連絡先・鍵が入っていないか</strong>、もう一度見る。</p>
+            <p>授業内で書ききれなかった人は、冬休み前に（または年明けの第15回の前に）仕上げる。指示メモには、<strong>4列の整理（3つ）・3文・場所とモデルを変えた記録・頼み先のメモ（最終版）・見せる候補3つ</strong>が入っている状態にする。冬休み中の作業は必須にしない。<strong>実名・学校名・連絡先・鍵が入っていないか</strong>、もう一度見る。</p>
           </div>
         </div>
         <div class="lesson-task">
@@ -440,6 +513,8 @@
     <div class="syllabus-section">
       <h2>参考リンク</h2>
       <ul>
+        <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Gemini Helium: fast AI for high-volume workloads</a>（Google公式ブログ、2026-12-18。確認日2026-12-22）</li>
+        <li><a href="https://aistudio.google.com/docs/whats-new-gemini-helium" target="_blank" rel="noopener">Google AI Studio ドキュメント: Gemini Helium</a>（確認日2026-12-22）</li>
         <li><a href="week13.html">第13回 Playground・Pillowfortで作る＋4つの道具の比較</a> — 4つの道具の比べる表と、頼み先のメモの1行</li>
         <li><a href="week12.html">第12回 自分のプロジェクトを育てる③</a> — 2つの記録と比べるメモ、頼み先のメモ（使う前の5つの約束）</li>
         <li><a href="week10.html">第10回 プロンプトからループへ</a> — ループの3つの決めごと（1周の大きさ・止める条件・人が見る場所）、周回ログ</li>
